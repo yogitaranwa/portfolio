@@ -1,0 +1,186 @@
+{
+ "note": "Real Renderello output, 29-30 November 2026. kind 'photograph' is the product photograph the pipeline was given; kind 'render' is what the pipeline produced. Every file is named by its Drive file name and id in the folder Renderello images to upload to Canva (29-30 Nov, source + output).",
+ "folder": "1TrAivh3sESkI4IqLGG-7nIDipbx6smaE",
+ "assets": [
+  {
+   "id": "skincare-source",
+   "file": "/assets/arcade/work/skincare-source.webp",
+   "width": 1100,
+   "height": 733,
+   "kind": "photograph",
+   "product": "skincare bottle",
+   "stage": "Source",
+   "note": "The product photograph the pipeline was given.",
+   "drive": {
+    "folder": "1TrAivh3sESkI4IqLGG-7nIDipbx6smaE",
+    "name": "skincare_9496225.jpg",
+    "id": "1K9AzEpEa6aLkqt3dyJXA7vQIyKcyIAUw"
+   }
+  },
+  {
+   "id": "skincare-raw",
+   "file": "/assets/arcade/work/skincare-raw.webp",
+   "width": 854,
+   "height": 480,
+   "kind": "render",
+   "product": "skincare bottle",
+   "stage": "BiRefNet cutout, raw paste",
+   "note": "Cutout pasted into the scene with no harmonisation.",
+   "drive": {
+    "folder": "1TrAivh3sESkI4IqLGG-7nIDipbx6smaE",
+    "name": "raw_skincare_9496225.png",
+    "id": "1dp9RXzxQO__HPjmgdfx73ap30ZCAE-YN"
+   }
+  },
+  {
+   "id": "skincare-harm",
+   "file": "/assets/arcade/work/skincare-harm.webp",
+   "width": 854,
+   "height": 480,
+   "kind": "render",
+   "product": "skincare bottle",
+   "stage": "PCTNet harmonisation",
+   "note": "Lighting and colour matched to the scene.",
+   "drive": {
+    "folder": "1TrAivh3sESkI4IqLGG-7nIDipbx6smaE",
+    "name": "harm_skincare_9496225.png",
+    "id": "1Vr0u8UZJ4pedSEx_q2AUS1K4ecS6fPDx"
+   }
+  },
+  {
+   "id": "skincare-shadow",
+   "file": "/assets/arcade/work/skincare-shadow.webp",
+   "width": 854,
+   "height": 480,
+   "kind": "render",
+   "product": "skincare bottle",
+   "stage": "ShadowGenerationModel",
+   "note": "Shadow re-rendered; the model also repainted parts of the scene.",
+   "drive": {
+    "folder": "1TrAivh3sESkI4IqLGG-7nIDipbx6smaE",
+    "name": "shadowgen_skincare_9496225.png",
+    "id": "1iwY222jg2k0n03jBFk74VJJuwDuHwSdy"
+   }
+  },
+  {
+   "id": "watch-source",
+   "file": "/assets/arcade/work/watch-source.webp",
+   "width": 1100,
+   "height": 795,
+   "kind": "photograph",
+   "product": "watch",
+   "stage": "Source",
+   "note": "The product photograph the pipeline was given.",
+   "drive": {
+    "folder": "1TrAivh3sESkI4IqLGG-7nIDipbx6smaE",
+    "name": "watch_4061280.jpg",
+    "id": "1tX5FsdzD_S5LvR-xYMWL0CSym0eJReJV"
+   }
+  },
+  {
+   "id": "watch-composite",
+   "file": "/assets/arcade/work/watch-composite.webp",
+   "width": 1100,
+   "height": 609,
+   "kind": "render",
+   "product": "watch",
+   "stage": "Composite",
+   "note": "Cutout and paste with edge and lighting code; no scene.",
+   "drive": {
+    "folder": "1TrAivh3sESkI4IqLGG-7nIDipbx6smaE",
+    "name": "cutout_watch_4061280.png",
+    "id": "1NaPQ1zXvOAVf-jPF0sNVXLqdXbdFdZHZ"
+   }
+  },
+  {
+   "id": "watch-ring",
+   "file": "/assets/arcade/work/watch-ring.webp",
+   "width": 1100,
+   "height": 619,
+   "kind": "render",
+   "product": "watch",
+   "stage": "SDXL ring blend",
+   "note": "Pasted into a generated scene and blended with SDXL inpainting.",
+   "drive": {
+    "folder": "1TrAivh3sESkI4IqLGG-7nIDipbx6smaE",
+    "name": "composite_ring_watch_4061280.png",
+    "id": "1_dSMcHsx2s-QOODLklZd9rHR3hfpxNQX"
+   }
+  },
+  {
+   "id": "stuffedtoy-source",
+   "file": "/assets/arcade/work/stuffedtoy-source.webp",
+   "width": 1100,
+   "height": 793,
+   "kind": "photograph",
+   "product": "teddy bear",
+   "stage": "Source",
+   "note": "The product photograph the pipeline was given.",
+   "drive": {
+    "folder": "1TrAivh3sESkI4IqLGG-7nIDipbx6smaE",
+    "name": "stuffedtoy_11582260.jpg",
+    "id": "1vNDqAms26Ea02Od9nylrOl3scZIHo1Ck"
+   }
+  },
+  {
+   "id": "stuffedtoy-raw",
+   "file": "/assets/arcade/work/stuffedtoy-raw.webp",
+   "width": 854,
+   "height": 480,
+   "kind": "render",
+   "product": "teddy bear",
+   "stage": "BiRefNet cutout, raw paste",
+   "note": "Cutout pasted into the scene with no harmonisation.",
+   "drive": {
+    "folder": "1TrAivh3sESkI4IqLGG-7nIDipbx6smaE",
+    "name": "raw_stuffedtoy_11582260.png",
+    "id": "1MNtLLw35CI1CRkq3uGoAx0TIXJ90huzM"
+   }
+  },
+  {
+   "id": "stuffedtoy-harm",
+   "file": "/assets/arcade/work/stuffedtoy-harm.webp",
+   "width": 854,
+   "height": 480,
+   "kind": "render",
+   "product": "teddy bear",
+   "stage": "PCTNet harmonisation",
+   "note": "Lighting and colour matched to the scene.",
+   "drive": {
+    "folder": "1TrAivh3sESkI4IqLGG-7nIDipbx6smaE",
+    "name": "harm_stuffedtoy_11582260.png",
+    "id": "1Tfo2nVGwymCCD17pL9yfFzWczvZc1erQ"
+   }
+  },
+  {
+   "id": "cosmetics-raw",
+   "file": "/assets/arcade/work/cosmetics-raw.webp",
+   "width": 854,
+   "height": 480,
+   "kind": "render",
+   "product": "cosmetics",
+   "stage": "BiRefNet cutout, raw paste",
+   "note": "Cutout pasted into the scene with no harmonisation.",
+   "drive": {
+    "folder": "1TrAivh3sESkI4IqLGG-7nIDipbx6smaE",
+    "name": "raw_cosmetics_6037594.png",
+    "id": "1xfTaS7Sq2dbFSczahN7bDY0vFHxe5iAD"
+   }
+  },
+  {
+   "id": "cosmetics-harm",
+   "file": "/assets/arcade/work/cosmetics-harm.webp",
+   "width": 854,
+   "height": 480,
+   "kind": "render",
+   "product": "cosmetics",
+   "stage": "PCTNet harmonisation",
+   "note": "Lighting and colour matched to the scene.",
+   "drive": {
+    "folder": "1TrAivh3sESkI4IqLGG-7nIDipbx6smaE",
+    "name": "harm_cosmetics_6037594.png",
+    "id": "1i846EGqt8WWsh4o-FH1yZjcedZuv_Hxr"
+   }
+  }
+ ]
+}

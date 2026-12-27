@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Home</title>
+
+<meta name="description" content="Yogita Kumari — design engineer. B.Tech CSE, IIIT Manipur. Interfaces, models and the climb between them." />
+<link rel="canonical" href="https://yogitakumari.vercel.app/" />
+<meta name="theme-color" content="#06090b" />
+<link rel="preload" href="/assets/fonts/InstrumentSerif-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-300_700-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/img/hero-wide-1280.avif" as="image" />
+<link rel="stylesheet" href="/src/css/styles.css" />
+<link rel="stylesheet" href="/src/css/pages.css" />
+  <link rel="icon" href="/icons/home.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/svg+xml" href="/icons/home.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/home-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/home-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/home-180.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Yogita Kumari" />
+<meta property="og:title" content="Yogita Kumari — design engineer" />
+<meta property="og:description" content="Portfolio built as one climb: five terrain bands, projects, design boards and three arcade games." />
+<meta property="og:url" content="https://yogitakumari.vercel.app/" />
+<meta property="og:image" content="https://yogitakumari.vercel.app/assets/og/home.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Yogita Kumari — design engineer" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Yogita Kumari — design engineer" />
+<meta name="twitter:description" content="Portfolio built as one climb: five terrain bands, projects, design boards and three arcade games." />
+<meta name="twitter:image" content="https://yogitakumari.vercel.app/assets/og/home.jpg" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://yogitakumari.vercel.app/#person",
+      "name": "Yogita Kumari",
+      "url": "https://yogitakumari.vercel.app/",
+      "image": "https://yogitakumari.vercel.app/assets/img/portrait.webp",
+      "jobTitle": "Design Engineer",
+      "email": "mailto:yogita2004ranwa@gmail.com",
+      "description": "Design engineer working across machine learning, full-stack development and product design. B.Tech Computer Science, IIIT Senapati, Manipur.",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Indian Institute of Information Technology Senapati, Manipur"
+      },
+      "worksFor": [
+        {
+          "@type": "Organization",
+          "name": "Seagate Technology"
+        },
+        {
+          "@type": "Organization",
+          "name": "MagicHour AI"
+        }
+      ],
+      "knowsAbout": [
+        "Machine learning",
+        "Computer vision",
+        "Full-stack development",
+        "Product design",
+        "React",
+        "Python",
+        "PyTorch"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/yogita-kumari7",
+        "https://github.com/yogitaranwa",
+        "https://codeforces.com/profile/Yogitakumari",
+        "https://www.figma.com/@yogitakumari",
+        "https://www.instagram.com/my_graphites_grit",
+        "https://unstop.com/u/yogitkum61631"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://yogitakumari.vercel.app/#website",
+      "url": "https://yogitakumari.vercel.app/",
+      "name": "Yogita Kumari",
+      "description": "Portfolio of Yogita Kumari: projects, experience, design boards and three arcade games.",
+      "publisher": {
+        "@id": "https://yogitakumari.vercel.app/#person"
+      },
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+</head>
+<body class="is-loading">
+<!-- the home page carries its own nav, so it needs its own way past the scene -->
+<a class="skip" href="#main">Skip the scene, go to the content</a>
+
+<!-- ───────────────────────── entry ───────────────────────── -->
+<div class="entry" id="entry" role="dialog" aria-label="Enter the climb" aria-modal="true">
+  <div class="entry__inner">
+    <div class="entry__meta">
+      <span class="mono">18°33′N 73°57′E</span>
+      <span class="mono" id="entry-clock">--:--</span>
+    </div>
+    <div class="entry__title">
+      <span class="entry__word" data-w="Yogita">Yogita</span>
+      <span class="entry__word entry__word--alt" data-w="Kumari">Kumari</span>
+    </div>
+    <div class="entry__bar"><i></i></div>
+    <div class="entry__foot">
+      <span class="mono">ACCLIMATISING · 0 M</span>
+      <button class="entry__go" id="entry-go" type="button">Begin the climb <span aria-hidden="true">↧</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────────── fixed photographic stage ───────────────────────── -->
+<div class="stage" id="stage" aria-hidden="true">
+  <div class="plate" data-plate="0" data-band="base">
+    <picture class="picshell"><source type="image/avif" srcset="/assets/img/hero-wide-800.avif 800w, /assets/img/hero-wide-1280.avif 1280w, /assets/img/hero-wide-3200.avif 3200w" sizes="100vw" /><img class="layer layer--far" src="/assets/img/hero-wide-1280.webp" srcset="/assets/img/hero-wide-800.webp 800w, /assets/img/hero-wide-1280.webp 1280w" sizes="100vw" width="3200" height="1800" alt="" fetchpriority="high" decoding="async" /></picture>
+    <picture class="picshell"><source type="image/avif" srcset="/assets/img/base-mid-wide-800.avif 800w, /assets/img/base-mid-wide-1280.avif 1280w, /assets/img/base-mid-wide-3200.avif 3200w" sizes="100vw" /><img class="layer layer--mid" src="/assets/img/base-mid-wide-1280.webp" srcset="/assets/img/base-mid-wide-800.webp 800w, /assets/img/base-mid-wide-1280.webp 1280w" sizes="100vw" width="3200" height="1800" alt="" fetchpriority="high" decoding="async" /></picture>
+    <video aria-hidden="true" class="plate__video" id="hero-video" data-src="/assets/video/hero-loop.mp4" poster="/assets/video/hero-loop-poster.webp" muted playsinline preload="none" aria-hidden="true"></video>
+    <div class="plate__glow"></div>
+  </div>
+  <div class="plate" data-plate="1" data-band="forest">
+    <picture class="picshell"><source type="image/avif" data-srcset="/assets/img/forest-far-wide-800.avif 800w, /assets/img/forest-far-wide-1280.avif 1280w, /assets/img/forest-far-wide-2800.avif 2800w" sizes="100vw" /><img class="layer layer--far" data-src="/assets/img/forest-far-wide-1280.webp" data-srcset="/assets/img/forest-far-wide-800.webp 800w, /assets/img/forest-far-wide-1280.webp 1280w" sizes="100vw" width="2800" height="1575" alt="" loading="lazy" decoding="async" /></picture>
+    <picture class="picshell"><source type="image/avif" data-srcset="/assets/img/forest-wide-800.avif 800w, /assets/img/forest-wide-1280.avif 1280w, /assets/img/forest-wide-3200.avif 3200w" sizes="100vw" /><img class="layer layer--mid" data-src="/assets/img/forest-wide-1280.webp" data-srcset="/assets/img/forest-wide-800.webp 800w, /assets/img/forest-wide-1280.webp 1280w" sizes="100vw" width="3200" height="1800" alt="" loading="lazy" decoding="async" /></picture>
+    <img class="layer layer--near layer--svg" src="/assets/cut/trees.svg" alt="" loading="lazy" />
+    <div class="plate__glow"></div>
+  </div>
+  <div class="plate" data-plate="2" data-band="meadow">
+    <picture class="picshell"><source type="image/avif" data-srcset="/assets/img/summit-far-wide-800.avif 800w, /assets/img/summit-far-wide-1280.avif 1280w, /assets/img/summit-far-wide-3200.avif 3200w" sizes="100vw" /><img class="layer layer--far" data-src="/assets/img/summit-far-wide-1280.webp" data-srcset="/assets/img/summit-far-wide-800.webp 800w, /assets/img/summit-far-wide-1280.webp 1280w" sizes="100vw" width="3200" height="1800" alt="" loading="lazy" decoding="async" /></picture>
+    <picture class="picshell"><source type="image/avif" data-srcset="/assets/img/meadow-wide-800.avif 800w, /assets/img/meadow-wide-1280.avif 1280w, /assets/img/meadow-wide-2800.avif 2800w" sizes="100vw" /><img class="layer layer--mid" data-src="/assets/img/meadow-wide-1280.webp" data-srcset="/assets/img/meadow-wide-800.webp 800w, /assets/img/meadow-wide-1280.webp 1280w" sizes="100vw" width="2800" height="1575" alt="" loading="lazy" decoding="async" /></picture>
+    <img class="layer layer--near layer--svg" src="/assets/cut/grass.svg" alt="" loading="lazy" />
+    <div class="plate__glow"></div>
+  </div>
+  <div class="plate" data-plate="3" data-band="rock">
+    <picture class="picshell"><source type="image/avif" data-srcset="/assets/img/rock-wide-800.avif 800w, /assets/img/rock-wide-1280.avif 1280w, /assets/img/rock-wide-3200.avif 3200w" sizes="100vw" /><img class="layer layer--far" data-src="/assets/img/rock-wide-1280.webp" data-srcset="/assets/img/rock-wide-800.webp 800w, /assets/img/rock-wide-1280.webp 1280w" sizes="100vw" width="3200" height="1800" alt="" loading="lazy" decoding="async" /></picture>
+    <picture class="picshell"><source type="image/avif" data-srcset="/assets/img/rock-near-wide-800.avif 800w, /assets/img/rock-near-wide-1280.avif 1280w, /assets/img/rock-near-wide-2800.avif 2800w" sizes="100vw" /><img class="layer layer--mid" data-src="/assets/img/rock-near-wide-1280.webp" data-srcset="/assets/img/rock-near-wide-800.webp 800w, /assets/img/rock-near-wide-1280.webp 1280w" sizes="100vw" width="2800" height="1575" alt="" loading="lazy" decoding="async" /></picture>
+    <img class="layer layer--near" src="/assets/cut/ridge-rock.webp" alt="" loading="lazy" />
+    <div class="plate__glow"></div>
+  </div>
+  <div class="plate" data-plate="4" data-band="glacier">
+    <picture class="picshell"><source type="image/avif" data-srcset="/assets/img/glacier-far-wide-800.avif 800w, /assets/img/glacier-far-wide-1280.avif 1280w, /assets/img/glacier-far-wide-2800.avif 2800w" sizes="100vw" /><img class="layer layer--far" data-src="/assets/img/glacier-far-wide-1280.webp" data-srcset="/assets/img/glacier-far-wide-800.webp 800w, /assets/img/glacier-far-wide-1280.webp 1280w" sizes="100vw" width="2800" height="1575" alt="" loading="lazy" decoding="async" /></picture>
+    <picture class="picshell"><source type="image/avif" data-srcset="/assets/img/glacier-wide-800.avif 800w, /assets/img/glacier-wide-1280.avif 1280w, /assets/img/glacier-wide-2800.avif 2800w" sizes="100vw" /><img class="layer layer--mid" data-src="/assets/img/glacier-wide-1280.webp" data-srcset="/assets/img/glacier-wide-800.webp 800w, /assets/img/glacier-wide-1280.webp 1280w" sizes="100vw" width="2800" height="1575" alt="" loading="lazy" decoding="async" /></picture>
+    <img class="layer layer--near layer--svg" src="/assets/cut/seracs.svg" alt="" loading="lazy" />
+    <div class="plate__glow"></div>
+  </div>
+  <div class="plate" data-plate="5" data-band="summit">
+    <picture class="picshell"><source type="image/avif" data-srcset="/assets/img/summit-far-wide-800.avif 800w, /assets/img/summit-far-wide-1280.avif 1280w, /assets/img/summit-far-wide-3200.avif 3200w" sizes="100vw" /><img class="layer layer--far" data-src="/assets/img/summit-far-wide-1280.webp" data-srcset="/assets/img/summit-far-wide-800.webp 800w, /assets/img/summit-far-wide-1280.webp 1280w" sizes="100vw" width="3200" height="1800" alt="" loading="lazy" decoding="async" /></picture>
+    <picture class="picshell"><source type="image/avif" data-srcset="/assets/img/summit-wide-800.avif 800w, /assets/img/summit-wide-1280.avif 1280w, /assets/img/summit-wide-2800.avif 2800w" sizes="100vw" /><img class="layer layer--mid" data-src="/assets/img/summit-wide-1280.webp" data-srcset="/assets/img/summit-wide-800.webp 800w, /assets/img/summit-wide-1280.webp 1280w" sizes="100vw" width="2800" height="1575" alt="" loading="lazy" decoding="async" /></picture>
+    <img class="layer layer--near layer--svg" src="/assets/cut/ridge.svg" alt="" loading="lazy" />
+    <div class="plate__glow"></div>
+  </div>
+  <canvas class="ambient" id="ambient" aria-hidden="true"></canvas>
+  <div class="grade"></div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+</div>
+
+<!-- ───────────────────────── altimeter ───────────────────────── -->
+<aside class="rail" id="rail" aria-hidden="true">
+  <div class="rail__top mono">ALTITUDE</div>
+  <div class="rail__track">
+    <div class="rail__fill" id="rail-fill"></div>
+    <div class="rail__ticks" id="rail-ticks"></div>
+  </div>
+  <div class="rail__read"><span id="alt-num">0</span><i>m</i></div>
+  <div class="rail__band mono" id="alt-band">BASE CAMP</div>
+</aside>
+
+<p class="sr-only" id="alt-live" role="status" aria-live="polite" aria-atomic="true"></p>
+<div class="cursor" id="cursor" aria-hidden="true" style="display:none"><span id="cursor-alt">0 m</span></div>
+
+<!-- ───────────────────────── content ───────────────────────── -->
+<main id="climb"><span class="anchor-alias" id="main" tabindex="-1"></span>
+
+  <!-- 0 m -->
+  <section class="hero" data-alt="0" data-camp="base">
+    <div class="hero__grid">
+      <p class="eyebrow mono" data-reveal>0 M · BASE CAMP · IIIT MANIPUR</p>
+      <h1 class="hero__title">
+        <span class="line"><span>Yogita</span></span>
+        <span class="line line--alt"><span>Kumari</span></span>
+      </h1>
+      <p class="hero__sub" data-reveal>Logic and focus, artistry and care. I work on the model, then on the screen it lands on.</p>
+      <div class="hero__foot">
+        <a class="scroll-cue" href="#camp-1" data-reveal>
+          <span class="scroll-cue__line"></span>
+          <span class="mono">SCROLL TO CLIMB · 7,000 M</span>
+        </a>
+        <ul class="hero__links" data-reveal>
+          <li><a class="plink" href="https://github.com/yogitaranwa" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a class="plink" href="https://www.linkedin.com/in/yogita-kumari7" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a class="plink" href="https://codeforces.com/profile/Yogitakumari" target="_blank" rel="noopener">Codeforces</a></li>
+          <li><a class="plink plink--mail" href="mailto:yogita2004ranwa@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- camp I -->
+  <section class="camp camp--one" id="about" data-alt="1400" data-camp="Camp I">
+    <span class="anchor-alias" id="camp-1" aria-hidden="true"></span>
+    <header class="camp__head" data-reveal>
+      <span class="camp__chip mono">CAMP I</span>
+      <span class="camp__alt mono">1,400 M · TREELINE</span>
+    </header>
+    <div class="camp__body">
+      <div class="camp__text">
+        <h2 class="display" data-reveal>Starry<br /><em>Nights</em></h2>
+        <p class="epigraph" data-reveal>i live for the hope of it all</p>
+        <p class="lead" data-reveal>I'm <b>Yogita Kumari</b>, B.Tech CSE at IIIT Manipur, 2023–2027. I work on the model, then on the screen it lands on: ML and data on one side, product UX on the other.</p>
+        <div class="facts" data-reveal>
+          <div class="fact"><span class="mono">BASE</span><b>Pune, India</b></div>
+          <div class="fact"><span class="mono">STUDY</span><b>B.Tech CSE · 2023–27</b></div>
+          <div class="fact"><span class="mono">FOCUS</span><b>ML · full-stack · product</b></div>
+          <div class="fact"><span class="mono">CODEFORCES</span><b>1901 · Candidate Master</b></div>
+        </div>
+                <a class="pnext" href="/experience" data-reveal>Roles, education and the full kit →</a>
+        <a class="btn" href="https://drive.google.com/file/d/1RhjE5euXSeFj4PbenEVXWkIfOS6giIzK/view" target="_blank" rel="noopener" data-reveal>Download résumé <span aria-hidden="true">↘</span></a>
+      </div>
+      <figure class="camp__figure" data-reveal>
+        <picture><source type="image/avif" srcset="/assets/img/portrait-camp1-800.avif 800w, /assets/img/portrait-camp1-1600.avif 1600w" sizes="(max-width:900px) 88vw, 40vw" /><img src="/assets/img/portrait-camp1-800.webp" srcset="/assets/img/portrait-camp1-800.webp 800w" sizes="(max-width:900px) 88vw, 40vw" width="1600" height="2000" alt="Me, at Camp I" loading="lazy" decoding="async" /></picture>
+        <figcaption class="mono">PORTRAIT · IIIT MANIPUR</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- camp II -->
+  <section class="camp camp--two" id="experience" data-alt="2900" data-camp="Camp II">
+    <span class="anchor-alias" id="camp-2" aria-hidden="true"></span>
+    <header class="camp__head" data-reveal>
+      <span class="camp__chip mono">CAMP II</span>
+      <span class="camp__alt mono">2,900 M · ALPINE MEADOW</span>
+    </header>
+    <h2 class="display display--wide" data-reveal>The route<br /><em>so far.</em></h2>
+    <ol class="route">
+      <li class="route__item" data-reveal>
+        <span class="route__when mono">JAN 2027 — NOW</span>
+        <div class="route__what"><h3>Data Science Intern</h3><p class="route__where">Seagate Technology · Pune, onsite</p></div>
+      </li>
+      <li class="route__item" data-reveal>
+        <span class="route__when mono">OCT 2026 — NOW</span>
+        <div class="route__what"><h3>Applied AI Prototype Engineer</h3><p class="route__where">MagicHour AI · San Francisco, remote</p></div>
+      </li>
+      <li class="route__item" data-reveal>
+        <span class="route__when mono">SEP — OCT 2026</span>
+        <div class="route__what"><h3>Full Stack Developer Intern</h3><p class="route__where">Saralya.in · Gurugram, remote</p></div>
+      </li>
+    </ol>
+    <a class="pnext" href="/experience" data-reveal>All eight roles, education and awards →</a>
+  </section>
+
+  <!-- camp III -->
+  <section class="camp camp--three" id="work" data-alt="4700" data-camp="Camp III">
+    <span class="anchor-alias" id="camp-3" aria-hidden="true"></span>
+    <header class="camp__head" data-reveal>
+      <span class="camp__chip mono">CAMP III</span>
+      <span class="camp__alt mono">4,700 M · THE WALL</span>
+    </header>
+    <h2 class="display" data-reveal>Things I<br /><em>built.</em></h2>
+    <p class="lead lead--narrow" data-reveal>Taken from an idea to something that runs. Each card opens its repo.</p>
+    <p class="epigraph" data-reveal>luck never gives; it only lends</p>
+    <div class="works">
+      <article class="work" data-reveal>
+        <span class="work__idx mono">01</span>
+        <h3><a href="https://github.com/yogitaranwa/Renderello" target="_blank" rel="noopener">Renderello</a></h3>
+        <p class="work__kind mono">NOV — DEC 2026</p>
+        <p>A product photo goes in; studio-shoot variants come out, with the product’s own pixels kept exact while the scene is generated around it.</p>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>MagicHour AI</li></ul>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">02</span>
+        <h3><a href="https://github.com/yogitaranwa/MicroDrama" target="_blank" rel="noopener">DramaSaga</a></h3>
+        <p class="work__kind mono">OCT — NOV 2026</p>
+        <p>A script goes in; an audio-first episode comes out, staged and cut for continuity, planned before any spend.</p>
+        <ul class="tags"><li>Python</li><li>Whisper</li></ul>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">03</span>
+        <h3><a href="https://github.com/yogitaranwa/SocialScoutOps" target="_blank" rel="noopener">SocialScoutOps</a></h3>
+        <p class="work__kind mono">JUL — AUG 2026</p>
+        <p>Monitors nine public sources, scores and groups incidents, and alerts through Slack, Google Sheets and Resend.</p>
+        <ul class="tags"><li>Next.js</li><li>Express</li><li>SQLite</li><li>ONNX</li></ul>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">04</span>
+        <h3><a href="https://github.com/yogitaranwa/ArtGrid" target="_blank" rel="noopener">ArtGrid</a></h3>
+        <p class="work__kind mono">JAN — APR 2026</p>
+        <p>Maps a reference photo onto real paper with centimetre-scale grids and camera tracing.</p>
+        <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>C++/JNI</li><li>Go</li></ul>
+      </article>
+    </div>
+    <a class="pnext" href="/projects" data-reveal>All nineteen projects →</a>
+  </section>
+
+  <!-- arcade: one cabinet, one climb -->
+  <section class="arcade" id="arcade" data-alt="4700" data-camp="Arcade">
+    <header class="camp__head" data-reveal>
+      <span class="camp__chip mono">THE ARCADE</span>
+      <span class="camp__alt mono">4,700 M · REST DAY</span>
+    </header>
+    <div class="arcade__intro">
+      <h2 class="display" data-reveal>One climb,<br /><em>her holds.</em></h2>
+      <p class="lead" data-reveal>Seven hundred metres of ice between the rest day and the summit, and every hold on the face is something she shipped. Read the hold, time the swing, plant the flag at the top. Space or a tap; keyboard or thumb; your best stays on this device.</p>
+    </div>
+    <div class="cabs cabs--one">
+      <div class="ridge" id="ridge" data-reveal>
+            <p class="sr-only" id="game-live" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="ridge__hud">
+              <div class="ridge__alt"><span class="mono">ALTITUDE</span><b id="game-alt">6,100</b><i>m</i></div>
+              <div class="ridge__lives"><span class="mono">GRIPS</span><b id="game-lives">●●●</b></div>
+              <div class="ridge__best mono">BEST <span id="game-best">0</span> M</div>
+            </div>
+            <canvas id="ridge-canvas" width="1200" height="620" aria-label="Ice axe climbing game"></canvas>
+            <div class="ridge__overlay" id="ridge-overlay">
+              <p class="mono">THE FINAL PITCH · 900 M OF ICE</p>
+              <h3 class="display display--small">Plant the axe<br /><em>on the ice.</em></h3>
+              <p class="ridge__how">Holds slide down the face. Press <kbd>space</kbd> or tap when one crosses the axe. Three slips and you drop to Camp IV.</p>
+              <p class="ridge__keys mono">SPACE / CLICK TO SWING · ENTER TO START</p>
+              <button class="btn btn--solid" id="ridge-start" type="button">Start climbing</button>
+              <a class="ridge__skip mono" href="#summit">skip the climb →</a>
+            </div>
+            <div class="ridge__won" id="ridge-won">
+              <span class="mono">7,000 M · THE FLAG IS PLANTED</span>
+              <p class="display display--small">You're at<br /><em>the top.</em></p>
+              <p class="ridge__how" id="ridge-summary">—</p>
+              <a class="btn btn--solid" href="mailto:yogita2004ranwa@gmail.com">Let's talk ↗</a>
+              <a class="ridge__skip mono" href="#summit">walk to the summit ↓</a>
+            </div>
+          </div>
+    </div>
+    <div class="wall" id="wall" data-reveal>
+      <div class="wall__head">
+        <span class="mono">THE WALL · YOUR BEST</span>
+        <span class="mono wall__note">KEPT ON THIS DEVICE</span>
+      </div>
+      <ul class="wall__rows">
+        <li class="wall__row" data-game="climb">
+          <span class="wall__name">The ascent</span>
+          <span class="wall__bar"><i></i></span>
+          <span class="wall__val mono"><b>0</b> m</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- the pond -->
+  <section class="pond" id="pond">
+    <div class="pond__in">
+      <span class="mono" data-reveal>4,700 M · A STILL POOL ON THE LEDGE</span>
+      <h2 class="display display--small" data-reveal>Touch the<br /><em>water.</em></h2>
+      <p class="lead lead--narrow" data-reveal>Drag across the surface and it answers. Move gently and the rings spread; pull hard and the ice complains.</p>
+      <div class="pond__frame" data-reveal>
+        <canvas id="pond-canvas" width="1200" height="420" aria-label="A pool you can drag through"></canvas>
+        <span class="pond__hint mono">DRAG THE SURFACE</span>
+        <button class="btn pond__alt" id="pond-ripple" type="button">Send a ripple <kbd>R</kbd></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- the easel -->
+  <section class="easel" id="easel">
+    <div class="easel__in">
+      <span class="mono" data-reveal>4,700 M · THE LEDGE, AFTER DARK</span>
+      <h2 class="display display--small" data-reveal>Draw on<br /><em>it.</em></h2>
+      <p class="lead lead--narrow" data-reveal>Graphite on paper, the way the sketchbook works. Slow strokes bite, quick ones stay light. What you draw stays on this device and comes back when you do.</p>
+      <div class="easel__frame" id="easel-frame" data-reveal>
+        <canvas id="easel-paper" width="1200" height="520" aria-hidden="true"></canvas>
+        <canvas id="easel-ink" width="1200" height="520" aria-label="Draw here with a mouse, finger or stylus"></canvas>
+        <span class="easel__status mono" id="easel-status">NOTHING YET</span>
+      </div>
+      <div class="easel__bar" data-reveal>
+        <button class="easel__btn is-on" id="easel-draw" type="button">Draw <kbd>B</kbd></button>
+        <button class="easel__btn" id="easel-erase" type="button">Erase <kbd>E</kbd></button>
+        <button class="easel__btn" id="easel-undo" type="button">Undo <kbd>Z</kbd></button>
+        <button class="easel__btn" id="easel-clear" type="button">Clear</button>
+        <span class="mono easel__hint">[ AND ] CHANGE THE PENCIL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- glacier transition -->
+  <section class="vband" data-reveal-band>
+    <video aria-hidden="true" class="vband__video" data-slot="glacier" data-src="/assets/video/transition-glacier.mp4" poster="/assets/video/transition-glacier-poster.webp" muted playsinline preload="none" data-once="1"></video>
+    <div class="vband__copy">
+      <span class="mono">4,700 → 6,100 M</span>
+      <p class="display display--small">Blue ice.<br /><em>Mind the gap.</em></p>
+    </div>
+  </section>
+
+  <!-- camp IV -->
+  <section class="camp camp--four" id="showcase" data-alt="6100" data-camp="Camp IV">
+    <span class="anchor-alias" id="camp-4" aria-hidden="true"></span>
+    <header class="camp__head" data-reveal>
+      <span class="camp__chip mono">CAMP IV</span>
+      <span class="camp__alt mono">6,100 M · GLACIER</span>
+    </header>
+    <h2 class="display" data-reveal>Drawn, then<br /><em>shipped.</em></h2>
+    <p class="lead lead--narrow" data-reveal>Posters, dashboards and app screens from the design side. Tap any board to open it full size.</p>
+    <div class="gallery" id="gallery">
+      <figure class="shot" data-reveal data-src="/assets/gallery/design-aiphoto-1600.avif" data-cap="AI product photography">
+        <picture><source type="image/avif" srcset="/assets/gallery/design-aiphoto-800.avif 800w, /assets/gallery/design-aiphoto-1600.avif 1600w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" /><img src="/assets/gallery/design-aiphoto-800.webp" srcset="/assets/gallery/design-aiphoto-800.webp 800w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" width="1600" height="1200" alt="AI product photography set" loading="lazy" decoding="async" /></picture>
+        <figcaption><span class="mono">01</span> AI product photography</figcaption>
+      </figure>
+      <figure class="shot" data-reveal data-src="/assets/gallery/design-app-1600.avif" data-cap="App — screen set">
+        <picture><source type="image/avif" srcset="/assets/gallery/design-app-800.avif 800w, /assets/gallery/design-app-1600.avif 1600w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" /><img src="/assets/gallery/design-app-800.webp" srcset="/assets/gallery/design-app-800.webp 800w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" width="1600" height="1431" alt="App screen set" loading="lazy" decoding="async" /></picture>
+        <figcaption><span class="mono">02</span> App screens</figcaption>
+      </figure>
+      <figure class="shot" data-reveal data-src="/assets/gallery/design-websites-1600.avif" data-cap="Websites — visual language">
+        <picture><source type="image/avif" srcset="/assets/gallery/design-websites-800.avif 800w, /assets/gallery/design-websites-1600.avif 1600w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" /><img src="/assets/gallery/design-websites-800.webp" srcset="/assets/gallery/design-websites-800.webp 800w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" width="1600" height="1127" alt="Website design boards" loading="lazy" decoding="async" /></picture>
+        <figcaption><span class="mono">03</span> Website systems</figcaption>
+      </figure>
+      <figure class="shot" data-reveal data-src="/assets/gallery/design-social-1600.avif" data-cap="Social — campaign set">
+        <picture><source type="image/avif" srcset="/assets/gallery/design-social-800.avif 800w, /assets/gallery/design-social-1600.avif 1600w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" /><img src="/assets/gallery/design-social-800.webp" srcset="/assets/gallery/design-social-800.webp 800w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" width="1600" height="994" alt="Social media campaign set" loading="lazy" decoding="async" /></picture>
+        <figcaption><span class="mono">04</span> Social campaign</figcaption>
+      </figure>
+      <figure class="shot" data-reveal data-src="/assets/gallery/design-techfest-1600.avif" data-cap="Techfest — event identity">
+        <picture><source type="image/avif" srcset="/assets/gallery/design-techfest-800.avif 800w, /assets/gallery/design-techfest-1600.avif 1600w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" /><img src="/assets/gallery/design-techfest-800.webp" srcset="/assets/gallery/design-techfest-800.webp 800w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" width="1600" height="1127" alt="Techfest identity board" loading="lazy" decoding="async" /></picture>
+        <figcaption><span class="mono">05</span> Techfest identity</figcaption>
+      </figure>
+      <figure class="shot" data-reveal data-src="/assets/gallery/design-dashboard-1600.avif" data-cap="Dashboard — data views">
+        <picture><source type="image/avif" srcset="/assets/gallery/design-dashboard-800.avif 800w, /assets/gallery/design-dashboard-1600.avif 1600w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" /><img src="/assets/gallery/design-dashboard-800.webp" srcset="/assets/gallery/design-dashboard-800.webp 800w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" width="1600" height="927" alt="Dashboard design" loading="lazy" decoding="async" /></picture>
+        <figcaption><span class="mono">06</span> Dashboard</figcaption>
+      </figure>
+    </div>
+    <p class="fine mono" data-reveal>OFF THE CLOCK · Actuarial science · creative writing · sketching and painting · reading · music · vlogging</p>
+    <p class="epigraph epigraph--caption" data-reveal>taste is what survives the disappointment</p>
+    <a class="pnext" href="/showcase" data-reveal>Design boards, LinkedIn posts and the sketchbook →</a>
+  </section>
+
+  <!-- let's talk -->
+  <section class="cta" id="lets-talk">
+    <div class="cta__in">
+      <span class="mono cta__alt" data-reveal>CAMP III · AN OPEN LINE</span>
+      <h2 class="display" data-reveal>Let’s<br /><em>talk.</em></h2>
+      <p class="lead" data-reveal>Machine learning, full-stack or product design: if there is a role or a build in mind, the fastest way in is email.</p>
+      <div class="cta__links" data-reveal>
+        <a class="cta__link" href="mailto:yogita2004ranwa@gmail.com">yogita2004ranwa@gmail.com</a>
+        <a class="cta__link" href="https://www.linkedin.com/in/yogita-kumari7" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="cta__link" href="https://github.com/yogitaranwa" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <a class="pnext" href="/contact" data-reveal>The contact page →</a>
+    </div>
+  </section>
+
+  <!-- summit transition -->
+  <section class="vband vband--tall" data-reveal-band>
+    <video aria-hidden="true" class="vband__video" data-slot="summit" data-src="/assets/video/transition-summit.mp4" poster="/assets/video/transition-summit-poster.webp" muted playsinline preload="none" data-once="1"></video>
+    <div class="vband__copy">
+      <span class="mono">6,100 → 7,000 M</span>
+      <p class="display display--small">The last<br /><em>pitch.</em></p>
+    </div>
+  </section>
+
+  <!-- camp V : the flag the climb plants -->
+  <section class="camp camp--five" id="summit-ridge" data-alt="7000" data-camp="Camp V">
+    <span class="anchor-alias" id="camp-5" aria-hidden="true"></span>
+    <header class="camp__head" data-reveal>
+      <span class="camp__chip mono">CAMP V</span>
+      <span class="camp__alt mono">7,000 M · SUMMIT RIDGE</span>
+    </header>
+    <div class="flagline">
+      <div class="flagline__pole" data-reveal aria-hidden="true">
+        <span class="flagline__flag"></span>
+        <span class="flagline__base"></span>
+      </div>
+      <div class="flagline__copy">
+        <h2 class="display display--small" data-reveal>The flag<br /><em>is hers.</em></h2>
+        <p class="lead" data-reveal>Nineteen holds, seven hundred metres of ice, one flag. Every hold on the way up is a thing she shipped. Climb it at the rest day and this is where it stands.</p>
+        <p class="mono flagline__meta" data-reveal>SUMMIT · 7,000 M · 18°33′N 73°57′E</p>
+        <a class="pnext" href="#arcade" data-reveal>Play the climb again ↑</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- summit -->
+  <section class="summit" id="summit">
+    <div class="summit__inner">
+      <span class="mono summit__alt">7,000 M · 18°33′N 73°57′E</span>
+      <h2 class="display display--huge" data-reveal>Say<br /><em>hello.</em></h2>
+      <p class="lead" data-reveal>Looking for machine learning, full-stack and product design roles. Fastest way in is email.</p>
+      <p class="epigraph" data-reveal>i strive to be the one</p>
+      <ul class="summit__contact" data-reveal>
+        <li><span class="mono">EMAIL</span><a class="plink plink--mail" href="mailto:yogita2004ranwa@gmail.com">yogita2004ranwa@gmail.com</a></li>
+        <li><span class="mono">GITHUB</span><a class="plink" href="https://github.com/yogitaranwa" target="_blank" rel="noopener">github.com/yogitaranwa</a></li>
+        <li><span class="mono">LINKEDIN</span><a class="plink" href="https://www.linkedin.com/in/yogita-kumari7" target="_blank" rel="noopener">in/yogita-kumari7</a></li>
+        <li><span class="mono">CODEFORCES</span><a class="plink" href="https://codeforces.com/profile/Yogitakumari" target="_blank" rel="noopener">codeforces.com/profile/Yogitakumari</a></li>
+        <li><span class="mono">FIGMA</span><a class="plink" href="https://www.figma.com/@yogitakumari" target="_blank" rel="noopener">figma.com/@yogitakumari</a></li>
+        <li><span class="mono">INSTAGRAM</span><a class="plink" href="https://www.instagram.com/my_graphites_grit" target="_blank" rel="noopener">@my_graphites_grit</a></li>
+        <li><span class="mono">UNSTOP</span><a class="plink" href="https://unstop.com/u/yogitkum61631" target="_blank" rel="noopener">unstop.com/u/yogitkum61631</a></li>
+        <li><span class="mono">BASE</span><span>Pune, India · open to relocating</span></li>
+      </ul>
+      <a class="pnext" href="/contact" data-reveal>Contact page →</a>
+      <footer class="foot">
+      <span class="visits mono" data-visits hidden></span>
+        <p class="mono"><img class="fmark" src="/assets/marks/mark-sunflower-face.svg" width="26" height="26" alt="" aria-hidden="true" />Designed and built by Yogita Kumari · 2026</p>
+      </footer>
+    </div>
+  </section>
+</main>
+
+
+<!-- The CV. One source, two uses: it is the sheet that R opens over the scene, and
+     it is the whole of pages/cv.html, which tools/cv-pdf.mjs prints to the PDF
+     that the recruiter-mode button downloads. Facts only, all of them already on
+     the site; nothing here is invented for the sheet. -->
+<article class="cv" id="cv" aria-label="Curriculum vitae" hidden>
+  <header class="cv__head">
+    <div>
+      <h1 class="cv__name">Yogita Kumari</h1>
+      <p class="cv__role">Design engineer · machine learning, full-stack, product</p>
+    </div>
+    <ul class="cv__contact">
+      <li><a href="mailto:yogita2004ranwa@gmail.com">yogita2004ranwa@gmail.com</a></li>
+      <li><a href="https://yogitakumari.vercel.app">yogitakumari.vercel.app</a></li>
+      <li><a href="https://github.com/yogitaranwa">github.com/yogitaranwa</a></li>
+      <li><a href="https://www.linkedin.com/in/yogita-kumari7">linkedin.com/in/yogita-kumari7</a></li>
+      <li>Pune, India · open to relocating</li>
+    </ul>
+  </header>
+
+  <p class="cv__summary">B.Tech Computer Science, IIIT Senapati, Manipur (2023–2027). I work on the model, then on the screen it lands on: ML and data on one side, product design on the other. Codeforces 1901, Candidate Master.</p>
+
+  <section class="cv__sec">
+    <h2>Experience</h2>
+    <ul class="cv__list">
+      <li><span class="cv__when">Jan 2027 — now</span><div><b>Data Science Intern</b> · Seagate Technology, Pune<span class="cv__note">Fleet health in C++ and Python: failure prediction, redeployment and security advising, CI/CD in Jenkins, Docker and GitLab.</span></div></li>
+      <li><span class="cv__when">Oct 2026 — now</span><div><b>Applied AI Prototype Engineer</b> · MagicHour AI, San Francisco (remote)<span class="cv__note">Renderello keeps a product's own pixels exact while generating the scene around it; MicroDrama plans an audio-first episode before any spend.</span></div></li>
+      <li><span class="cv__when">Sep — Oct 2026</span><div><b>Full Stack Developer Intern</b> · Saralya.in, Gurugram (remote)<span class="cv__note">SaralCollect: borrower portfolio import, dashboard and analytics views on a React client and Node API.</span></div></li>
+      <li><span class="cv__when">May — Jul 2026</span><div><b>Research Intern, AMRUT-funded</b> · CTRANS, IIT Roorkee<span class="cv__note">Delhi bus transit analytics: route geometry corrected across 80 routes, 100 m travel times served through FastAPI and MapLibre.</span></div></li>
+      <li><span class="cv__when">May — Aug 2026</span><div><b>Research Intern, ML/SLM lead</b> · IIIT Bangalore (remote)<span class="cv__note">Three-tier cascade in Python, local Phi-4-mini through Ollama, 32 gradient-boosting regressors estimating per-tier latency.</span></div></li>
+      <li><span class="cv__when">Oct 2025 — Jul 2026</span><div><b>Software Designer Intern</b> · Altbridge Partners, Singapore (remote)<span class="cv__note">Fintech onboarding flows and clickable prototypes in Figma, tied to a measured retention lift.</span></div></li>
+      <li><span class="cv__when">May — Jul 2025</span><div><b>UI/UX Design Intern</b> · AliveHire, Noida (remote)<span class="cv__note">Job-portal interfaces: engagement up 30%, bounce down 20% through usability testing.</span></div></li>
+      <li><span class="cv__when">May — Jul 2025</span><div><b>SDE Intern</b> · Lumovate Intelligence (remote)<span class="cv__note">Frontend features in HTML, CSS and JavaScript, with wireframes and UI reviews across the product lifecycle.</span></div></li>
+    </ul>
+  </section>
+
+  <section class="cv__sec">
+    <h2>Selected projects</h2>
+    <ul class="cv__list cv__list--tight">
+      <li><span class="cv__when">2026</span><div><b>Renderello</b> — product photography that keeps the product's own pixels exact; Python, FastAPI, Magic Hour models.</div></li>
+      <li><span class="cv__when">2026</span><div><b>DramaSaga</b> — script to audio-first episode, staged and cut for continuity; Python, Whisper.</div></li>
+      <li><span class="cv__when">2026</span><div><b>SocialScoutOps</b> — nine public sources monitored, scored and alerted; Next.js, Express, SQLite, ONNX.</div></li>
+      <li><span class="cv__when">2026</span><div><b>ArtGrid</b> — reference photo onto real paper with centimetre grids and camera tracing; Kotlin, Compose, C++/JNI.</div></li>
+    </ul>
+  </section>
+
+  <section class="cv__sec cv__sec--split">
+    <div>
+      <h2>Education</h2>
+      <ul class="cv__list cv__list--tight">
+        <li><span class="cv__when">2023 — 2027</span><div><b>B.Tech CSE</b> · IIIT Senapati, Manipur · CPI 8</div></li>
+        <li><span class="cv__when">2020 — 2022</span><div><b>High School, Science</b> · Army Public School, Jaipur · 88.8% / 93.6%</div></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Awards</h2>
+      <ul class="cv__list cv__list--tight">
+        <li><span class="cv__when">2026</span><div>ICPC AlgoQueen · Top 250, Manipur State Topper</div></li>
+        <li><span class="cv__when">2026</span><div>Adobe India Student Insider</div></li>
+        <li><span class="cv__when">2020</span><div>NTSE Scholar</div></li>
+        <li><span class="cv__when">2026</span><div>Three-year MOU with Manipur Technological Hub for AgriHive</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cv__sec">
+    <h2>Skills</h2>
+    <p class="cv__skills"><b>Languages</b> C++ · Python · JavaScript · TypeScript · SQL · Dart<br />
+      <b>AI / ML</b> PyTorch · TensorFlow · scikit-learn · CNNs · CLIP · Word2Vec · GANs<br />
+      <b>Backend</b> FastAPI · Node.js · Express · Spring · REST · Docker<br />
+      <b>Data</b> PostgreSQL · MongoDB · Firebase · Redis · Power BI<br />
+      <b>Frontend</b> React · Redux · Angular · Flutter · Tailwind · Figma<br />
+      <b>Deployment</b> Docker · Kubernetes · GitHub Actions · GCP · CI/CD · Kafka<br />
+      <b>Agentic</b> LangGraph · LangChain · RAG · Ollama · Gemini API</p>
+  </section>
+
+  <footer class="cv__foot">
+    <span>Full portfolio, projects and design boards: <a href="https://yogitakumari.vercel.app">yogitakumari.vercel.app</a></span>
+    <span class="cv__actions">
+      <a class="cv__dl" href="/assets/cv/Yogita-Kumari-CV.pdf" download="Yogita-Kumari-CV.pdf">Download PDF ↓</a>
+      <span class="cv__print">or print this page with ⌘P / Ctrl P</span>
+    </span>
+  </footer>
+</article>
+
+<script src="/src/js/dev.js"></script>
+<script src="/src/js/cursor-layer.js"></script>
+<script src="/src/js/app.js"></script>
+<script src="/src/js/plates.js"></script>
+<script src="/src/js/pointer.js"></script>
+<script src="/src/js/arcade/climb.js"></script>
+<script src="/src/js/scores.js"></script>
+<script src="/src/js/pond.js"></script>
+<script src="/src/js/easel.js"></script>
+<script src="/src/js/living.js"></script>
+<script src="/src/js/films.js"></script>
+<script src="/src/js/motion.js"></script>
+<script src="/src/js/senses.js"></script>
+<script src="/src/js/weather.js"></script>
+<script src="/src/js/terrain.js"></script>
+<script src="/src/js/lightbox.js"></script>
+<script src="/src/js/recruiter.js"></script>
+<script src="/src/js/counter.js"></script>
+</body>
+</html>

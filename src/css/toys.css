@@ -1,0 +1,90 @@
+/* ─────────────────────────────────────────────────────────────
+   toys — the wall, the pond, the ice-axe card, the easel
+   ───────────────────────────────────────────────────────────── */
+/* ── the wall: one place for the three bests ─────────────── */
+.wall{margin-top:clamp(22px,3.4vh,34px);border:1px solid var(--line);background:rgba(4,8,12,.55)}
+.wall__head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:12px clamp(14px,2vw,22px);border-bottom:1px solid var(--line);color:var(--ember)}
+.wall__note{color:var(--faint);font-size:.52rem;letter-spacing:.14em}
+.wall__rows{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--line)}
+.wall__row{display:grid;grid-template-columns:minmax(120px,1fr) minmax(80px,2fr) auto;align-items:center;
+  gap:clamp(10px,2vw,22px);padding:12px clamp(14px,2vw,22px);background:rgba(4,8,12,.72)}
+.wall__name{font-family:var(--serif);font-size:clamp(16px,1.5vw,20px);color:rgba(242,245,242,.72)}
+.wall__row.is-set .wall__name{color:var(--snow)}
+.wall__bar{position:relative;height:4px;background:rgba(242,245,242,.12);border-radius:100px;overflow:hidden}
+.wall__bar i{display:block;height:100%;width:0;border-radius:100px;
+  background:linear-gradient(90deg,var(--ice),var(--ember));transition:width .6s var(--ease)}
+.wall__val{color:var(--faint);font-size:.62rem;letter-spacing:.12em;white-space:nowrap}
+.wall__val b{color:var(--snow);font-size:.86rem;letter-spacing:0}
+.wall__row.is-cleared .wall__val b{color:var(--ember)}
+.wall__row.is-cleared .wall__name::after{content:" · CLEARED";font-family:var(--mono);font-size:.5rem;
+  letter-spacing:.14em;color:var(--ember)}
+@media (max-width:520px){
+  .wall__row{grid-template-columns:1fr auto;gap:6px 12px;padding:12px 14px}
+  .wall__bar{grid-column:1 / -1;order:3}
+}
+
+/* ── the pond: water you can push around ─────────────────── */
+.pond{position:relative;padding:clamp(56px,10vh,110px) var(--pad);background:#04070a}
+.pond__in{max-width:var(--maxw);margin:0 auto;display:grid;gap:14px}
+.pond__in>.mono{color:var(--ember);font-size:.6rem;letter-spacing:.18em}
+.pond__frame{position:relative;margin-top:clamp(16px,3vh,28px);border:1px solid var(--line);
+  border-radius:14px;overflow:hidden;background:#061620;cursor:crosshair}
+.pond__frame canvas{display:block;width:100%;height:auto;touch-action:none}
+.pond__hint{position:absolute;left:14px;bottom:12px;color:rgba(242,245,242,.55);font-size:.52rem;letter-spacing:.16em;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.pond__frame{cursor:default}}
+
+/* ── the third cabinet: a real card that leads to the climb ── */
+.cabs{grid-template-columns:repeat(2,1fr)}
+.cab--axe{grid-column:1 / -1;text-decoration:none;display:grid;grid-template-rows:auto 1fr auto;
+  transition:border-color .35s var(--ease),transform .35s var(--ease),background .35s var(--ease)}
+.cab--axe:hover,.cab--axe:focus-visible{border-color:rgba(233,161,90,.55);transform:translateY(-3px);outline:none}
+.cab--axe:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+.cab__screen--axe{position:relative;display:grid;align-content:center;gap:10px;min-height:clamp(170px,22vw,240px);
+  padding:clamp(20px,3vw,38px);overflow:hidden;
+  background:linear-gradient(160deg,#12303f,#0b1d27 60%,#071219)}
+.axe__copy{position:relative;z-index:2;display:grid;gap:8px;color:var(--snow)}
+.axe__copy .mono{color:rgba(242,245,242,.55);font-size:.56rem;letter-spacing:.16em}
+.axe__copy b{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.2vw,40px);line-height:1.05}
+.axe__copy em{color:var(--ice);font-style:italic}
+.axe__route{position:absolute;inset:0;z-index:1}
+.axe__route i{position:absolute;width:clamp(14px,1.6vw,22px);height:clamp(10px,1.2vw,16px);
+  background:rgba(206,232,246,.5);clip-path:polygon(0% 60%,40% 0%,100% 30%,80% 100%,20% 90%)}
+.axe__route i:nth-child(1){left:56%;top:70%}
+.axe__route i:nth-child(2){left:63%;top:52%}
+.axe__route i:nth-child(3){left:70%;top:62%}
+.axe__route i:nth-child(4){left:77%;top:40%}
+.axe__route i:nth-child(5){left:84%;top:26%}
+.axe__route i:nth-child(6){left:90%;top:12%}
+@media (max-width:760px){.cab--axe{grid-column:auto}}
+
+/* ── the easel ───────────────────────────────────────────── */
+.easel{position:relative;padding:clamp(56px,10vh,110px) var(--pad);background:#04070a}
+.easel__in{max-width:var(--maxw);margin:0 auto;display:grid;gap:14px}
+.easel__in>.mono{color:var(--ember);font-size:.6rem;letter-spacing:.18em}
+.easel__frame{position:relative;margin-top:clamp(16px,3vh,28px);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;background:#efece4;aspect-ratio:1200/520}
+.easel__frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#easel-paper{background:#efece4}
+#easel-ink{touch-action:none;cursor:crosshair}
+.easel__status{position:absolute;left:14px;bottom:12px;color:rgba(28,26,24,.5);font-size:.5rem;letter-spacing:.16em;pointer-events:none}
+.easel__bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.easel__btn{appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:7px 15px;
+  border:1px solid rgba(242,245,242,.22);border-radius:100px;background:transparent;color:var(--snow);
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
+  transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.easel__btn:hover{background:rgba(242,245,242,.08)}
+.easel__btn.is-on{background:var(--snow);color:#06090b;border-color:var(--snow)}
+.easel__btn:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+.easel__btn kbd{font-family:var(--mono);font-size:.5rem;opacity:.6;border:1px solid currentColor;
+  padding:1px 4px;border-radius:3px}
+.easel__hint{color:var(--faint);font-size:.5rem;letter-spacing:.14em;margin-left:auto}
+@media (max-width:760px){.easel__hint{margin-left:0;width:100%}}
+
+/* the altimeter rail is fixed at the right edge; give the score columns a
+   gutter so no readout ever sits beside it */
+@media (min-width:1000px){
+  .wall__head,.wall__row{padding-right:calc(clamp(14px,2vw,22px) + 68px)}
+  .cab__bar{padding-right:calc(16px + 68px)}
+}
+

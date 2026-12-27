@@ -1,0 +1,83 @@
+<!-- The CV. One source, two uses: it is the sheet that R opens over the scene, and
+     it is the whole of pages/cv.html, which tools/cv-pdf.mjs prints to the PDF
+     that the recruiter-mode button downloads. Facts only, all of them already on
+     the site; nothing here is invented for the sheet. -->
+<article class="cv" id="cv" aria-label="Curriculum vitae" hidden>
+  <header class="cv__head">
+    <div>
+      <h1 class="cv__name">Yogita Kumari</h1>
+      <p class="cv__role">Design engineer · machine learning, full-stack, product</p>
+    </div>
+    <ul class="cv__contact">
+      <li><a href="mailto:yogita2004ranwa@gmail.com">yogita2004ranwa@gmail.com</a></li>
+      <li><a href="https://yogitakumari.vercel.app">yogitakumari.vercel.app</a></li>
+      <li><a href="https://github.com/yogitaranwa">github.com/yogitaranwa</a></li>
+      <li><a href="https://www.linkedin.com/in/yogita-kumari7">linkedin.com/in/yogita-kumari7</a></li>
+      <li>Pune, India · open to relocating</li>
+    </ul>
+  </header>
+
+  <p class="cv__summary">B.Tech Computer Science, IIIT Senapati, Manipur (2023–2027). I work on the model, then on the screen it lands on: ML and data on one side, product design on the other. Codeforces 1901, Candidate Master.</p>
+
+  <section class="cv__sec">
+    <h2>Experience</h2>
+    <ul class="cv__list">
+      <li><span class="cv__when">Jan 2027 — now</span><div><b>Data Science Intern</b> · Seagate Technology, Pune<span class="cv__note">Fleet health in C++ and Python: failure prediction, redeployment and security advising, CI/CD in Jenkins, Docker and GitLab.</span></div></li>
+      <li><span class="cv__when">Oct 2026 — now</span><div><b>Applied AI Prototype Engineer</b> · MagicHour AI, San Francisco (remote)<span class="cv__note">Renderello keeps a product's own pixels exact while generating the scene around it; MicroDrama plans an audio-first episode before any spend.</span></div></li>
+      <li><span class="cv__when">Sep — Oct 2026</span><div><b>Full Stack Developer Intern</b> · Saralya.in, Gurugram (remote)<span class="cv__note">SaralCollect: borrower portfolio import, dashboard and analytics views on a React client and Node API.</span></div></li>
+      <li><span class="cv__when">May — Jul 2026</span><div><b>Research Intern, AMRUT-funded</b> · CTRANS, IIT Roorkee<span class="cv__note">Delhi bus transit analytics: route geometry corrected across 80 routes, 100 m travel times served through FastAPI and MapLibre.</span></div></li>
+      <li><span class="cv__when">May — Aug 2026</span><div><b>Research Intern, ML/SLM lead</b> · IIIT Bangalore (remote)<span class="cv__note">Three-tier cascade in Python, local Phi-4-mini through Ollama, 32 gradient-boosting regressors estimating per-tier latency.</span></div></li>
+      <li><span class="cv__when">Oct 2025 — Jul 2026</span><div><b>Software Designer Intern</b> · Altbridge Partners, Singapore (remote)<span class="cv__note">Fintech onboarding flows and clickable prototypes in Figma, tied to a measured retention lift.</span></div></li>
+      <li><span class="cv__when">May — Jul 2025</span><div><b>UI/UX Design Intern</b> · AliveHire, Noida (remote)<span class="cv__note">Job-portal interfaces: engagement up 30%, bounce down 20% through usability testing.</span></div></li>
+      <li><span class="cv__when">May — Jul 2025</span><div><b>SDE Intern</b> · Lumovate Intelligence (remote)<span class="cv__note">Frontend features in HTML, CSS and JavaScript, with wireframes and UI reviews across the product lifecycle.</span></div></li>
+    </ul>
+  </section>
+
+  <section class="cv__sec">
+    <h2>Selected projects</h2>
+    <ul class="cv__list cv__list--tight">
+      <li><span class="cv__when">2026</span><div><b>Renderello</b> — product photography that keeps the product's own pixels exact; Python, FastAPI, Magic Hour models.</div></li>
+      <li><span class="cv__when">2026</span><div><b>DramaSaga</b> — script to audio-first episode, staged and cut for continuity; Python, Whisper.</div></li>
+      <li><span class="cv__when">2026</span><div><b>SocialScoutOps</b> — nine public sources monitored, scored and alerted; Next.js, Express, SQLite, ONNX.</div></li>
+      <li><span class="cv__when">2026</span><div><b>ArtGrid</b> — reference photo onto real paper with centimetre grids and camera tracing; Kotlin, Compose, C++/JNI.</div></li>
+    </ul>
+  </section>
+
+  <section class="cv__sec cv__sec--split">
+    <div>
+      <h2>Education</h2>
+      <ul class="cv__list cv__list--tight">
+        <li><span class="cv__when">2023 — 2027</span><div><b>B.Tech CSE</b> · IIIT Senapati, Manipur · CPI 8</div></li>
+        <li><span class="cv__when">2020 — 2022</span><div><b>High School, Science</b> · Army Public School, Jaipur · 88.8% / 93.6%</div></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Awards</h2>
+      <ul class="cv__list cv__list--tight">
+        <li><span class="cv__when">2026</span><div>ICPC AlgoQueen · Top 250, Manipur State Topper</div></li>
+        <li><span class="cv__when">2026</span><div>Adobe India Student Insider</div></li>
+        <li><span class="cv__when">2020</span><div>NTSE Scholar</div></li>
+        <li><span class="cv__when">2026</span><div>Three-year MOU with Manipur Technological Hub for AgriHive</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cv__sec">
+    <h2>Skills</h2>
+    <p class="cv__skills"><b>Languages</b> C++ · Python · JavaScript · TypeScript · SQL · Dart<br />
+      <b>AI / ML</b> PyTorch · TensorFlow · scikit-learn · CNNs · CLIP · Word2Vec · GANs<br />
+      <b>Backend</b> FastAPI · Node.js · Express · Spring · REST · Docker<br />
+      <b>Data</b> PostgreSQL · MongoDB · Firebase · Redis · Power BI<br />
+      <b>Frontend</b> React · Redux · Angular · Flutter · Tailwind · Figma<br />
+      <b>Deployment</b> Docker · Kubernetes · GitHub Actions · GCP · CI/CD · Kafka<br />
+      <b>Agentic</b> LangGraph · LangChain · RAG · Ollama · Gemini API</p>
+  </section>
+
+  <footer class="cv__foot">
+    <span>Full portfolio, projects and design boards: <a href="https://yogitakumari.vercel.app">yogitakumari.vercel.app</a></span>
+    <span class="cv__actions">
+      <a class="cv__dl" href="/assets/cv/Yogita-Kumari-CV.pdf" download="Yogita-Kumari-CV.pdf">Download PDF ↓</a>
+      <span class="cv__print">or print this page with ⌘P / Ctrl P</span>
+    </span>
+  </footer>
+</article>

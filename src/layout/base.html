@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{> head}}</head>
+<body class="{{bodyClass}}">
+{{#if nav}}{{> nav}}
+{{/if}}{{content}}
+{{#if footer}}
+{{> footer}}
+{{/if}}{{#if cv}}{{> cv}}
+{{/if}}{{scripts}}
+</body>
+</html>

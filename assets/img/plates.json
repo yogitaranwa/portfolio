@@ -1,0 +1,123 @@
+{
+ "hero": {
+  "source": "alpine-sunrise.jpg",
+  "orig": [
+   3840,
+   2561
+  ],
+  "anchor": [
+   0.5,
+   0.55
+  ]
+ },
+ "base-mid": {
+  "source": "golden-valley.jpg",
+  "orig": [
+   3840,
+   3072
+  ],
+  "anchor": [
+   0.5,
+   0.5
+  ]
+ },
+ "forest": {
+  "source": "forest.jpg",
+  "orig": [
+   3840,
+   2561
+  ],
+  "anchor": [
+   0.5,
+   0.45
+  ]
+ },
+ "forest-far": {
+  "source": "far-peaks.jpg",
+  "orig": [
+   3840,
+   2360
+  ],
+  "anchor": [
+   0.5,
+   0.5
+  ]
+ },
+ "meadow": {
+  "source": "meadow.jpg",
+  "orig": [
+   3840,
+   2560
+  ],
+  "anchor": [
+   0.5,
+   0.5
+  ]
+ },
+ "rock": {
+  "source": "layers-sunset.jpg",
+  "orig": [
+   3840,
+   2160
+  ],
+  "anchor": [
+   0.5,
+   0.55
+  ]
+ },
+ "rock-near": {
+  "source": "rock.jpg",
+  "orig": [
+   3840,
+   2563
+  ],
+  "anchor": [
+   0.5,
+   0.5
+  ]
+ },
+ "glacier": {
+  "source": "glacier.jpg",
+  "orig": [
+   3840,
+   2562
+  ],
+  "anchor": [
+   0.5,
+   0.5
+  ]
+ },
+ "glacier-far": {
+  "source": "snow.jpg",
+  "orig": [
+   3840,
+   2560
+  ],
+  "anchor": [
+   0.5,
+   0.45
+  ]
+ },
+ "summit": {
+  "source": "snow.jpg",
+  "orig": [
+   3840,
+   2560
+  ],
+  "anchor": [
+   0.5,
+   0.5
+  ]
+ },
+ "summit-far": {
+  "source": "alpine-sunrise.jpg",
+  "orig": [
+   3840,
+   2561
+  ],
+  "anchor": [
+   0.5,
+   0.6
+  ]
+ }
+}

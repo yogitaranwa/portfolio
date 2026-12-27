@@ -1,0 +1,44 @@
+/* ─────────────────────────────────────────────────────────────
+   responsive — the reveal defaults and the breakpoints the climb answers to
+   ───────────────────────────────────────────────────────────── */
+/* ── reveal ──────────────────────────────────────────────── */
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+[data-reveal].in{opacity:1;transform:none}
+
+/* ── responsive ──────────────────────────────────────────── */
+@media (max-width:1024px){
+  .camp__body{grid-template-columns:1fr}
+  .camp__figure{order:-1;max-width:420px}
+  .works{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(4,1fr)}
+  .shot--tall{grid-column:span 4;grid-row:auto}
+  .route__item{grid-template-columns:1fr;gap:8px}
+}
+@media (max-width:760px){
+  .hero__title{font-size:clamp(56px,18vw,110px);line-height:1.02}
+  .hero__title .line{padding-bottom:.14em;margin-bottom:-.1em}
+  .ridge__overlay,.ridge__won{padding-top:96px;align-content:start}
+  section{padding-bottom:calc(clamp(90px,16vh,190px) + 30px)}
+  .rail{top:0;left:0;right:0;bottom:auto;transform:none;display:block;mix-blend-mode:normal;padding:0}
+  .rail__top{display:none}
+  .rail__track{position:absolute;top:0;left:0;width:100%;height:2px;background:rgba(255,255,255,.14)}
+  .rail__fill{height:2px;width:0}
+  .rail__ticks{display:none}
+  .rail__read{position:fixed;top:calc(8px + env(safe-area-inset-top));right:12px;font-size:.78rem;
+    background:rgba(4,7,10,.5);backdrop-filter:blur(8px);padding:3px 9px;border-radius:100px}
+  .rail__band{position:fixed;top:calc(32px + env(safe-area-inset-top));right:12px;max-width:none;font-size:.5rem;opacity:.75}
+  .cursor{display:none}
+  .summit__contact{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .shot--tall{grid-column:span 2}
+  .plate .layer{width:140%;height:112%}
+  .vband{height:64vh;min-height:420px}
+  .route__item::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  [data-reveal]{opacity:1;transform:none}
+  .entry__word{transform:none}
+  .hero__title .line span{transform:none}
+}
+

@@ -1,0 +1,222 @@
+<!--meta
+{
+  "slug": "projects",
+  "output": "pages/projects.html",
+  "title": "Work",
+  "description": "Nineteen projects: AI agents, ML systems, full-stack builds and product design, with stacks and links.",
+  "icon": "work",
+  "bodyClass": "page",
+  "nav": true,
+  "footer": true,
+  "crumb": "Work",
+  "ogTitle": "Work — Yogita Kumari",
+  "ogDescription": "Projects in full, newest first, from Renderello to the IIT Guwahati capstone.",
+  "ogImage": "/assets/og/work.jpg",
+  "ogAlt": "Work — Yogita Kumari",
+  "schema": "page",
+  "scripts": [
+    "motion",
+    "pointer",
+    "senses",
+    "weather",
+    "terrain",
+    "pages",
+    "recruiter",
+    "counter"
+  ],
+  "cv": true,
+  "canonical": "https://yogitakumari.vercel.app/projects",
+  "preloads": [
+    {
+      "href": "/assets/fonts/InstrumentSerif-400-normal.woff2",
+      "as": "font",
+      "type": "font/woff2",
+      "crossorigin": true
+    }
+  ]
+}
+-->
+<!-- the shared stage: the same mountain, at the band this page belongs to.
+     It carries the same view-transition name as the home stage, so moving
+     between pages keeps the scene instead of replacing it. -->
+<div class="stage stage--inner" id="stage" data-page-band="rock" aria-hidden="true">
+  <div class="plate" data-band="rock">
+    <picture class="picshell"><source type="image/avif" srcset="/assets/img/rock-wide-800.avif 800w, /assets/img/rock-wide-1280.avif 1280w, /assets/img/rock-wide-3200.avif 3200w" sizes="100vw" /><img class="layer layer--far" src="/assets/img/rock-wide-1280.webp" srcset="/assets/img/rock-wide-800.webp 800w, /assets/img/rock-wide-1280.webp 1280w" sizes="100vw" width="3200" height="1800" alt="" fetchpriority="high" decoding="async" /></picture>
+    <picture class="picshell"><source type="image/avif" srcset="/assets/img/rock-near-wide-800.avif 800w, /assets/img/rock-near-wide-1280.avif 1280w, /assets/img/rock-near-wide-2800.avif 2800w" sizes="100vw" /><img class="layer layer--mid" src="/assets/img/rock-near-wide-1280.webp" srcset="/assets/img/rock-near-wide-800.webp 800w, /assets/img/rock-near-wide-1280.webp 1280w" sizes="100vw" width="2800" height="1575" alt="" decoding="async" /></picture>
+    <div class="plate__glow"></div>
+  </div>
+  <div class="grade"></div>
+  <div class="vignette"></div>
+</div>
+
+<section class="phero">
+  <div class="phero__in">
+    <span class="mono">4,700 M · CAMP III · THE WALL</span>
+    <h1>Things<br /><em>I built.</em></h1>
+    <p class="lead lead--narrow" data-reveal>Taken from an idea to something that runs. Each card opens its repo.</p>
+  </div>
+</section>
+
+<main class="pwrap" id="main" tabindex="-1">
+  <h2 class="sr-only" id="works-heading">Projects</h2>
+  <div class="works" aria-labelledby="works-heading">
+      <article class="work" data-reveal>
+        <span class="work__idx mono">01</span>
+        <h3><a href="https://github.com/yogitaranwa/Renderello" target="_blank" rel="noopener">Renderello</a></h3>
+        <p class="work__kind mono">NOV — DEC 2026</p>
+        <p>A product photo goes in; studio-shoot variants come out, with the product's own pixels kept exact while the scene is generated around it.</p>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>MagicHour AI</li></ul>
+        <div class="wact"><a class="wbtn" href="https://github.com/yogitaranwa/Renderello" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">02</span>
+        <h3><a href="https://github.com/yogitaranwa/KubernetesLocutor" target="_blank" rel="noopener">Kubernetes Locutor</a></h3>
+        <p class="work__kind mono">OCT — NOV 2026</p>
+        <p>Plain English in, a kubectl command out: a 70M student model taught by phi3.5 on 3,000 voice-assistant commands.</p>
+        <ul class="tags"><li>Python</li><li>Ollama</li><li>k3d</li><li>SeaweedFS</li></ul>
+        <div class="wact"><a class="wbtn" href="https://github.com/yogitaranwa/KubernetesLocutor" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">03</span>
+        <h3><a href="https://github.com/yogitaranwa/MicroDrama" target="_blank" rel="noopener">DramaSaga</a></h3>
+        <p class="work__kind mono">OCT — NOV 2026</p>
+        <p>A script goes in; an audio-first episode comes out, staged and cut for continuity, planned before any spend.</p>
+        <ul class="tags"><li>Python</li><li>Whisper</li></ul>
+        <div class="wact"><a class="wbtn" href="https://github.com/yogitaranwa/MicroDrama" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">04</span>
+        <h3><a href="https://github.com/yogitaranwa/MeshPixels" target="_blank" rel="noopener">MeshPixels</a></h3>
+        <p class="work__kind mono">OCT 2026</p>
+        <p>Five photographed subjects in; five 3D studies out, in a browser viewer you can rotate and inspect.</p>
+        <ul class="tags"><li>WebGL2</li><li>Python</li><li>three.js</li></ul>
+        <div class="wact"><a class="wbtn" href="https://github.com/yogitaranwa/MeshPixels" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">05</span>
+        <h3><a href="https://github.com/yogitaranwa/MeteoVortex" target="_blank" rel="noopener">MeteoVortex</a></h3>
+        <p class="work__kind mono">AUG — SEP 2026</p>
+        <p>Answers outdoor-safety questions with live weather data and a human-authored YAML policy rulebook.</p>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>React</li></ul>
+        <div class="wact"><a class="wbtn" href="https://github.com/yogitaranwa/MeteoVortex" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">06</span>
+        <h3><a href="https://github.com/yogitaranwa/SocialScoutOps" target="_blank" rel="noopener">SocialScoutOps</a></h3>
+        <p class="work__kind mono">JUL — AUG 2026</p>
+        <p>Monitors nine public sources, scores and groups incidents, and alerts through Slack, Google Sheets and Resend.</p>
+        <ul class="tags"><li>Next.js</li><li>Express</li><li>SQLite</li><li>ONNX</li></ul>
+        <div class="wact"><a class="wbtn" href="https://github.com/yogitaranwa/SocialScoutOps" target="_blank" rel="noopener">GitHub</a><a class="wbtn wbtn--live" href="https://socialscoutops-iitp.indiasouthcentral.cloudapp.azure.com" target="_blank" rel="noopener">Live</a></div>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">07</span>
+        <h3><a href="https://github.com/yogitaranwa/rj_ocr" target="_blank" rel="noopener">Marwari OCR</a></h3>
+        <p class="work__kind mono">MAR 2026</p>
+        <p>A photo of a Marwari page in; editable Devanagari out, checked word by word against a 3,164-word list.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <div class="wact"><a class="wbtn" href="https://github.com/yogitaranwa/rj_ocr" target="_blank" rel="noopener">GitHub</a><a class="wbtn wbtn--live" href="https://rajasthani-ocr.vercel.app" target="_blank" rel="noopener">Live</a></div>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">08</span>
+        <h3>DocuExtract Pro</h3>
+        <p class="work__kind mono">FEB — MAR 2026</p>
+        <p>A Figma design and UI kit for supervising tenants, document extraction, pipeline health and compliance.</p>
+        <ul class="tags"><li>Figma</li><li>FigJam</li><li>Design tokens</li></ul>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">09</span>
+        <h3><a href="https://github.com/yogitaranwa/ArtGrid" target="_blank" rel="noopener">ArtGrid</a></h3>
+        <p class="work__kind mono">JAN — APR 2026</p>
+        <p>Maps a reference photo onto real paper with centimetre-scale grids and camera tracing.</p>
+        <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>C++/JNI</li><li>Go</li></ul>
+        <div class="wact"><a class="wbtn" href="https://github.com/yogitaranwa/ArtGrid" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">10</span>
+        <h3><a href="https://github.com/yogitaranwa/DynamicAtlas-RAG" target="_blank" rel="noopener">DynamicAtlas-RAG</a></h3>
+        <p class="work__kind mono">DEC 2025 — JAN 2026</p>
+        <p>A local assistant for tables and notes that routes a question to SQL or to semantic search, with a fallback.</p>
+        <ul class="tags"><li>Python</li><li>Streamlit</li><li>LlamaIndex</li><li>Ollama</li></ul>
+        <div class="wact"><a class="wbtn" href="https://github.com/yogitaranwa/DynamicAtlas-RAG" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">11</span>
+        <h3><a href="https://github.com/yogitaranwa/SemanticWorth" target="_blank" rel="noopener">SemanticWorth-VLM</a></h3>
+        <p class="work__kind mono">NOV — DEC 2025</p>
+        <p>Estimates a product's value from image and text: 70.69% SMAPE for OpenCV plus Word2Vec, 66.95% for CLIP.</p>
+        <ul class="tags"><li>Python</li><li>OpenCV</li><li>CLIP</li><li>scikit-learn</li></ul>
+        <div class="wact"><a class="wbtn" href="https://github.com/yogitaranwa/SemanticWorth" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">12</span>
+        <h3><a href="https://github.com/yogitaranwa/CodeLoom-XII" target="_blank" rel="noopener">CodeLoom-XII</a></h3>
+        <p class="work__kind mono">SEP — DEC 2025</p>
+        <p>Runs and reviews code in isolated Docker containers, with streamed terminals, student submissions and admin grading.</p>
+        <ul class="tags"><li>React</li><li>Redux</li><li>Express</li><li>Socket.IO</li><li>Docker</li></ul>
+        <div class="wact"><a class="wbtn" href="https://github.com/yogitaranwa/CodeLoom-XII" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">13</span>
+        <h3><a href="https://github.com/yogitaranwa/ParityPower" target="_blank" rel="noopener">PowerParity</a></h3>
+        <p class="work__kind mono">SEP 2025</p>
+        <p>A salary and two countries go in; what that salary actually buys in the other one comes out.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <div class="wact"><a class="wbtn" href="https://github.com/yogitaranwa/ParityPower" target="_blank" rel="noopener">GitHub</a><a class="wbtn wbtn--live" href="https://parity-power.vercel.app" target="_blank" rel="noopener">Live</a></div>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">14</span>
+        <h3><a href="https://github.com/yogitaranwa/GANChibi" target="_blank" rel="noopener">GANChibi</a></h3>
+        <p class="work__kind mono">JUL — OCT 2025</p>
+        <p>256×256 anime-style images from a GAN, with RabbitMQ queueing inference and PostgreSQL storing job metadata.</p>
+        <ul class="tags"><li>PyTorch</li><li>FastAPI</li><li>RabbitMQ</li><li>PostgreSQL</li></ul>
+        <div class="wact"><a class="wbtn" href="https://github.com/yogitaranwa/GANChibi" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">15</span>
+        <h3><a href="https://github.com/yogitaranwa/StoryTag-Engine" target="_blank" rel="noopener">StoryTag-Engine</a></h3>
+        <p class="work__kind mono">MAY — JUN 2025</p>
+        <p>Predicts one of 27 movie genres from a blurb using TF-IDF and a linear SVC.</p>
+        <ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>NLTK</li></ul>
+        <div class="wact"><a class="wbtn" href="https://github.com/yogitaranwa/StoryTag-Engine" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">16</span>
+        <h3><a href="https://github.com/yogitaranwa/AgriHive" target="_blank" rel="noopener">AgriHive</a></h3>
+        <p class="work__kind mono">FEB — JUN 2025</p>
+        <p>Weather-aware guidance, crop notes, AI chat and photo-based plant disease triage for farmers.</p>
+        <ul class="tags"><li>Flutter</li><li>Flask</li><li>Firebase</li><li>Gemini API</li><li>CNN</li></ul>
+        <div class="wact"><a class="wbtn" href="https://github.com/yogitaranwa/AgriHive" target="_blank" rel="noopener">GitHub</a><a class="wbtn wbtn--live" href="https://agrihive-c8f6b.web.app" target="_blank" rel="noopener">Live</a></div>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">17</span>
+        <h3>IIT Guwahati Winter Analytics Capstone</h3>
+        <p class="work__kind mono">DEC 2024 — JAN 2025</p>
+        <p>Compared enterprise agreement platforms across HR and procurement, then presented a feature roadmap.</p>
+        <ul class="tags"><li>Market research</li><li>Competitive analysis</li></ul>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">18</span>
+        <h3><a href="https://github.com/yogitaranwa/MarketDrift-VII" target="_blank" rel="noopener">MarketDrift-VII</a></h3>
+        <p class="work__kind mono">NOV — DEC 2024</p>
+        <p>An offline Indian equity simulator: seven tickers, geometric Brownian motion, five market conditions.</p>
+        <ul class="tags"><li>C++</li><li>Gnuplot</li><li>Multithreading</li></ul>
+        <div class="wact"><a class="wbtn" href="https://github.com/yogitaranwa/MarketDrift-VII" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">19</span>
+        <h3>AutoCODE</h3>
+        <p class="work__kind mono">NOV 2025 — JAN 2026</p>
+        <p>A supervisor-worker pipeline that plans, codes and validates, checking structured output at each stage.</p>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>Docker</li></ul>
+      </article>
+      <article class="work" data-reveal>
+        <span class="work__idx mono">20</span>
+        <h3><a href="https://github.com/yogitaranwa/portfolio" target="_blank" rel="noopener">This site</a></h3>
+        <p class="work__kind mono">2026</p>
+        <p>One page, five terrain bands, a live altimeter, and a climb you have to play to reach the top.</p>
+        <ul class="tags"><li>HTML</li><li>Canvas</li></ul>
+        <div class="wact"><a class="wbtn" href="https://github.com/yogitaranwa/portfolio" target="_blank" rel="noopener">GitHub</a><a class="wbtn wbtn--live" href="https://yogitakumari.vercel.app" target="_blank" rel="noopener">Live</a></div>
+      </article>
+  </div>
+  <a class="pnext" href="/showcase">Design work and posts →</a>
+</main>

@@ -1,0 +1,5 @@
+{
+ "note": "Reference figures, not a live ranking. Reaction times are the average of five rounds; sequence memory is the number of squares in the last pattern completed. Values are a reading of the usual published ranges and are rounded to the nearest half point.",
+ "reaction": [[120, 99.9], [150, 99.5], [175, 99], [200, 95], [225, 88], [250, 80], [275, 68], [300, 55], [325, 45], [350, 35], [400, 20], [450, 10], [500, 5], [600, 2], [800, 0.5]],
+ "memory": [[2, 40], [3, 55], [4, 68], [5, 76], [6, 83], [7, 88], [8, 91], [9, 93], [10, 95], [11, 96], [12, 97], [14, 98], [16, 99]]
+}

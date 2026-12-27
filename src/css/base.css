@@ -1,0 +1,18 @@
+/* ─────────────────────────────────────────────────────────────
+   base — the reset, and the handful of primitives every block inherits
+   ───────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ink);color:var(--snow);
+  font-family:var(--sans);font-weight:400;font-size:clamp(15px,1.05vw,17px);
+  line-height:1.62;letter-spacing:-0.005em;
+  overflow-x:clip;
+}
+body.is-loading{overflow:hidden;height:100vh}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:400}
+::selection{background:var(--ember);color:#0a0a0a}
+

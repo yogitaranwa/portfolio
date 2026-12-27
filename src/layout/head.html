@@ -1,0 +1,25 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{{title}}</title>
+
+<meta name="description" content="{{description}}" />
+{{#if canonical}}<link rel="canonical" href="{{canonical}}" />
+{{/if}}{{#if noindex}}<meta name="robots" content="noindex" />
+{{/if}}<meta name="theme-color" content="#06090b" />
+{{preloads}}<link rel="stylesheet" href="/src/css/styles.css" />
+<link rel="stylesheet" href="/src/css/pages.css" />
+{{icons}}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Yogita Kumari" />
+<meta property="og:title" content="{{ogTitle}}" />
+<meta property="og:description" content="{{ogDescription}}" />
+{{#if canonical}}<meta property="og:url" content="{{canonical}}" />
+{{/if}}<meta property="og:image" content="{{ogImage}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="{{ogAlt}}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ogTitle}}" />
+<meta name="twitter:description" content="{{ogDescription}}" />
+<meta name="twitter:image" content="{{ogImage}}" />
+{{jsonld}}

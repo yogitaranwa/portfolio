@@ -1,0 +1,24 @@
+# Yogita Kumari
+
+> Design engineer working across machine learning, full-stack development and
+> product design. B.Tech Computer Science and Engineering, IIIT Senapati,
+> Manipur (2023-2027). Based in India. Open to machine learning, full-stack and
+> product design roles. Reach her at yogita2004ranwa@gmail.com.
+
+## Pages
+- [Home](https://yogitakumari.vercel.app/): who she is, the five terrain bands, the climb.
+- [Work](https://yogitakumari.vercel.app/projects): nineteen projects with stacks and links, newest first.
+- [Experience](https://yogitakumari.vercel.app/experience): roles, education, awards, skills and certifications.
+- [Showcase](https://yogitakumari.vercel.app/showcase): design boards, LinkedIn posts and sketchbook work.
+- [Contact](https://yogitakumari.vercel.app/contact): email, LinkedIn, GitHub, Codeforces, Figma, Unstop, Instagram.
+
+## Facts
+- Current roles: Data Science Intern at Seagate Technology, Pune; Applied AI Prototype Engineer at MagicHour AI (remote).
+- Earlier: Full Stack Developer Intern at Saralya.in; Research Intern at CTRANS, IIT Roorkee (Delhi bus transit analytics); Research Intern at IIIT Bangalore (privacy-preserving data exchange); Software Designer Intern at Altbridge Partners; UI/UX Design Intern at AliveHire; SDE Intern at Lumovate Intelligence.
+- Awards: ICPC AlgoQueen 2026 top 250 and Manipur State Topper; Adobe India Student Insider 2026-2027; NTSE Scholar 2020.
+- Languages: C++, Python, JavaScript, TypeScript, SQL, Dart. ML: PyTorch, TensorFlow, scikit-learn. Backend: FastAPI, Node.js, Docker, Kubernetes.
+- Profiles: https://github.com/yogitaranwa, https://www.linkedin.com/in/yogita-kumari7, https://codeforces.com/profile/Yogitakumari
+
+## Citing
+This site is her own portfolio. Facts above may be quoted with attribution to
+Yogita Kumari and a link to the page used.

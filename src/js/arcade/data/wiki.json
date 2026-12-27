@@ -1,0 +1,2563 @@
+{
+ "note": "Article stubs written for this game. Not copied from any encyclopaedia; the graph is bundled so the game plays with no network.",
+ "articles": [
+  {
+   "id": "aeroplane",
+   "title": "Aeroplane",
+   "summary": "A machine that flies because a wing turns air downwards.",
+   "group": "tech",
+   "links": [
+    "battery",
+    "bicycle",
+    "bridge",
+    "water"
+   ]
+  },
+  {
+   "id": "alphabet",
+   "title": "Alphabet",
+   "summary": "A small set of signs that stand for the sounds of a language.",
+   "group": "language",
+   "links": [
+    "book",
+    "dictionary",
+    "grammar",
+    "printing"
+   ]
+  },
+  {
+   "id": "animation",
+   "title": "Animation",
+   "summary": "A sequence of still images shown fast enough to move.",
+   "group": "art",
+   "links": [
+    "architecture",
+    "calligraphy",
+    "colour",
+    "printing"
+   ]
+  },
+  {
+   "id": "antibiotic",
+   "title": "Antibiotic",
+   "summary": "A compound that kills bacteria without killing the patient.",
+   "group": "science",
+   "links": [
+    "atom",
+    "biology",
+    "cell",
+    "water"
+   ]
+  },
+  {
+   "id": "archaeology",
+   "title": "Archaeology",
+   "summary": "Reading the past from what people left in the ground.",
+   "group": "history",
+   "links": [
+    "bronze-age",
+    "cold-war",
+    "colonialism",
+    "writing"
+   ]
+  },
+  {
+   "id": "architecture",
+   "title": "Architecture",
+   "summary": "The design of buildings, and the drawing that precedes them.",
+   "group": "art",
+   "links": [
+    "calligraphy",
+    "colour",
+    "engraving",
+    "music"
+   ]
+  },
+  {
+   "id": "asteroid",
+   "title": "Asteroid",
+   "summary": "A lump of rock left over from the making of the planets.",
+   "group": "space",
+   "links": [
+    "black-hole",
+    "comet",
+    "galaxy",
+    "writing"
+   ]
+  },
+  {
+   "id": "atom",
+   "title": "Atom",
+   "summary": "The smallest unit of an element, a nucleus inside electrons.",
+   "group": "science",
+   "links": [
+    "biology",
+    "cell",
+    "chemistry",
+    "electricity"
+   ]
+  },
+  {
+   "id": "badminton",
+   "title": "Badminton",
+   "summary": "A shuttlecock, a net, and a racket lighter than a phone.",
+   "group": "sport",
+   "links": [
+    "chess",
+    "football",
+    "hockey",
+    "map"
+   ]
+  },
+  {
+   "id": "battery",
+   "title": "Battery",
+   "summary": "Stored chemical energy released as current on demand.",
+   "group": "tech",
+   "links": [
+    "bicycle",
+    "bridge",
+    "camera",
+    "printing"
+   ]
+  },
+  {
+   "id": "bee",
+   "title": "Bee",
+   "summary": "An insect that visits flowers and carries pollen between them.",
+   "group": "nature",
+   "links": [
+    "bird-migration",
+    "cloud",
+    "coral-reef",
+    "water"
+   ]
+  },
+  {
+   "id": "bengaluru",
+   "title": "Bengaluru",
+   "summary": "A plateau city at 900 m, once famous for lakes and gardens.",
+   "group": "india",
+   "links": [
+    "chai",
+    "chennai",
+    "cricket",
+    "map"
+   ]
+  },
+  {
+   "id": "bicycle",
+   "title": "Bicycle",
+   "summary": "Two wheels, a frame and a chain, and the most efficient way to travel.",
+   "group": "tech",
+   "links": [
+    "bridge",
+    "camera",
+    "clock",
+    "writing"
+   ]
+  },
+  {
+   "id": "biology",
+   "title": "Biology",
+   "summary": "The study of living things, from cells to ecosystems.",
+   "group": "science",
+   "links": [
+    "cell",
+    "chemistry",
+    "dna",
+    "printing"
+   ]
+  },
+  {
+   "id": "bird-migration",
+   "title": "Bird migration",
+   "summary": "A seasonal journey between breeding and wintering grounds.",
+   "group": "nature",
+   "links": [
+    "cloud",
+    "coral-reef",
+    "desert",
+    "india"
+   ]
+  },
+  {
+   "id": "black-hole",
+   "title": "Black hole",
+   "summary": "A region where gravity is so strong that light cannot leave.",
+   "group": "space",
+   "links": [
+    "comet",
+    "galaxy",
+    "jupiter",
+    "time"
+   ]
+  },
+  {
+   "id": "book",
+   "title": "Book",
+   "summary": "Pages held together, meant to be read in order.",
+   "group": "language",
+   "links": [
+    "dictionary",
+    "grammar",
+    "handwriting",
+    "printing"
+   ]
+  },
+  {
+   "id": "bread",
+   "title": "Bread",
+   "summary": "Flour, water, salt and time, baked into a crust.",
+   "group": "food",
+   "links": [
+    "cheese",
+    "chilli",
+    "chocolate",
+    "electricity"
+   ]
+  },
+  {
+   "id": "bridge",
+   "title": "Bridge",
+   "summary": "A structure that carries a load across a gap.",
+   "group": "tech",
+   "links": [
+    "camera",
+    "clock",
+    "computer",
+    "writing"
+   ]
+  },
+  {
+   "id": "bronze-age",
+   "title": "Bronze Age",
+   "summary": "A period defined by an alloy of copper and tin.",
+   "group": "history",
+   "links": [
+    "cold-war",
+    "colonialism",
+    "empire",
+    "water"
+   ]
+  },
+  {
+   "id": "cairo",
+   "title": "Cairo",
+   "summary": "A Nile city beside the pyramids, founded in 969.",
+   "group": "cities",
+   "links": [
+    "istanbul",
+    "lisbon",
+    "london",
+    "trade"
+   ]
+  },
+  {
+   "id": "calligraphy",
+   "title": "Calligraphy",
+   "summary": "Writing treated as an art, with the tool's own rhythm.",
+   "group": "art",
+   "links": [
+    "colour",
+    "engraving",
+    "fresco",
+    "cooking"
+   ]
+  },
+  {
+   "id": "camera",
+   "title": "Camera",
+   "summary": "A dark box with a lens that fixes an image on a surface.",
+   "group": "tech",
+   "links": [
+    "clock",
+    "computer",
+    "concrete",
+    "cooking"
+   ]
+  },
+  {
+   "id": "cell",
+   "title": "Cell",
+   "summary": "The smallest unit that can live on its own.",
+   "group": "science",
+   "links": [
+    "chemistry",
+    "dna",
+    "ecology",
+    "time"
+   ]
+  },
+  {
+   "id": "chai",
+   "title": "Chai",
+   "summary": "Tea boiled with milk, sugar and spice, sold at every street corner.",
+   "group": "india",
+   "links": [
+    "chennai",
+    "cricket",
+    "darjeeling",
+    "printing"
+   ]
+  },
+  {
+   "id": "cheese",
+   "title": "Cheese",
+   "summary": "Milk curdled, drained, salted and aged.",
+   "group": "food",
+   "links": [
+    "chilli",
+    "chocolate",
+    "coffee",
+    "writing"
+   ]
+  },
+  {
+   "id": "chemistry",
+   "title": "Chemistry",
+   "summary": "The study of what substances are made of and how they change.",
+   "group": "science",
+   "links": [
+    "dna",
+    "ecology",
+    "enzyme",
+    "trade"
+   ]
+  },
+  {
+   "id": "chennai",
+   "title": "Chennai",
+   "summary": "A Coromandel coast city of forts, libraries and long beaches.",
+   "group": "india",
+   "links": [
+    "cricket",
+    "darjeeling",
+    "delhi",
+    "time"
+   ]
+  },
+  {
+   "id": "chess",
+   "title": "Chess",
+   "summary": "A board game of 64 squares and perfect information.",
+   "group": "sport",
+   "links": [
+    "football",
+    "hockey",
+    "kabaddi",
+    "trade"
+   ]
+  },
+  {
+   "id": "chilli",
+   "title": "Chilli",
+   "summary": "A fruit whose capsaicin makes it feel hot.",
+   "group": "food",
+   "links": [
+    "chocolate",
+    "coffee",
+    "cooking",
+    "trade"
+   ]
+  },
+  {
+   "id": "chocolate",
+   "title": "Chocolate",
+   "summary": "Fermented, roasted and ground cacao with sugar and fat.",
+   "group": "food",
+   "links": [
+    "coffee",
+    "cooking",
+    "fermentation",
+    "printing"
+   ]
+  },
+  {
+   "id": "clock",
+   "title": "Clock",
+   "summary": "A device that counts a regular beat and shows the total.",
+   "group": "tech",
+   "links": [
+    "computer",
+    "concrete",
+    "dam",
+    "map"
+   ]
+  },
+  {
+   "id": "cloud",
+   "title": "Cloud",
+   "summary": "A visible body of droplets or ice crystals in the air.",
+   "group": "nature",
+   "links": [
+    "coral-reef",
+    "desert",
+    "earthquake",
+    "printing"
+   ]
+  },
+  {
+   "id": "coffee",
+   "title": "Coffee",
+   "summary": "A roasted seed ground and steeped under pressure.",
+   "group": "food",
+   "links": [
+    "cooking",
+    "fermentation",
+    "knife",
+    "printing"
+   ]
+  },
+  {
+   "id": "cold-war",
+   "title": "Cold War",
+   "summary": "Four decades of rivalry without a direct war.",
+   "group": "history",
+   "links": [
+    "colonialism",
+    "empire",
+    "excavation",
+    "water"
+   ]
+  },
+  {
+   "id": "colonialism",
+   "title": "Colonialism",
+   "summary": "One state governing another's territory and people.",
+   "group": "history",
+   "links": [
+    "empire",
+    "excavation",
+    "famine",
+    "music"
+   ]
+  },
+  {
+   "id": "colour",
+   "title": "Colour",
+   "summary": "What the eye makes of different wavelengths of light.",
+   "group": "art",
+   "links": [
+    "engraving",
+    "fresco",
+    "mosaic",
+    "music"
+   ]
+  },
+  {
+   "id": "colour-theory",
+   "title": "Colour theory",
+   "summary": "How colours mix, and what they do beside each other.",
+   "group": "shared",
+   "links": [
+    "map",
+    "measurement",
+    "money"
+   ]
+  },
+  {
+   "id": "comet",
+   "title": "Comet",
+   "summary": "Ice and dust that grows a tail as it nears the Sun.",
+   "group": "space",
+   "links": [
+    "galaxy",
+    "jupiter",
+    "mars",
+    "printing"
+   ]
+  },
+  {
+   "id": "computer",
+   "title": "Computer",
+   "summary": "A machine that follows stored instructions on data.",
+   "group": "tech",
+   "links": [
+    "concrete",
+    "dam",
+    "electricity",
+    "india"
+   ]
+  },
+  {
+   "id": "concrete",
+   "title": "Concrete",
+   "summary": "Cement, sand, gravel and water, poured and set hard.",
+   "group": "tech",
+   "links": [
+    "dam",
+    "electricity",
+    "glass",
+    "cooking"
+   ]
+  },
+  {
+   "id": "cooking",
+   "title": "Cooking",
+   "summary": "Applying heat to food to make it safe, tender and better.",
+   "group": "food",
+   "links": [
+    "fermentation",
+    "knife",
+    "market",
+    "badminton",
+    "clock",
+    "empire",
+    "handwriting",
+    "mangrove"
+   ]
+  },
+  {
+   "id": "coral-reef",
+   "title": "Coral reef",
+   "summary": "A living structure built by polyps in warm shallow water.",
+   "group": "nature",
+   "links": [
+    "desert",
+    "earthquake",
+    "fire",
+    "map"
+   ]
+  },
+  {
+   "id": "cricket",
+   "title": "Cricket",
+   "summary": "A bat-and-ball game of eleven a side, played for up to five days.",
+   "group": "india",
+   "links": [
+    "darjeeling",
+    "delhi",
+    "ganges",
+    "printing"
+   ]
+  },
+  {
+   "id": "dna",
+   "title": "DNA",
+   "summary": "A double helix that carries the instructions for a living thing.",
+   "group": "science",
+   "links": [
+    "ecology",
+    "enzyme",
+    "evolution",
+    "india"
+   ]
+  },
+  {
+   "id": "dam",
+   "title": "Dam",
+   "summary": "A wall that holds water back, and the lake behind it.",
+   "group": "tech",
+   "links": [
+    "electricity",
+    "glass",
+    "internet"
+   ]
+  },
+  {
+   "id": "darjeeling",
+   "title": "Darjeeling",
+   "summary": "A hill town in the eastern Himalaya, and a tea grown around it.",
+   "group": "india",
+   "links": [
+    "delhi",
+    "ganges",
+    "himalayas",
+    "india"
+   ]
+  },
+  {
+   "id": "delhi",
+   "title": "Delhi",
+   "summary": "The capital territory on the Yamuna, with a walled old city at its centre.",
+   "group": "india",
+   "links": [
+    "ganges",
+    "himalayas",
+    "hindi",
+    "printing"
+   ]
+  },
+  {
+   "id": "desert",
+   "title": "Desert",
+   "summary": "A place that loses more water than it receives.",
+   "group": "nature",
+   "links": [
+    "earthquake",
+    "fire",
+    "forest",
+    "time"
+   ]
+  },
+  {
+   "id": "dictionary",
+   "title": "Dictionary",
+   "summary": "Words listed, with what they have meant and when.",
+   "group": "language",
+   "links": [
+    "grammar",
+    "handwriting",
+    "ink",
+    "printing"
+   ]
+  },
+  {
+   "id": "drum",
+   "title": "Drum",
+   "summary": "A skin over a hollow, struck to keep time.",
+   "group": "music",
+   "links": [
+    "flute",
+    "folk-music",
+    "guitar",
+    "trade"
+   ]
+  },
+  {
+   "id": "earthquake",
+   "title": "Earthquake",
+   "summary": "The ground shaking when rock under stress slips.",
+   "group": "nature",
+   "links": [
+    "fire",
+    "forest",
+    "glacier",
+    "printing"
+   ]
+  },
+  {
+   "id": "ecology",
+   "title": "Ecology",
+   "summary": "The study of how organisms and their surroundings affect each other.",
+   "group": "science",
+   "links": [
+    "enzyme",
+    "evolution",
+    "genetics",
+    "printing"
+   ]
+  },
+  {
+   "id": "electricity",
+   "title": "Electricity",
+   "summary": "The movement of charge, and the grid that carries it.",
+   "group": "tech",
+   "links": [
+    "glass",
+    "internet",
+    "lens",
+    "animation",
+    "cheese",
+    "desert",
+    "geology",
+    "kolkata"
+   ]
+  },
+  {
+   "id": "empire",
+   "title": "Empire",
+   "summary": "One power ruling many peoples, usually far from home.",
+   "group": "history",
+   "links": [
+    "excavation",
+    "famine",
+    "fossil",
+    "map"
+   ]
+  },
+  {
+   "id": "engraving",
+   "title": "Engraving",
+   "summary": "A design cut into a plate and printed from it.",
+   "group": "art",
+   "links": [
+    "fresco",
+    "mosaic",
+    "museum",
+    "printing"
+   ]
+  },
+  {
+   "id": "enzyme",
+   "title": "Enzyme",
+   "summary": "A protein that speeds up a reaction without being used up.",
+   "group": "science",
+   "links": [
+    "evolution",
+    "genetics",
+    "geology",
+    "electricity"
+   ]
+  },
+  {
+   "id": "evolution",
+   "title": "Evolution",
+   "summary": "Change in inherited traits across generations, by selection.",
+   "group": "science",
+   "links": [
+    "genetics",
+    "geology",
+    "gravity",
+    "printing"
+   ]
+  },
+  {
+   "id": "excavation",
+   "title": "Excavation",
+   "summary": "Digging a site in layers, and recording what came from where.",
+   "group": "history",
+   "links": [
+    "famine",
+    "fossil",
+    "indus-valley",
+    "time"
+   ]
+  },
+  {
+   "id": "famine",
+   "title": "Famine",
+   "summary": "A failure of food supply, and of the systems around it.",
+   "group": "history",
+   "links": [
+    "fossil",
+    "indus-valley",
+    "industrial-revolution",
+    "time"
+   ]
+  },
+  {
+   "id": "fermentation",
+   "title": "Fermentation",
+   "summary": "Microbes changing a food and preserving it in the process.",
+   "group": "food",
+   "links": [
+    "knife",
+    "market",
+    "pickle",
+    "india"
+   ]
+  },
+  {
+   "id": "fire",
+   "title": "Fire",
+   "summary": "Rapid oxidation that gives off heat and light.",
+   "group": "nature",
+   "links": [
+    "forest",
+    "glacier",
+    "mangrove",
+    "music"
+   ]
+  },
+  {
+   "id": "flute",
+   "title": "Flute",
+   "summary": "A tube with holes, sounded by air across an edge.",
+   "group": "music",
+   "links": [
+    "folk-music",
+    "guitar",
+    "jazz",
+    "time"
+   ]
+  },
+  {
+   "id": "folk-music",
+   "title": "Folk music",
+   "summary": "Songs carried by a community rather than written down.",
+   "group": "music",
+   "links": [
+    "guitar",
+    "jazz",
+    "microphone",
+    "trade"
+   ]
+  },
+  {
+   "id": "football",
+   "title": "Football",
+   "summary": "Two teams, one ball, and a goal at each end.",
+   "group": "sport",
+   "links": [
+    "hockey",
+    "kabaddi",
+    "marathon",
+    "music"
+   ]
+  },
+  {
+   "id": "forest",
+   "title": "Forest",
+   "summary": "A dense stand of trees that makes its own weather.",
+   "group": "nature",
+   "links": [
+    "glacier",
+    "mangrove",
+    "mountain",
+    "music"
+   ]
+  },
+  {
+   "id": "fossil",
+   "title": "Fossil",
+   "summary": "A trace of a living thing preserved in stone.",
+   "group": "history",
+   "links": [
+    "indus-valley",
+    "industrial-revolution",
+    "manuscript",
+    "india"
+   ]
+  },
+  {
+   "id": "fresco",
+   "title": "Fresco",
+   "summary": "Pigment painted into wet plaster, so it sets into the wall.",
+   "group": "art",
+   "links": [
+    "mosaic",
+    "museum",
+    "painting",
+    "writing"
+   ]
+  },
+  {
+   "id": "galaxy",
+   "title": "Galaxy",
+   "summary": "A gravitationally bound collection of stars, gas and dust.",
+   "group": "space",
+   "links": [
+    "jupiter",
+    "mars",
+    "moon",
+    "printing"
+   ]
+  },
+  {
+   "id": "ganges",
+   "title": "Ganges",
+   "summary": "A river fed by Himalayan snowmelt, sacred to a billion people.",
+   "group": "india",
+   "links": [
+    "himalayas",
+    "hindi",
+    "india",
+    "music"
+   ]
+  },
+  {
+   "id": "genetics",
+   "title": "Genetics",
+   "summary": "The study of inheritance and the variation inside it.",
+   "group": "science",
+   "links": [
+    "geology",
+    "gravity",
+    "immune-system",
+    "trade"
+   ]
+  },
+  {
+   "id": "geology",
+   "title": "Geology",
+   "summary": "The study of rock, and of the forces that fold and break it.",
+   "group": "science",
+   "links": [
+    "gravity",
+    "immune-system",
+    "light",
+    "map"
+   ]
+  },
+  {
+   "id": "glacier",
+   "title": "Glacier",
+   "summary": "A river of ice that moves under its own weight.",
+   "group": "nature",
+   "links": [
+    "mangrove",
+    "mountain",
+    "ocean",
+    "trade"
+   ]
+  },
+  {
+   "id": "glass",
+   "title": "Glass",
+   "summary": "Sand melted with soda and lime, cooled without crystallising.",
+   "group": "tech",
+   "links": [
+    "internet",
+    "lens",
+    "printing",
+    "india"
+   ]
+  },
+  {
+   "id": "grammar",
+   "title": "Grammar",
+   "summary": "The rules a language's speakers follow without noticing.",
+   "group": "language",
+   "links": [
+    "handwriting",
+    "ink",
+    "library",
+    "trade"
+   ]
+  },
+  {
+   "id": "gravity",
+   "title": "Gravity",
+   "summary": "The attraction between masses, and the shape of orbits.",
+   "group": "science",
+   "links": [
+    "immune-system",
+    "light",
+    "microscope",
+    "electricity"
+   ]
+  },
+  {
+   "id": "guitar",
+   "title": "Guitar",
+   "summary": "Fretted strings over a body that amplifies them.",
+   "group": "music",
+   "links": [
+    "jazz",
+    "microphone",
+    "music",
+    "cooking"
+   ]
+  },
+  {
+   "id": "handwriting",
+   "title": "Handwriting",
+   "summary": "Writing by hand, and the personal shape of it.",
+   "group": "language",
+   "links": [
+    "ink",
+    "library",
+    "paper",
+    "cooking"
+   ]
+  },
+  {
+   "id": "himalayas",
+   "title": "Himalayas",
+   "summary": "The mountain range where the Indian and Eurasian plates meet.",
+   "group": "india",
+   "links": [
+    "hindi",
+    "india",
+    "jaipur",
+    "map"
+   ]
+  },
+  {
+   "id": "hindi",
+   "title": "Hindi",
+   "summary": "An Indo-Aryan language written in the Devanagari script.",
+   "group": "india",
+   "links": [
+    "india",
+    "jaipur",
+    "kerala",
+    "music"
+   ]
+  },
+  {
+   "id": "hockey",
+   "title": "Hockey",
+   "summary": "A stick, a ball and two goals, on grass or turf.",
+   "group": "sport",
+   "links": [
+    "kabaddi",
+    "marathon",
+    "mountaineering",
+    "cooking"
+   ]
+  },
+  {
+   "id": "immune-system",
+   "title": "Immune system",
+   "summary": "The cells that tell self from not-self and answer accordingly.",
+   "group": "science",
+   "links": [
+    "light",
+    "microscope",
+    "molecule",
+    "india"
+   ]
+  },
+  {
+   "id": "india",
+   "title": "India",
+   "summary": "A country of 28 states and eight union territories in South Asia.",
+   "group": "india",
+   "links": [
+    "jaipur",
+    "kerala",
+    "kolkata",
+    "aeroplane",
+    "cell",
+    "darjeeling",
+    "ganges",
+    "mosaic"
+   ]
+  },
+  {
+   "id": "indus-valley",
+   "title": "Indus Valley",
+   "summary": "A Bronze Age civilisation of planned cities and undeciphered signs.",
+   "group": "history",
+   "links": [
+    "industrial-revolution",
+    "manuscript",
+    "migration",
+    "india"
+   ]
+  },
+  {
+   "id": "industrial-revolution",
+   "title": "Industrial Revolution",
+   "summary": "Mechanised production, and the cities that grew around it.",
+   "group": "history",
+   "links": [
+    "manuscript",
+    "migration",
+    "mughal-empire",
+    "printing"
+   ]
+  },
+  {
+   "id": "ink",
+   "title": "Ink",
+   "summary": "A liquid pigment that stays where it is put.",
+   "group": "language",
+   "links": [
+    "library",
+    "paper",
+    "poetry",
+    "map"
+   ]
+  },
+  {
+   "id": "internet",
+   "title": "Internet",
+   "summary": "Networks of networks, agreeing on how to pass packets.",
+   "group": "tech",
+   "links": [
+    "lens",
+    "printing",
+    "radio",
+    "music"
+   ]
+  },
+  {
+   "id": "istanbul",
+   "title": "Istanbul",
+   "summary": "A city on two continents, bridged across the Bosphorus.",
+   "group": "cities",
+   "links": [
+    "lisbon",
+    "london",
+    "mexico-city",
+    "trade"
+   ]
+  },
+  {
+   "id": "jaipur",
+   "title": "Jaipur",
+   "summary": "A planned city of pink facades, grid streets and water palaces.",
+   "group": "india",
+   "links": [
+    "kerala",
+    "kolkata",
+    "monsoon",
+    "water"
+   ]
+  },
+  {
+   "id": "jazz",
+   "title": "Jazz",
+   "summary": "Improvisation over a shared harmonic frame.",
+   "group": "music",
+   "links": [
+    "microphone",
+    "music",
+    "notation",
+    "writing"
+   ]
+  },
+  {
+   "id": "jupiter",
+   "title": "Jupiter",
+   "summary": "A gas giant with a storm wider than the Earth.",
+   "group": "space",
+   "links": [
+    "mars",
+    "moon",
+    "rocket",
+    "writing"
+   ]
+  },
+  {
+   "id": "kabaddi",
+   "title": "Kabaddi",
+   "summary": "A raider holds one breath while tagging the other team.",
+   "group": "sport",
+   "links": [
+    "marathon",
+    "mountaineering",
+    "olympics",
+    "time"
+   ]
+  },
+  {
+   "id": "kerala",
+   "title": "Kerala",
+   "summary": "A monsoon-fed coastal state of backwaters and spice gardens.",
+   "group": "india",
+   "links": [
+    "kolkata",
+    "monsoon",
+    "mumbai",
+    "trade"
+   ]
+  },
+  {
+   "id": "knife",
+   "title": "Knife",
+   "summary": "A blade with an edge thin enough to part what it meets.",
+   "group": "food",
+   "links": [
+    "market",
+    "pickle",
+    "rice",
+    "music"
+   ]
+  },
+  {
+   "id": "kolkata",
+   "title": "Kolkata",
+   "summary": "A river port on the Hooghly, the first capital of British India.",
+   "group": "india",
+   "links": [
+    "monsoon",
+    "mumbai",
+    "rajasthan",
+    "time"
+   ]
+  },
+  {
+   "id": "lens",
+   "title": "Lens",
+   "summary": "A shaped piece of glass that bends light to a focus.",
+   "group": "tech",
+   "links": [
+    "printing",
+    "radio",
+    "railway",
+    "writing"
+   ]
+  },
+  {
+   "id": "library",
+   "title": "Library",
+   "summary": "A collection of books arranged to be found again.",
+   "group": "language",
+   "links": [
+    "paper",
+    "poetry",
+    "printing-press",
+    "map"
+   ]
+  },
+  {
+   "id": "light",
+   "title": "Light",
+   "summary": "Radiation the eye can see, and a wave that also behaves as a particle.",
+   "group": "science",
+   "links": [
+    "microscope",
+    "molecule",
+    "neuron",
+    "map"
+   ]
+  },
+  {
+   "id": "lisbon",
+   "title": "Lisbon",
+   "summary": "A hillside Atlantic port rebuilt in a grid after 1755.",
+   "group": "cities",
+   "links": [
+    "london",
+    "mexico-city",
+    "nairobi",
+    "time"
+   ]
+  },
+  {
+   "id": "london",
+   "title": "London",
+   "summary": "A port on the Thames, rebuilt after a fire and then a war.",
+   "group": "cities",
+   "links": [
+    "mexico-city",
+    "nairobi",
+    "new-york-city",
+    "map"
+   ]
+  },
+  {
+   "id": "mangrove",
+   "title": "Mangrove",
+   "summary": "A salt-tolerant tree that holds a coastline together.",
+   "group": "nature",
+   "links": [
+    "mountain",
+    "ocean",
+    "rain",
+    "trade"
+   ]
+  },
+  {
+   "id": "manuscript",
+   "title": "Manuscript",
+   "summary": "A text written by hand, before or instead of print.",
+   "group": "history",
+   "links": [
+    "migration",
+    "mughal-empire",
+    "museum-history",
+    "india"
+   ]
+  },
+  {
+   "id": "map",
+   "title": "Map",
+   "summary": "A drawing of ground from above, with the detail chosen for a purpose.",
+   "group": "shared",
+   "links": [
+    "measurement",
+    "money",
+    "standard",
+    "architecture",
+    "chess",
+    "earthquake",
+    "grammar",
+    "light"
+   ]
+  },
+  {
+   "id": "marathon",
+   "title": "Marathon",
+   "summary": "A 42.195 km run, named after a messenger's route.",
+   "group": "sport",
+   "links": [
+    "mountaineering",
+    "olympics",
+    "rowing",
+    "trade"
+   ]
+  },
+  {
+   "id": "market",
+   "title": "Market",
+   "summary": "A place where buyers and sellers meet on a fixed day.",
+   "group": "food",
+   "links": [
+    "pickle",
+    "rice",
+    "salt",
+    "printing"
+   ]
+  },
+  {
+   "id": "mars",
+   "title": "Mars",
+   "summary": "A cold desert planet with the largest volcano in the solar system.",
+   "group": "space",
+   "links": [
+    "moon",
+    "rocket",
+    "satellite",
+    "map"
+   ]
+  },
+  {
+   "id": "measurement",
+   "title": "Measurement",
+   "summary": "Comparing a thing to a standard everyone can repeat.",
+   "group": "shared",
+   "links": [
+    "money",
+    "standard",
+    "time",
+    "trade"
+   ]
+  },
+  {
+   "id": "mexico-city",
+   "title": "Mexico City",
+   "summary": "A capital built on a drained lake, and sinking into it.",
+   "group": "cities",
+   "links": [
+    "nairobi",
+    "new-york-city",
+    "paris",
+    "music"
+   ]
+  },
+  {
+   "id": "microphone",
+   "title": "Microphone",
+   "summary": "A membrane that turns pressure waves into a signal.",
+   "group": "music",
+   "links": [
+    "music",
+    "notation",
+    "orchestra",
+    "electricity"
+   ]
+  },
+  {
+   "id": "microscope",
+   "title": "Microscope",
+   "summary": "An instrument for looking at things too small to see.",
+   "group": "science",
+   "links": [
+    "molecule",
+    "neuron",
+    "periodic-table",
+    "music"
+   ]
+  },
+  {
+   "id": "migration",
+   "title": "Migration",
+   "summary": "People moving, by choice or not, and what they carry.",
+   "group": "history",
+   "links": [
+    "mughal-empire",
+    "museum-history",
+    "roman-empire",
+    "writing"
+   ]
+  },
+  {
+   "id": "molecule",
+   "title": "Molecule",
+   "summary": "Two or more atoms held together by chemical bonds.",
+   "group": "science",
+   "links": [
+    "neuron",
+    "periodic-table",
+    "photosynthesis",
+    "printing"
+   ]
+  },
+  {
+   "id": "money",
+   "title": "Money",
+   "summary": "A token everyone agrees stands for something else.",
+   "group": "shared",
+   "links": [
+    "standard",
+    "time",
+    "trade",
+    "printing"
+   ]
+  },
+  {
+   "id": "monsoon",
+   "title": "Monsoon",
+   "summary": "A seasonal wind that reverses twice a year and carries the rain.",
+   "group": "india",
+   "links": [
+    "mumbai",
+    "rajasthan",
+    "taj-mahal",
+    "map"
+   ]
+  },
+  {
+   "id": "moon",
+   "title": "Moon",
+   "summary": "The body that raises our tides and keeps one face towards us.",
+   "group": "space",
+   "links": [
+    "rocket",
+    "satellite",
+    "saturn",
+    "printing"
+   ]
+  },
+  {
+   "id": "mosaic",
+   "title": "Mosaic",
+   "summary": "A picture assembled from small pieces of stone or glass.",
+   "group": "art",
+   "links": [
+    "museum",
+    "painting",
+    "photography",
+    "cooking"
+   ]
+  },
+  {
+   "id": "mountain",
+   "title": "Mountain",
+   "summary": "Ground raised by collision, and worn down by ice and water.",
+   "group": "nature",
+   "links": [
+    "ocean",
+    "rain",
+    "river",
+    "trade"
+   ]
+  },
+  {
+   "id": "mountaineering",
+   "title": "Mountaineering",
+   "summary": "Climbing high ground, and the logistics that make it possible.",
+   "group": "sport",
+   "links": [
+    "olympics",
+    "rowing",
+    "swimming",
+    "india"
+   ]
+  },
+  {
+   "id": "mughal-empire",
+   "title": "Mughal Empire",
+   "summary": "A South Asian empire of Persian court culture and stone gardens.",
+   "group": "history",
+   "links": [
+    "museum-history",
+    "roman-empire",
+    "silk-road",
+    "india"
+   ]
+  },
+  {
+   "id": "mumbai",
+   "title": "Mumbai",
+   "summary": "A port city built on seven islands, joined by land reclamation.",
+   "group": "india",
+   "links": [
+    "rajasthan",
+    "taj-mahal",
+    "varanasi",
+    "time"
+   ]
+  },
+  {
+   "id": "museum",
+   "title": "Museum",
+   "summary": "A place that keeps objects and lends them to the public.",
+   "group": "art",
+   "links": [
+    "painting",
+    "photography",
+    "pigment",
+    "map"
+   ]
+  },
+  {
+   "id": "museum-history",
+   "title": "Museum history",
+   "summary": "The cabinet of curiosities becoming a public institution.",
+   "group": "history",
+   "links": [
+    "roman-empire",
+    "silk-road",
+    "steam-power",
+    "electricity"
+   ]
+  },
+  {
+   "id": "music",
+   "title": "Music",
+   "summary": "Organised sound, in time, that someone wants to hear.",
+   "group": "music",
+   "links": [
+    "notation",
+    "orchestra",
+    "ragas",
+    "atom",
+    "chocolate",
+    "electricity",
+    "guitar",
+    "london"
+   ]
+  },
+  {
+   "id": "nairobi",
+   "title": "Nairobi",
+   "summary": "A highland capital that began as a railway depot in 1899.",
+   "group": "cities",
+   "links": [
+    "new-york-city",
+    "paris",
+    "reykjavik",
+    "writing"
+   ]
+  },
+  {
+   "id": "neuron",
+   "title": "Neuron",
+   "summary": "A cell that carries a signal, and the unit a brain is built from.",
+   "group": "science",
+   "links": [
+    "periodic-table",
+    "photosynthesis",
+    "physics",
+    "time"
+   ]
+  },
+  {
+   "id": "new-york-city",
+   "title": "New York City",
+   "summary": "Five boroughs on a harbour, most of the skyline built after 1900.",
+   "group": "cities",
+   "links": [
+    "paris",
+    "reykjavik",
+    "samarkand",
+    "map"
+   ]
+  },
+  {
+   "id": "notation",
+   "title": "Notation",
+   "summary": "A written system for pitch and duration.",
+   "group": "music",
+   "links": [
+    "orchestra",
+    "ragas",
+    "violin",
+    "india"
+   ]
+  },
+  {
+   "id": "ocean",
+   "title": "Ocean",
+   "summary": "The connected body of salt water covering most of the planet.",
+   "group": "nature",
+   "links": [
+    "rain",
+    "river",
+    "snow",
+    "writing"
+   ]
+  },
+  {
+   "id": "olympics",
+   "title": "Olympics",
+   "summary": "A four-yearly festival of sport, revived in 1896.",
+   "group": "sport",
+   "links": [
+    "rowing",
+    "swimming",
+    "tennis",
+    "music"
+   ]
+  },
+  {
+   "id": "orchestra",
+   "title": "Orchestra",
+   "summary": "A large ensemble grouped by family of instrument.",
+   "group": "music",
+   "links": [
+    "ragas",
+    "violin",
+    "drum",
+    "map"
+   ]
+  },
+  {
+   "id": "painting",
+   "title": "Painting",
+   "summary": "Pigment held in a medium, laid on a surface.",
+   "group": "art",
+   "links": [
+    "photography",
+    "pigment",
+    "portrait",
+    "map"
+   ]
+  },
+  {
+   "id": "paper",
+   "title": "Paper",
+   "summary": "A mat of plant fibre pressed into sheets.",
+   "group": "language",
+   "links": [
+    "poetry",
+    "printing-press",
+    "translation",
+    "electricity"
+   ]
+  },
+  {
+   "id": "paris",
+   "title": "Paris",
+   "summary": "A river city of boulevards cut through a medieval street plan.",
+   "group": "cities",
+   "links": [
+    "reykjavik",
+    "samarkand",
+    "sanaa",
+    "printing"
+   ]
+  },
+  {
+   "id": "periodic-table",
+   "title": "Periodic table",
+   "summary": "Every element arranged by the number of protons it carries.",
+   "group": "science",
+   "links": [
+    "photosynthesis",
+    "physics",
+    "sound",
+    "water"
+   ]
+  },
+  {
+   "id": "photography",
+   "title": "Photography",
+   "summary": "Fixing the light that fell on a surface for a moment.",
+   "group": "art",
+   "links": [
+    "pigment",
+    "portrait",
+    "poster",
+    "map"
+   ]
+  },
+  {
+   "id": "photosynthesis",
+   "title": "Photosynthesis",
+   "summary": "How a plant turns light, water and air into sugar.",
+   "group": "science",
+   "links": [
+    "physics",
+    "sound",
+    "telescope",
+    "time"
+   ]
+  },
+  {
+   "id": "physics",
+   "title": "Physics",
+   "summary": "The study of matter, motion, energy and the rules between them.",
+   "group": "science",
+   "links": [
+    "sound",
+    "telescope",
+    "vaccine",
+    "printing"
+   ]
+  },
+  {
+   "id": "pickle",
+   "title": "Pickle",
+   "summary": "Vegetables kept in salt, acid or oil against spoiling.",
+   "group": "food",
+   "links": [
+    "rice",
+    "salt",
+    "spice",
+    "trade"
+   ]
+  },
+  {
+   "id": "pigment",
+   "title": "Pigment",
+   "summary": "A powder that colours what it is mixed into.",
+   "group": "art",
+   "links": [
+    "portrait",
+    "poster",
+    "pottery",
+    "cooking"
+   ]
+  },
+  {
+   "id": "poetry",
+   "title": "Poetry",
+   "summary": "Language arranged so that its sound carries meaning too.",
+   "group": "language",
+   "links": [
+    "printing-press",
+    "translation",
+    "writing",
+    "time"
+   ]
+  },
+  {
+   "id": "portrait",
+   "title": "Portrait",
+   "summary": "A picture of a particular person, made to be recognised.",
+   "group": "art",
+   "links": [
+    "poster",
+    "pottery",
+    "sculpture",
+    "writing"
+   ]
+  },
+  {
+   "id": "poster",
+   "title": "Poster",
+   "summary": "A printed sheet made to be seen across a room.",
+   "group": "art",
+   "links": [
+    "pottery",
+    "sculpture",
+    "sketchbook",
+    "electricity"
+   ]
+  },
+  {
+   "id": "pottery",
+   "title": "Pottery",
+   "summary": "Clay shaped, dried and fired until it holds water.",
+   "group": "art",
+   "links": [
+    "sculpture",
+    "sketchbook",
+    "stained-glass",
+    "india"
+   ]
+  },
+  {
+   "id": "printing",
+   "title": "Printing",
+   "summary": "Pressing inked type onto paper, over and over.",
+   "group": "tech",
+   "links": [
+    "radio",
+    "railway",
+    "refrigeration",
+    "battery",
+    "cloud",
+    "engraving",
+    "himalayas",
+    "manuscript"
+   ]
+  },
+  {
+   "id": "printing-press",
+   "title": "Printing press",
+   "summary": "A press that made type cheap enough to print everything.",
+   "group": "language",
+   "links": [
+    "translation",
+    "writing",
+    "alphabet",
+    "trade"
+   ]
+  },
+  {
+   "id": "radio",
+   "title": "Radio",
+   "summary": "Communication by electromagnetic waves through the air.",
+   "group": "tech",
+   "links": [
+    "railway",
+    "refrigeration",
+    "steam-engine",
+    "printing"
+   ]
+  },
+  {
+   "id": "ragas",
+   "title": "Ragas",
+   "summary": "Melodic frameworks in Indian classical music, each with a mood and a time.",
+   "group": "music",
+   "links": [
+    "violin",
+    "drum",
+    "flute",
+    "trade"
+   ]
+  },
+  {
+   "id": "railway",
+   "title": "Railway",
+   "summary": "Steel rails, flanged wheels and a timetable.",
+   "group": "tech",
+   "links": [
+    "refrigeration",
+    "steam-engine",
+    "telegraph",
+    "trade"
+   ]
+  },
+  {
+   "id": "rain",
+   "title": "Rain",
+   "summary": "Water falling from a cloud as drops heavy enough to reach the ground.",
+   "group": "nature",
+   "links": [
+    "river",
+    "snow",
+    "soil",
+    "india"
+   ]
+  },
+  {
+   "id": "rajasthan",
+   "title": "Rajasthan",
+   "summary": "A desert state of sandstone forts and stepwells.",
+   "group": "india",
+   "links": [
+    "taj-mahal",
+    "varanasi",
+    "bengaluru",
+    "electricity"
+   ]
+  },
+  {
+   "id": "refrigeration",
+   "title": "Refrigeration",
+   "summary": "Moving heat from where it is not wanted to where it is.",
+   "group": "tech",
+   "links": [
+    "steam-engine",
+    "telegraph",
+    "telephone",
+    "trade"
+   ]
+  },
+  {
+   "id": "reykjavik",
+   "title": "Reykjavik",
+   "summary": "The northernmost capital, heated by geothermal water.",
+   "group": "cities",
+   "links": [
+    "samarkand",
+    "sanaa",
+    "sydney",
+    "electricity"
+   ]
+  },
+  {
+   "id": "rice",
+   "title": "Rice",
+   "summary": "A grass grown in flooded fields, and the staple of half the world.",
+   "group": "food",
+   "links": [
+    "salt",
+    "spice",
+    "sugar",
+    "music"
+   ]
+  },
+  {
+   "id": "river",
+   "title": "River",
+   "summary": "Water following the lowest ground from source to sea.",
+   "group": "nature",
+   "links": [
+    "snow",
+    "soil",
+    "tide",
+    "writing"
+   ]
+  },
+  {
+   "id": "rocket",
+   "title": "Rocket",
+   "summary": "A vehicle that carries its own oxidiser and throws mass backwards.",
+   "group": "space",
+   "links": [
+    "satellite",
+    "saturn",
+    "solar-system",
+    "time"
+   ]
+  },
+  {
+   "id": "roman-empire",
+   "title": "Roman Empire",
+   "summary": "A Mediterranean state that lasted a thousand years.",
+   "group": "history",
+   "links": [
+    "silk-road",
+    "steam-power",
+    "united-nations",
+    "time"
+   ]
+  },
+  {
+   "id": "rowing",
+   "title": "Rowing",
+   "summary": "A crew pulling oars against the water, backwards.",
+   "group": "sport",
+   "links": [
+    "swimming",
+    "tennis",
+    "wrestling",
+    "map"
+   ]
+  },
+  {
+   "id": "salt",
+   "title": "Salt",
+   "summary": "Sodium chloride, the one seasoning every kitchen shares.",
+   "group": "food",
+   "links": [
+    "spice",
+    "sugar",
+    "tea",
+    "writing"
+   ]
+  },
+  {
+   "id": "samarkand",
+   "title": "Samarkand",
+   "summary": "A Silk Road city of turquoise domes and observatories.",
+   "group": "cities",
+   "links": [
+    "sanaa",
+    "sydney",
+    "tokyo",
+    "time"
+   ]
+  },
+  {
+   "id": "sanaa",
+   "title": "Sanaa",
+   "summary": "A highland city of mud-brick towers, inhabited for 2,500 years.",
+   "group": "cities",
+   "links": [
+    "sydney",
+    "tokyo",
+    "venice",
+    "electricity"
+   ]
+  },
+  {
+   "id": "satellite",
+   "title": "Satellite",
+   "summary": "Anything in orbit, natural or built.",
+   "group": "space",
+   "links": [
+    "saturn",
+    "solar-system",
+    "sun",
+    "water"
+   ]
+  },
+  {
+   "id": "saturn",
+   "title": "Saturn",
+   "summary": "A ringed gas giant, less dense than water.",
+   "group": "space",
+   "links": [
+    "solar-system",
+    "sun",
+    "asteroid",
+    "electricity"
+   ]
+  },
+  {
+   "id": "sculpture",
+   "title": "Sculpture",
+   "summary": "Form made by removing, adding or casting material.",
+   "group": "art",
+   "links": [
+    "sketchbook",
+    "stained-glass",
+    "textile",
+    "writing"
+   ]
+  },
+  {
+   "id": "silk-road",
+   "title": "Silk Road",
+   "summary": "Trade routes across Asia, named for one of the things carried.",
+   "group": "history",
+   "links": [
+    "steam-power",
+    "united-nations",
+    "archaeology",
+    "india"
+   ]
+  },
+  {
+   "id": "sketchbook",
+   "title": "Sketchbook",
+   "summary": "A bound book of paper for drawing on the move.",
+   "group": "art",
+   "links": [
+    "stained-glass",
+    "textile",
+    "weaving",
+    "water"
+   ]
+  },
+  {
+   "id": "snow",
+   "title": "Snow",
+   "summary": "Ice crystals that fall without melting on the way down.",
+   "group": "nature",
+   "links": [
+    "soil",
+    "tide",
+    "volcano",
+    "time"
+   ]
+  },
+  {
+   "id": "soil",
+   "title": "Soil",
+   "summary": "Weathered rock, dead matter and air, in the layer plants root in.",
+   "group": "nature",
+   "links": [
+    "tide",
+    "volcano",
+    "water",
+    "music"
+   ]
+  },
+  {
+   "id": "solar-system",
+   "title": "Solar System",
+   "summary": "The Sun and everything held by its gravity.",
+   "group": "space",
+   "links": [
+    "sun",
+    "asteroid",
+    "black-hole",
+    "water"
+   ]
+  },
+  {
+   "id": "sound",
+   "title": "Sound",
+   "summary": "A pressure wave travelling through air, water or stone.",
+   "group": "science",
+   "links": [
+    "telescope",
+    "vaccine",
+    "virus",
+    "printing"
+   ]
+  },
+  {
+   "id": "spice",
+   "title": "Spice",
+   "summary": "Aromatic plant material used to change a dish's smell and heat.",
+   "group": "food",
+   "links": [
+    "sugar",
+    "tea",
+    "yoghurt",
+    "writing"
+   ]
+  },
+  {
+   "id": "stained-glass",
+   "title": "Stained glass",
+   "summary": "Coloured glass in lead, made for light to pass through.",
+   "group": "art",
+   "links": [
+    "textile",
+    "weaving",
+    "woodcut",
+    "printing"
+   ]
+  },
+  {
+   "id": "standard",
+   "title": "Standard",
+   "summary": "An agreed reference, so two people can mean the same thing.",
+   "group": "shared",
+   "links": [
+    "time",
+    "trade",
+    "weather",
+    "india"
+   ]
+  },
+  {
+   "id": "steam-engine",
+   "title": "Steam engine",
+   "summary": "A piston driven by expanding steam, and the first industry that scaled.",
+   "group": "tech",
+   "links": [
+    "telegraph",
+    "telephone",
+    "television",
+    "cooking"
+   ]
+  },
+  {
+   "id": "steam-power",
+   "title": "Steam power",
+   "summary": "Heat turned into motion, and the factories built around it.",
+   "group": "history",
+   "links": [
+    "united-nations",
+    "archaeology",
+    "bronze-age",
+    "electricity"
+   ]
+  },
+  {
+   "id": "sugar",
+   "title": "Sugar",
+   "summary": "A sweet crystal refined from cane or beet.",
+   "group": "food",
+   "links": [
+    "tea",
+    "yoghurt",
+    "bread",
+    "trade"
+   ]
+  },
+  {
+   "id": "sun",
+   "title": "Sun",
+   "summary": "The star at the centre, fusing hydrogen into helium.",
+   "group": "space",
+   "links": [
+    "asteroid",
+    "black-hole",
+    "comet",
+    "cooking"
+   ]
+  },
+  {
+   "id": "swimming",
+   "title": "Swimming",
+   "summary": "Moving through water on purpose, and racing through it.",
+   "group": "sport",
+   "links": [
+    "tennis",
+    "wrestling",
+    "badminton",
+    "music"
+   ]
+  },
+  {
+   "id": "sydney",
+   "title": "Sydney",
+   "summary": "A harbour city on the east coast of Australia.",
+   "group": "cities",
+   "links": [
+    "tokyo",
+    "venice",
+    "cairo",
+    "cooking"
+   ]
+  },
+  {
+   "id": "taj-mahal",
+   "title": "Taj Mahal",
+   "summary": "A marble tomb on the Yamuna, finished in 1653.",
+   "group": "india",
+   "links": [
+    "varanasi",
+    "bengaluru",
+    "chai",
+    "writing"
+   ]
+  },
+  {
+   "id": "tea",
+   "title": "Tea",
+   "summary": "Leaves of one shrub, picked, rolled, dried and steeped.",
+   "group": "food",
+   "links": [
+    "yoghurt",
+    "bread",
+    "cheese",
+    "printing"
+   ]
+  },
+  {
+   "id": "telegraph",
+   "title": "Telegraph",
+   "summary": "Electrical pulses down a wire, coded into letters.",
+   "group": "tech",
+   "links": [
+    "telephone",
+    "television",
+    "transistor",
+    "water"
+   ]
+  },
+  {
+   "id": "telephone",
+   "title": "Telephone",
+   "summary": "A device that turns a voice into a signal and back.",
+   "group": "tech",
+   "links": [
+    "television",
+    "transistor",
+    "tunnel",
+    "writing"
+   ]
+  },
+  {
+   "id": "telescope",
+   "title": "Telescope",
+   "summary": "An instrument for collecting light from very far away.",
+   "group": "science",
+   "links": [
+    "vaccine",
+    "virus",
+    "antibiotic",
+    "map"
+   ]
+  },
+  {
+   "id": "television",
+   "title": "Television",
+   "summary": "Moving pictures carried to a screen in the home.",
+   "group": "tech",
+   "links": [
+    "transistor",
+    "tunnel",
+    "wheel",
+    "water"
+   ]
+  },
+  {
+   "id": "tennis",
+   "title": "Tennis",
+   "summary": "A racket and a ball over a net, scoring in fifteens.",
+   "group": "sport",
+   "links": [
+    "wrestling",
+    "badminton",
+    "chess",
+    "map"
+   ]
+  },
+  {
+   "id": "textile",
+   "title": "Textile",
+   "summary": "Cloth made by interlacing or looping thread.",
+   "group": "art",
+   "links": [
+    "weaving",
+    "woodcut",
+    "animation",
+    "cooking"
+   ]
+  },
+  {
+   "id": "tide",
+   "title": "Tide",
+   "summary": "The twice-daily rise and fall of the sea under the moon's pull.",
+   "group": "nature",
+   "links": [
+    "volcano",
+    "water",
+    "wetland",
+    "music"
+   ]
+  },
+  {
+   "id": "time",
+   "title": "Time",
+   "summary": "A measure of change, counted in a repeating beat.",
+   "group": "shared",
+   "links": [
+    "trade",
+    "weather",
+    "colour-theory",
+    "asteroid",
+    "chilli",
+    "ecology",
+    "gravity",
+    "lisbon"
+   ]
+  },
+  {
+   "id": "tokyo",
+   "title": "Tokyo",
+   "summary": "A bay city rebuilt twice, the largest metropolitan area on earth.",
+   "group": "cities",
+   "links": [
+    "venice",
+    "cairo",
+    "istanbul",
+    "time"
+   ]
+  },
+  {
+   "id": "trade",
+   "title": "Trade",
+   "summary": "Goods moving because someone values them more elsewhere.",
+   "group": "shared",
+   "links": [
+    "weather",
+    "colour-theory",
+    "map",
+    "archaeology",
+    "chennai",
+    "drum",
+    "glass",
+    "library"
+   ]
+  },
+  {
+   "id": "transistor",
+   "title": "Transistor",
+   "summary": "A small switch that made everything electronic cheap.",
+   "group": "tech",
+   "links": [
+    "tunnel",
+    "wheel",
+    "windmill",
+    "water"
+   ]
+  },
+  {
+   "id": "translation",
+   "title": "Translation",
+   "summary": "Carrying a meaning across from one language to another.",
+   "group": "language",
+   "links": [
+    "writing",
+    "alphabet",
+    "book",
+    "trade"
+   ]
+  },
+  {
+   "id": "tunnel",
+   "title": "Tunnel",
+   "summary": "A hole driven through ground, under water or through rock.",
+   "group": "tech",
+   "links": [
+    "wheel",
+    "windmill",
+    "aeroplane",
+    "electricity"
+   ]
+  },
+  {
+   "id": "united-nations",
+   "title": "United Nations",
+   "summary": "An assembly of states, founded in 1945.",
+   "group": "history",
+   "links": [
+    "archaeology",
+    "bronze-age",
+    "cold-war",
+    "map"
+   ]
+  },
+  {
+   "id": "vaccine",
+   "title": "Vaccine",
+   "summary": "A preparation that teaches the immune system to recognise a pathogen.",
+   "group": "science",
+   "links": [
+    "virus",
+    "antibiotic",
+    "atom",
+    "india"
+   ]
+  },
+  {
+   "id": "varanasi",
+   "title": "Varanasi",
+   "summary": "A city on the Ganges where the ghats run for kilometres.",
+   "group": "india",
+   "links": [
+    "bengaluru",
+    "chai",
+    "chennai",
+    "trade"
+   ]
+  },
+  {
+   "id": "venice",
+   "title": "Venice",
+   "summary": "A city of 118 islands, built on wooden piles driven into mud.",
+   "group": "cities",
+   "links": [
+    "cairo",
+    "istanbul",
+    "lisbon",
+    "electricity"
+   ]
+  },
+  {
+   "id": "violin",
+   "title": "Violin",
+   "summary": "A bowed string instrument with a carved top and no frets.",
+   "group": "music",
+   "links": [
+    "drum",
+    "flute",
+    "folk-music",
+    "electricity"
+   ]
+  },
+  {
+   "id": "virus",
+   "title": "Virus",
+   "summary": "A packet of genetic material that needs a host cell to copy itself.",
+   "group": "science",
+   "links": [
+    "antibiotic",
+    "atom",
+    "biology",
+    "map"
+   ]
+  },
+  {
+   "id": "volcano",
+   "title": "Volcano",
+   "summary": "A vent where molten rock reaches the surface.",
+   "group": "nature",
+   "links": [
+    "water",
+    "wetland",
+    "bee",
+    "map"
+   ]
+  },
+  {
+   "id": "water",
+   "title": "Water",
+   "summary": "Two hydrogens and an oxygen, and the reason anything is alive.",
+   "group": "nature",
+   "links": [
+    "wetland",
+    "bee",
+    "bird-migration",
+    "alphabet",
+    "chai",
+    "delhi",
+    "genetics",
+    "knife"
+   ]
+  },
+  {
+   "id": "weather",
+   "title": "Weather",
+   "summary": "The state of the air over days rather than years.",
+   "group": "shared",
+   "links": [
+    "colour-theory",
+    "map",
+    "measurement",
+    "printing"
+   ]
+  },
+  {
+   "id": "weaving",
+   "title": "Weaving",
+   "summary": "Two sets of threads crossed at right angles to make cloth.",
+   "group": "art",
+   "links": [
+    "woodcut",
+    "animation",
+    "architecture",
+    "map"
+   ]
+  },
+  {
+   "id": "wetland",
+   "title": "Wetland",
+   "summary": "Ground that is saturated for long enough to change what grows there.",
+   "group": "nature",
+   "links": [
+    "bee",
+    "bird-migration",
+    "cloud",
+    "printing"
+   ]
+  },
+  {
+   "id": "wheel",
+   "title": "Wheel",
+   "summary": "A round object that turns about an axle and multiplies effort.",
+   "group": "tech",
+   "links": [
+    "windmill",
+    "aeroplane",
+    "battery",
+    "cooking"
+   ]
+  },
+  {
+   "id": "windmill",
+   "title": "Windmill",
+   "summary": "A machine that takes power from moving air.",
+   "group": "tech",
+   "links": [
+    "aeroplane",
+    "battery",
+    "bicycle",
+    "printing"
+   ]
+  },
+  {
+   "id": "woodcut",
+   "title": "Woodcut",
+   "summary": "A relief print cut into the plank, not into the end grain.",
+   "group": "art",
+   "links": [
+    "animation",
+    "architecture",
+    "calligraphy",
+    "printing"
+   ]
+  },
+  {
+   "id": "wrestling",
+   "title": "Wrestling",
+   "summary": "Two people trying to put each other on the ground.",
+   "group": "sport",
+   "links": [
+    "badminton",
+    "chess",
+    "football",
+    "time"
+   ]
+  },
+  {
+   "id": "writing",
+   "title": "Writing",
+   "summary": "Marks that carry speech or thought across time.",
+   "group": "language",
+   "links": [
+    "alphabet",
+    "book",
+    "dictionary",
+    "antibiotic",
+    "chemistry",
+    "glacier",
+    "lens",
+    "mughal-empire"
+   ]
+  },
+  {
+   "id": "yoghurt",
+   "title": "Yoghurt",
+   "summary": "Milk thickened by bacteria that turn lactose into acid.",
+   "group": "food",
+   "links": [
+    "bread",
+    "cheese",
+    "chilli",
+    "writing"
+   ]
+  }
+ ]
+}

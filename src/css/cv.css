@@ -1,0 +1,124 @@
+/* ─────────────────────────────────────────────────────────────
+   cv — recruiter mode: the sheet over the scene, and the same sheet on paper
+   ───────────────────────────────────────────────────────────── */
+/* The trigger: a quiet pill in the bottom corner, so the mode is discoverable
+   without being shouted about. R does the same thing from anywhere. */
+.cvbtn{
+  position:fixed;left:clamp(14px,2.2vw,28px);bottom:clamp(14px,2.4vw,26px);z-index:70;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:48px;min-height:44px;padding:0 14px;border-radius:100px;
+  border:1px solid rgba(242,245,242,.20);background:rgba(6,9,11,.62);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(242,245,242,.78);
+  transition:background .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease);
+}
+.cvbtn:hover{background:rgba(233,161,90,.18);border-color:rgba(233,161,90,.55);color:var(--snow)}
+.cvbtn:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+body.is-cv .cvbtn{display:none}
+
+/* The sheet. Hidden until R, then it is the only thing on the page. */
+.cv[hidden]{display:none}
+.cv{
+  position:fixed;inset:0;z-index:96;overflow:auto;
+  background:#f6f3ee;color:#14171a;
+  padding:clamp(24px,5vw,64px) clamp(20px,5vw,64px);
+  animation:cv-in .42s cubic-bezier(.22,.61,.36,1) both;
+  font-family:var(--sans);
+}
+@keyframes cv-in{from{opacity:0;transform:translateY(14px) scale(.994)}to{opacity:1;transform:none}}
+body.is-cv{overflow:hidden}
+body.is-cv .stage,body.is-cv .dawn,body.is-cv .dawn--shade,body.is-cv .trail,
+body.is-cv main,body.is-cv .rail,body.is-cv .floatnav,body.is-cv .pnav,
+body.is-cv .pfoot,body.is-cv .senses,body.is-cv .ribbon,body.is-cv .cursor,
+body.is-cv .weather,body.is-cv .cur-light,body.is-cv .cur-ring,body.is-cv .cur-dot,
+body.is-cv .cur-rabbit,body.is-cv .cur-trail,body.is-cv .lightbox{display:none!important}
+body.is-cv{background:#f6f3ee}
+
+.cv__close{
+  position:fixed;top:clamp(14px,2.4vw,24px);right:clamp(14px,2.4vw,24px);z-index:2;
+  width:44px;height:44px;border-radius:50%;border:1px solid rgba(20,23,26,.22);
+  color:#14171a;font-size:1rem;display:grid;place-items:center;background:rgba(255,255,255,.7)
+}
+.cv__close:hover{background:#14171a;color:#f6f3ee}
+
+.cv__head{display:flex;flex-wrap:wrap;gap:clamp(12px,3vw,40px);justify-content:space-between;align-items:flex-start;
+  border-bottom:1px solid rgba(20,23,26,.18);padding-bottom:14px}
+.cv__name{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.4vw,46px);line-height:1;margin:0 0 6px;letter-spacing:-.02em}
+.cv__role{margin:0;font-size:.86rem;letter-spacing:.02em;color:#3c4247}
+.cv__contact{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:.78rem;text-align:right;
+  max-width:100%;overflow-wrap:anywhere}
+.cv__contact a{color:#14171a;text-decoration:underline;text-decoration-color:rgba(20,23,26,.3);text-underline-offset:2px}
+.cv__summary{margin:14px 0 0;font-size:.86rem;line-height:1.5;max-width:78ch}
+.cv__sec{margin-top:clamp(14px,2.4vw,22px)}
+.cv__sec h2{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;
+  font-weight:500;color:#6b7075;margin:0 0 8px;padding-bottom:4px;border-bottom:1px solid rgba(20,23,26,.12)
+}
+.cv__list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.cv__list li{display:grid;grid-template-columns:104px 1fr;gap:12px;font-size:.8rem;line-height:1.42}
+.cv__list--tight li{grid-template-columns:80px 1fr;gap:10px;font-size:.78rem}
+.cv__list b{font-weight:600}
+.cv__note{display:block;margin:2px 0 0;color:#3c4247;font-size:.77rem;line-height:1.42}
+.cv__when{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:#6b7075;padding-top:2px}
+.cv__sec--split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px)}
+.cv__skills{margin:0;font-size:.78rem;line-height:1.6;color:#23282c}
+.cv__skills b{font-weight:600;color:#14171a}
+.cv__foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+  margin-top:clamp(16px,2.6vw,24px);padding-top:10px;border-top:1px solid rgba(20,23,26,.18);
+  font-size:.72rem;color:#4a5055}
+.cv__foot a{color:#14171a}
+.cv__print{color:#6b7075}
+.cv__actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cv__dl{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid rgba(20,23,26,.35);border-radius:100px;padding:7px 14px;color:#14171a}
+.cv__dl:hover{background:#14171a;color:#f6f3ee}
+
+/* phone: one column, the dates above the line */
+@media (max-width:760px){
+  .cv{padding:20px 16px 40px}
+  .cv__contact{text-align:left}
+  .cv__list li,.cv__list--tight li{grid-template-columns:1fr;gap:2px}
+  .cv__sec--split{grid-template-columns:1fr}
+  .cv__print{display:none}
+}
+
+/* ── paper: A4, one page, black on white ─────────────────────────────── */
+@media print{
+  @page{size:A4;margin:12mm 12mm}
+  html,body{background:#fff!important;color:#000!important}
+  body > *{display:none!important}
+  body > .cv,.cv{display:block!important}
+  .cv{position:static;inset:auto;padding:0;overflow:visible;animation:none;
+    background:#fff;color:#000;font-size:7.4pt;line-height:1.2;
+    max-width:none;column-gap:0}
+  .cv *{break-inside:auto!important}
+  .cv__close,.cvbtn{display:none!important}
+  .cv__name{font-size:16pt}
+  .cv__role{font-size:9pt;color:#333}
+  .cv__contact{font-size:8pt;color:#222}
+  .cv__contact a{color:#000;text-decoration:none}
+  .cv__summary{font-size:7pt;margin-top:3px;line-height:1.24}
+  .cv__sec{margin-top:4pt}
+  .cv__list li{break-inside:avoid!important}
+  .cv__sec h2{font-size:6.4pt;color:#444;margin-bottom:2pt;padding-bottom:1.5pt}
+  .cv__list{display:block}
+  .cv__list li{margin-bottom:1.8pt}
+  .cv__list li,.cv__list--tight li{display:block;font-size:7pt;line-height:1.2;margin-bottom:2pt}
+  .cv__note{display:inline;font-size:6.8pt;color:#222;line-height:1.2}
+  .cv__when{display:inline;font-size:6.4pt;color:#555;margin-right:5pt}
+  .cv__skills{font-size:6.9pt;line-height:1.28}
+  .cv__foot{font-size:7pt;color:#333;border-top:1px solid #ccc;margin-top:8pt;padding-top:4pt}
+  .cv__foot a{color:#000}
+  .cv__print,.cv__dl{display:none}
+  a{text-decoration:none;color:#000}
+  .cv__sec--split{display:grid;grid-template-columns:1fr 1fr;gap:8pt}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .cv{animation:none}
+}
+
+/* the CV's sections are <section> elements, and the climb's global rule gives
+   every section 90 to 190 px of padding: on paper that is a page break */
+.cv__sec{padding:0;margin-top:clamp(14px,2.4vw,22px)}

@@ -1,0 +1,86 @@
+/* ─────────────────────────────────────────────────────────────
+   phone-nav — the small-screen nav on its own row
+   ───────────────────────────────────────────────────────────── */
+/* ── phone nav: brand on its own row, the four links centred under it ──
+   No clipped items, no sideways scrolling: everything the desktop nav shows is
+   visible at 360 px. Sticky rather than fixed so the bar's height is its own. */
+@media (max-width:640px){
+  .pnav{
+    position:sticky;top:0;
+    flex-wrap:wrap;justify-content:center;align-items:center;
+    column-gap:clamp(12px,3.4vw,20px);row-gap:1px;
+    padding:9px 12px 10px;min-height:0;
+    overflow:visible;
+    -webkit-mask-image:none;mask-image:none;
+  }
+  .pnav .pnav__home{
+    width:100%;margin:0;padding:0;position:static;
+    display:block;text-align:center;font-size:.95rem;line-height:1.5;
+    background:none;min-height:0;
+  }
+  .pnav a:not(.pnav__home){flex:0 0 auto;font-size:.56rem;letter-spacing:.11em;line-height:2}
+  body.page{padding-top:0}
+}
+
+
+
+/* a pill must leave the row by fading, not by being cut through a word: this is
+   the last stylesheet, so the rule lives here rather than in ui.css */
+@media (max-width:640px){
+  .floatnav,.pnav{
+    padding-right:34px;
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 58px),transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 58px),transparent 100%);
+  }
+}
+
+/* on a phone the altitude readout sat behind the nav and showed through it;
+   it moves down to sit under the row instead. The band also sat on bare snow
+   at 75% opacity and measured 1.24:1, so it carries its own scrim. */
+@media (max-width:760px){
+  .rail__read{top:calc(62px + env(safe-area-inset-top));z-index:41}
+  .rail__band{top:calc(86px + env(safe-area-inset-top));z-index:41;
+    opacity:1;color:var(--snow);background:rgba(5,8,11,.74);
+    padding:4px 10px;border-radius:100px;text-shadow:0 1px 2px rgba(0,0,0,.9)}
+  .rail__read{text-shadow:0 1px 3px rgba(0,0,0,.85)}
+}
+
+/* a sliced pill at the right edge reads as a bug, not as "there is more this
+   way": an opaque fade in the nav's own colour covers it, so the row ends on a
+   clean edge and the pill that would have been cut simply is not visible */
+@media (max-width:640px){
+  .floatnav,.pnav{position:fixed}
+  .floatnav::after,.pnav::after{
+    content:"";position:absolute;top:0;right:0;bottom:0;width:76px;z-index:4;
+    pointer-events:none;
+    background:linear-gradient(90deg,rgba(5,8,11,0) 0%,rgba(5,8,11,1) 42%,rgba(5,8,11,1) 100%);
+  }
+}
+
+/* the home page's nav is built by script and was the one row that still ran
+   sideways: "Say hello" and the senses dock sat off-screen behind the fade.
+   It gets the same treatment as .pnav — brand centred on its own row, the rest
+   wrapped underneath — while staying fixed, because script appends it last in
+   the body and a sticky bar there would stick to the wrong edge. */
+@media (max-width:640px){
+  .floatnav{
+    flex-wrap:wrap;justify-content:center;align-items:center;
+    column-gap:clamp(12px,3.4vw,20px);row-gap:1px;
+    padding:9px 12px 10px;min-height:0;
+    overflow:visible;
+    -webkit-mask-image:none;mask-image:none;
+  }
+  .floatnav::after{display:none}
+  .floatnav .floatnav__home{
+    width:100%;margin:0;display:block;text-align:center;font-size:.95rem;line-height:1.5;
+  }
+  .floatnav a:not(.floatnav__home){flex:0 0 auto;font-size:.56rem;letter-spacing:.11em;line-height:2}
+  .floatnav .senses{margin-left:0}
+}
+
+/* with the nav wrapped to three rows the badge has nowhere to stand without
+   landing on the hero's own "0 M · BASE CAMP" line, which says the same thing,
+   so the phone keeps the rail's progress line and drops the badge text */
+@media (max-width:640px){
+  .rail__read,.rail__band{display:none}
+}

@@ -1,0 +1,68 @@
+/* ─────────────────────────────────────────────────────────────
+   senses — the weather field, the sound/film/camera dock, pointer states around them
+   ───────────────────────────────────────────────────────────── */
+/* ── weather layer: one field, every page ─────────────────── */
+.weather{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:.9}
+@media (max-width:760px){.weather{opacity:.8}}
+
+/* ── senses dock: sound, film, camera, mic ───────────────── */
+/* the switches live in the docked header, so they never sit over page content */
+.senses{position:static;display:flex;align-items:center;margin-left:clamp(10px,1.6vw,20px)}
+.senses__tab{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:6px;
+  min-height:28px;padding:4px 10px;border:1px solid transparent;border-radius:100px;background:transparent;
+  color:rgba(242,245,242,.52);font-family:var(--mono);font-size:.5rem;letter-spacing:.16em;
+  text-transform:uppercase;cursor:pointer;transition:color .3s,border-color .3s}
+.senses__tab:hover{color:var(--snow);border-color:rgba(242,245,242,.24)}
+.senses__tab:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.senses__tab .senses__dot{background:rgba(242,245,242,.2)}
+.senses.is-armed .senses__tab .senses__dot{background:var(--ember);box-shadow:0 0 9px rgba(224,138,94,.85)}
+.senses__row{position:fixed;top:calc(56px + 10px);right:var(--pad);z-index:87;display:none;gap:4px;
+  align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 2 * var(--pad));
+  padding:5px;border-radius:16px;background:rgba(5,8,11,.94);
+  backdrop-filter:blur(14px) saturate(1.05);-webkit-backdrop-filter:blur(14px) saturate(1.05);
+  border:1px solid rgba(242,245,242,.14)}
+.senses.is-open .senses__row{display:flex}
+@media (max-width:760px){.senses__row{top:calc(50px + 8px)}}
+.senses__btn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:7px;
+  min-height:30px;padding:5px 11px;border:1px solid transparent;border-radius:100px;background:transparent;
+  color:rgba(242,245,242,.52);font-family:var(--mono);font-size:.52rem;letter-spacing:.14em;
+  text-transform:uppercase;cursor:pointer;
+  transition:color .3s var(--ease),border-color .3s var(--ease),background .3s var(--ease)}
+.senses__btn:hover{color:var(--snow);border-color:rgba(242,245,242,.24)}
+.senses__btn:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.senses__dot{width:5px;height:5px;border-radius:50%;background:rgba(242,245,242,.26);
+  transition:background .3s,box-shadow .3s}
+.senses__btn.is-on{color:var(--snow);border-color:rgba(242,245,242,.28);background:rgba(242,245,242,.06)}
+.senses__btn.is-on .senses__dot{background:var(--ember);box-shadow:0 0 9px rgba(224,138,94,.85)}
+.senses__btn.is-blocked{opacity:.42;cursor:not-allowed}
+.senses__btn.is-blocked .senses__dot{background:#8a4b4b;box-shadow:none}
+@media (max-width:760px){
+  .senses__self{top:calc(50px + 10px);width:104px}
+  .senses{gap:2px;padding:3px;bottom:10px}
+  .senses__tab{min-height:30px;padding:4px 8px;font-size:.44rem}
+  .senses__btn{min-height:34px;padding:6px 9px;font-size:.46rem;letter-spacing:.1em;gap:5px}
+}
+@media (prefers-reduced-motion:reduce){.senses__btn,.senses__dot{transition:none}}
+
+/* camera self view */
+/* the self view sits away from the dock and the hero copy: bottom right */
+.senses__self{position:fixed;right:var(--pad);top:calc(56px + 14px);z-index:86;
+  display:none;width:128px;border:1px solid rgba(242,245,242,.18);border-radius:10px;overflow:hidden;
+  background:#05080b}
+.senses__self.is-on{display:block}
+.senses__self .mono{display:block;font-size:.42rem;letter-spacing:.1em;color:var(--ember);padding:4px 40px 4px 6px}
+.senses__cam{display:block;width:100%;height:auto;transform:scaleX(-1);filter:saturate(.8)}
+.senses__self-stop{position:absolute;top:3px;right:3px;appearance:none;border:1px solid rgba(242,245,242,.3);
+  background:rgba(5,8,11,.8);color:var(--snow);font-family:var(--mono);font-size:.42rem;letter-spacing:.1em;
+  text-transform:uppercase;padding:2px 6px;border-radius:100px;cursor:pointer}
+.senses__self-stop:hover{background:var(--snow);color:#06090b}
+
+/* cursor over anything playable */
+body.is-playable .cur-ring{width:44px;height:44px;margin:-22px 0 0 -22px;
+  border-color:rgba(224,138,94,.85);background:rgba(224,138,94,.08)}
+body.is-playable .cur-dot{opacity:0}
+
+/* anchor jumps and keyboard travel leave room for the docked header */
+[data-alt], section[id], #arcade, #summit, .camp{scroll-margin-top:68px}
+@media (max-width:520px){[data-alt], section[id], #arcade, #summit, .camp{scroll-margin-top:60px}}
+

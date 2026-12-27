@@ -1,0 +1,191 @@
+<!--meta
+{
+  "slug": "showcase",
+  "output": "pages/showcase.html",
+  "title": "Showcase",
+  "description": "Design boards, LinkedIn posts and art from @my_graphites_grit.",
+  "icon": "showcase",
+  "bodyClass": "page",
+  "nav": true,
+  "footer": true,
+  "crumb": "Showcase",
+  "ogTitle": "Showcase — Yogita Kumari",
+  "ogDescription": "Design boards, LinkedIn posts and the sketchbook kept in public.",
+  "ogImage": "/assets/og/showcase.jpg",
+  "ogAlt": "Showcase — Yogita Kumari",
+  "schema": "page",
+  "scripts": [
+    "motion",
+    "pointer",
+    "carousel",
+    "senses",
+    "weather",
+    "terrain",
+    "pages",
+    "lightbox",
+    "recruiter",
+    "counter"
+  ],
+  "cv": true,
+  "canonical": "https://yogitakumari.vercel.app/showcase",
+  "preloads": [
+    {
+      "href": "/assets/fonts/InstrumentSerif-400-normal.woff2",
+      "as": "font",
+      "type": "font/woff2",
+      "crossorigin": true
+    }
+  ]
+}
+-->
+<!-- the shared stage: the same mountain, at the band this page belongs to.
+     It carries the same view-transition name as the home stage, so moving
+     between pages keeps the scene instead of replacing it. -->
+<div class="stage stage--inner" id="stage" data-page-band="glacier" aria-hidden="true">
+  <div class="plate" data-band="glacier">
+    <picture class="picshell"><source type="image/avif" srcset="/assets/img/glacier-far-wide-800.avif 800w, /assets/img/glacier-far-wide-1280.avif 1280w, /assets/img/glacier-far-wide-2800.avif 2800w" sizes="100vw" /><img class="layer layer--far" src="/assets/img/glacier-far-wide-1280.webp" srcset="/assets/img/glacier-far-wide-800.webp 800w, /assets/img/glacier-far-wide-1280.webp 1280w" sizes="100vw" width="2800" height="1575" alt="" fetchpriority="high" decoding="async" /></picture>
+    <picture class="picshell"><source type="image/avif" srcset="/assets/img/glacier-wide-800.avif 800w, /assets/img/glacier-wide-1280.avif 1280w, /assets/img/glacier-wide-2800.avif 2800w" sizes="100vw" /><img class="layer layer--mid" src="/assets/img/glacier-wide-1280.webp" srcset="/assets/img/glacier-wide-800.webp 800w, /assets/img/glacier-wide-1280.webp 1280w" sizes="100vw" width="2800" height="1575" alt="" decoding="async" /></picture>
+    <div class="plate__glow"></div>
+  </div>
+  <div class="grade"></div>
+  <div class="vignette"></div>
+</div>
+
+<section class="phero">
+  <div class="phero__in">
+    <span class="mono">6,100 M · CAMP IV · GLACIER</span>
+    <h1>Drawn, then<br /><em>shipped.</em></h1>
+    <p>Design boards, the posts that mark the milestones, and the sketchbook I keep in public.</p>
+  </div>
+</section>
+
+<main class="pwrap" id="main" tabindex="-1">
+
+  <h2 class="sub mono" data-reveal>ON LINKEDIN</h2>
+  <div class="crs" data-crs>
+  <div class="crs__track social" data-crs-track tabindex="0" role="region" aria-roledescription="carousel" aria-label="Posts on LinkedIn">
+    <article class="social__card" data-reveal>
+      <h3>Adobe Student Insider, 2026–2027</h3>
+      <p>One of just 100 students selected from nearly 19,000 applicants across India. Adobe flew the cohort to its India headquarters in Noida for a fully sponsored Adobe Education Summit, with sessions on Student Spaces in Acrobat, creative identity and product thinking.</p>
+      <a class="pnext" href="https://www.linkedin.com/posts/yogita-kumari7_adobe-adobestudentinsider-createdwithstudents-activity-7513697617940496384-YI_D" target="_blank" rel="noopener">Read the post on LinkedIn ↗</a>
+    </article>
+    <article class="social__card" data-reveal>
+      <h3>A day at GDG Cloud DevFest Bengaluru 2026</h3>
+      <p>At Google Ananta, sitting in on both tracks instead of one: trust and uncertainty in AI systems, agentic architecture, RAG, Gemini agents that fix failing tests, Gemma on-device. The theme I took away: agentic AI is moving from demos to production, and the hard half is trust, evaluation and retrieval.</p>
+      <a class="pnext" href="https://www.linkedin.com/posts/yogita-kumari7_gdg-devfest2026-googlecloud-activity-7537467137494441984-FJkq" target="_blank" rel="noopener">Read the post on LinkedIn ↗</a>
+    </article>
+    <article class="social__card" data-reveal>
+      <h3>Summer research at CTRANS, IIT Roorkee</h3>
+      <p>A summer on public transit data: GTFS feeds, performance metrics and the visualisations that bring transport data to life, under Prof. Dhivyabharathi with mentor Ivan Abhishek.</p>
+      <a class="pnext" href="https://www.linkedin.com/posts/yogita-kumari7_iitroorkee-ctrans-dataanalytics-activity-7505679637193359360-_LnE" target="_blank" rel="noopener">Read the post on LinkedIn ↗</a>
+    </article>
+  </div>
+  <div class="crs__ui" data-crs-ui>
+    <button class="crs__btn" type="button" data-crs-prev aria-label="Previous LinkedIn posts">&larr;</button>
+    <span class="crs__dots" data-crs-dots></span>
+    <button class="crs__btn" type="button" data-crs-next aria-label="Next LinkedIn posts">&rarr;</button>
+    <span class="crs__count" data-crs-count></span>
+  </div>
+  </div>
+
+  <h2 class="sub mono" data-reveal>DESIGN BOARDS</h2>
+  <div class="ig ig--boards">
+    <a href="/assets/gallery/design-app.webp" aria-label="App screens">
+      <img src="/assets/gallery/design-app.webp" alt="My app screens board" loading="lazy" />
+      <span class="ig__tag">App screens</span>
+    </a>
+    <a href="/assets/gallery/design-websites.webp" aria-label="Website systems">
+      <img src="/assets/gallery/design-websites.webp" alt="My website systems board" loading="lazy" />
+      <span class="ig__tag">Website systems</span>
+    </a>
+    <a href="/assets/gallery/design-social.webp" aria-label="Social campaign">
+      <img src="/assets/gallery/design-social.webp" alt="My social campaign board" loading="lazy" />
+      <span class="ig__tag">Social campaign</span>
+    </a>
+    <a href="/assets/gallery/design-techfest.webp" aria-label="Techfest identity">
+      <img src="/assets/gallery/design-techfest.webp" alt="My Techfest identity board" loading="lazy" />
+      <span class="ig__tag">Techfest identity</span>
+    </a>
+    <a href="/assets/gallery/design-dashboard.webp" aria-label="Dashboard">
+      <img src="/assets/gallery/design-dashboard.webp" alt="My dashboard board" loading="lazy" />
+      <span class="ig__tag">Dashboard</span>
+    </a>
+    <a href="/assets/gallery/design-aiphoto.webp" aria-label="AI product photography">
+      <img src="/assets/gallery/design-aiphoto.webp" alt="My AI product photography board" loading="lazy" />
+      <span class="ig__tag">AI product photography</span>
+    </a>
+    <a href="/assets/gallery/design-site.webp" aria-label="The site itself">
+      <img src="/assets/gallery/design-site-1000.webp" srcset="/assets/gallery/design-site-1000.webp 1000w, /assets/gallery/design-site.webp 2000w" sizes="(max-width:900px) 92vw, 46vw" alt="A board of this site itself: every page captured full length and set side by side" width="2000" height="1400" loading="lazy" decoding="async" />
+      <span class="ig__tag">The site itself</span>
+    </a>
+  </div>
+
+  <h2 class="sub mono" data-reveal>THE LIVE SITE, FULL PAGE</h2>
+  <p class="note" data-reveal>Every page of this site, captured fresh at 1280 px wide and served at 2x, whole and uncropped. The three inner pages are full height; the climb is its opening screen, because that page runs past 14,000 px.</p>
+  <div class="sitegrid">
+    <figure>
+      <img src="/assets/gallery/site-home.webp" alt="The home page: Yogita Kumari, the climb" width="2560" height="1800" loading="lazy" />
+      <figcaption><span>Home · the climb</span><a href="/assets/gallery/site-home.webp">Open at 2560 px ↗</a></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/gallery/site-projects.webp" alt="The work page: nineteen projects" width="2560" height="9120" loading="lazy" />
+      <figcaption><span>Work · nineteen projects</span><a href="/assets/gallery/site-projects.webp">Open at 2560 px ↗</a></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/gallery/site-experience.webp" alt="The experience page: roles, education and the kit" width="2560" height="9742" loading="lazy" />
+      <figcaption><span>Experience · roles and education</span><a href="/assets/gallery/site-experience.webp">Open at 2560 px ↗</a></figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/gallery/site-contact.webp" alt="The contact page: where to find her" width="2560" height="3536" loading="lazy" />
+      <figcaption><span>Say hello · where to find me</span><a href="/assets/gallery/site-contact.webp">Open at 2560 px ↗</a></figcaption>
+    </figure>
+  </div>
+
+  <h2 class="sub mono" data-reveal>SIX FROM @MY_GRAPHITES_GRIT</h2>
+  <div class="crs" data-crs>
+  <div class="crs__track posts" data-crs-track tabindex="0" role="region" aria-roledescription="carousel" aria-label="Posts on Instagram">
+    <a class="post" href="https://www.instagram.com/my_graphites_grit/reel/DaQXEvHS-oU/" target="_blank" rel="noopener">
+      <img class="post__thumb" src="/assets/social/post-01-900.avif" alt="Still from my reel" loading="lazy" />
+      <p class="post__line">so soon right…</p>
+      <span class="post__go mono">Open on Instagram ↗</span>
+    </a>
+    <a class="post" href="https://www.instagram.com/my_graphites_grit/reel/DNdiiMUs31F/" target="_blank" rel="noopener">
+      <img class="post__thumb" src="/assets/social/post-02-900.avif" alt="Still from my reel" loading="lazy" />
+      <p class="post__line">Who is ur favourite?</p>
+      <span class="post__go mono">Open on Instagram ↗</span>
+    </a>
+    <a class="post" href="https://www.instagram.com/my_graphites_grit/p/DYhERO0EqhO/" target="_blank" rel="noopener">
+      <img class="post__thumb" src="/assets/social/post-03-900.avif" alt="Painting of a motorcycle by a lake, and a painted plate" loading="lazy" />
+      <p class="post__line">Painted for my father’s retirement.</p>
+      <span class="post__go mono">Open on Instagram ↗</span>
+    </a>
+    <a class="post" href="https://www.instagram.com/my_graphites_grit/p/DXJzEo1jFU-/" target="_blank" rel="noopener">
+      <img class="post__thumb" src="/assets/social/post-04-900.avif" alt="My painting" loading="lazy" />
+      <p class="post__line">Why not make a little art?</p>
+      <span class="post__go mono">Open on Instagram ↗</span>
+    </a>
+    <a class="post" href="https://www.instagram.com/my_graphites_grit/p/DWyVjCVEkMm/" target="_blank" rel="noopener">
+      <img class="post__thumb" src="/assets/social/post-05-900.avif" alt="My charcoal portrait" loading="lazy" />
+      <p class="post__line">There is something about art that defies time.</p>
+      <span class="post__go mono">Open on Instagram ↗</span>
+    </a>
+    <a class="post" href="https://www.instagram.com/my_graphites_grit/reel/DXFQO82jCWE/" target="_blank" rel="noopener">
+      <img class="post__thumb" src="/assets/social/post-06-900.avif" alt="Still from my reel" loading="lazy" />
+      <p class="post__line">Three years in these hallways.</p>
+      <span class="post__go mono">Open on Instagram ↗</span>
+    </a>
+  </div>
+  <div class="crs__ui" data-crs-ui>
+    <button class="crs__btn" type="button" data-crs-prev aria-label="Previous Instagram posts">&larr;</button>
+    <span class="crs__dots" data-crs-dots></span>
+    <button class="crs__btn" type="button" data-crs-next aria-label="Next Instagram posts">&rarr;</button>
+    <span class="crs__count" data-crs-count></span>
+  </div>
+  </div>
+  <div class="wact wact--handle" data-reveal>
+    <a href="https://www.instagram.com/my_graphites_grit/" target="_blank" rel="noopener">@my_graphites_grit</a>
+  </div>
+  <p class="epigraph epigraph--caption" data-reveal>who cares? i care</p>
+
+  <a class="pnext" href="/contact">Say hello →</a>
+</main>

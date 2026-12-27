@@ -1,0 +1,122 @@
+/* ─────────────────────────────────────────────────────────────
+   motion — reveals, cursor, click ripple, magnets, tilt, hover states, off switches
+   ───────────────────────────────────────────────────────────── */
+/* ════════════════════════════════════════════════════════════
+   MOTION · the interaction layer (motion.js)
+   Cursor light + trail, click ripple, magnetic controls, plate
+   tilt, band parallax, type that settles, scroll-direction
+   reveals. All transform/opacity. Off under reduced motion.
+   ════════════════════════════════════════════════════════════ */
+
+/* ── reveals that settle instead of fading ───────────────── */
+[data-reveal]{
+  opacity:0;
+  transform:translate3d(0,30px,0) scale(.992);
+  filter:blur(7px);
+  transition:opacity .5s var(--ease),transform 1.05s cubic-bezier(.16,.84,.28,1),filter .7s var(--ease);
+  will-change:transform,opacity,filter;
+}
+html[data-dir="up"] [data-reveal]:not(.in){
+  transform:translate3d(0,-30px,0) scale(.992);
+}
+[data-reveal].in{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+[data-reveal].in{will-change:auto}
+
+/* display type settles harder: it slides into place, not into view */
+.display[data-reveal],.hero__title[data-reveal]{transform:translate3d(0,42px,0) scale(.99)}
+html[data-dir="up"] .display[data-reveal]:not(.in){transform:translate3d(0,-34px,0) scale(.99)}
+.display[data-reveal].in,.hero__title[data-reveal].in{transform:translate3d(0,0,0) scale(1)}
+
+/* ── cursor ──────────────────────────────────────────────── */
+.cur-light,.cur-ring,.cur-dot,.cur-trail{position:fixed;left:0;top:0;pointer-events:none;z-index:1000;opacity:0}
+body.has-cur .cur-light,body.has-cur .cur-ring,body.has-cur .cur-dot,body.has-cur .cur-trail{opacity:1!important}
+.cur-light{
+  width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,244,236,.14),rgba(255,244,236,.04) 45%,transparent 68%);
+  transition:opacity .4s,transform .05s linear;
+}
+.cur-ring{
+  width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;
+  border:1px solid rgba(255,247,242,.85);
+  box-shadow:0 0 0 1.5px rgba(4,7,10,.55), inset 0 0 0 1.5px rgba(4,7,10,.30);
+  transition:width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),
+             border-color .25s,opacity .3s,background .25s;
+}
+.cur-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:rgba(255,247,242,.9);transition:opacity .2s,transform .05s linear}
+.cur-trail{inset:0;width:100%;height:100%;z-index:999}
+
+html[data-cur="hot"] .cur-ring{width:54px;height:54px;margin:-27px 0 0 -27px;border-color:rgba(255,247,242,.9);background:rgba(255,247,242,.06)}
+html[data-cur="hot"] .cur-dot{opacity:0}
+html[data-cur="soft"] .cur-ring{width:76px;height:76px;margin:-38px 0 0 -38px;border-color:rgba(201,182,230,.55);background:radial-gradient(circle,rgba(201,182,230,.14),transparent 70%)}
+html[data-cur="soft"] .cur-dot{opacity:0}
+html[data-cur="soft"] .cur-light{opacity:.45}
+
+body.has-cur,body.has-cur a,body.has-cur button,body.has-cur .shot{cursor:none}
+body.has-cur .cab__screen canvas{cursor:crosshair}
+
+/* ── click ripple ────────────────────────────────────────── */
+.ripple-layer{position:fixed;inset:0;pointer-events:none;z-index:89;overflow:hidden}
+.ripple{
+  position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  border:1px solid rgba(255,247,242,.85);
+  background:radial-gradient(circle,rgba(255,247,242,.22),transparent 65%);
+  animation:ripple .62s cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes ripple{
+  from{transform:scale(.4);opacity:.9}
+  to{transform:scale(9);opacity:0}
+}
+
+/* ── magnetic controls ───────────────────────────────────── */
+.magnet{
+  transform:translate3d(var(--mx,0px),var(--my,0px),0);
+  transition:transform .28s cubic-bezier(.2,.8,.3,1),background .3s,color .3s,border-color .3s;
+}
+
+/* ── plate tilt + parallax ───────────────────────────────── */
+.camp__figure{
+  transform:perspective(1100px) translate3d(0,var(--py,0px),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .45s cubic-bezier(.2,.8,.3,1),box-shadow .5s;
+  transform-style:preserve-3d;
+}
+.camp__figure.tilts:hover{box-shadow:0 34px 70px rgba(6,4,14,.55)}
+.gallery,.summit__inner,.vband{transform:translate3d(0,var(--py,0px),0);transition:transform .12s linear}
+
+/* ── section proximity: the page leans in as a band arrives ─ */
+.camp__chip{transition:background .5s,border-color .5s,color .5s}
+.camp.is-near .camp__chip{border-color:rgba(242,184,160,.55);color:var(--snow)}
+.arcade.is-near .cab{border-color:rgba(201,182,230,.30)}
+
+/* ── quiet hover states ──────────────────────────────────── */
+.shot img{transition:transform .7s cubic-bezier(.16,.84,.28,1),filter .5s}
+.shot:hover img{transform:scale(1.03)}
+.cab{transition:transform .4s cubic-bezier(.2,.8,.3,1),border-color .4s}
+
+/* ── off switches ────────────────────────────────────────── */
+@media (hover: none),(pointer: coarse){
+  .cur-light,.cur-ring,.cur-dot,.cur-trail{display:none}
+  .camp__figure,.gallery,.summit__inner,.vband{transform:none}
+}
+@media (prefers-reduced-motion: reduce){
+  [data-reveal]{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+  .cur-light,.cur-ring,.cur-dot,.cur-trail,.ripple-layer{display:none!important}
+  .magnet,.camp__figure,.gallery,.summit__inner,.vband{transform:none!important;transition:none!important}
+  .shot img{transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ── readability scrims where real footage sits behind type ─ */
+.summit{position:relative}
+.summit::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(96deg,rgba(6,4,14,.86) 0%,rgba(6,4,14,.58) 42%,rgba(6,4,14,.18) 72%,rgba(6,4,14,.34) 100%);
+}
+.summit__inner{position:relative;z-index:1}
+.summit__alt{color:rgba(247,242,238,.72)}
+.vband__copy{position:relative}
+.vband::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,6,14,.55),rgba(8,6,14,.12) 40%,rgba(8,6,14,.62));
+}
+.vband__copy{z-index:2}
+

@@ -1,0 +1,30 @@
+/* ─────────────────────────────────────────────────────────────
+   tokens — the type stack and every custom property the rest of the sheet reads
+   ───────────────────────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────
+   Altitude — Yogita Kumari
+   type: Instrument Serif / Space Grotesk / JetBrains Mono
+   ───────────────────────────────────────────────────────────── */
+
+@font-face{font-family:'Instrument Serif';src:url('/assets/fonts/InstrumentSerif-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('/assets/fonts/InstrumentSerif-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('/assets/fonts/SpaceGrotesk-300_700-normal.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('/assets/fonts/JetBrainsMono-300_700-normal.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+
+:root{
+  --ink:#06090b;
+  --snow:#f2f5f2;
+  --dim:rgba(242,245,242,.60);
+  --faint:rgba(242,245,242,.38);
+  --line:rgba(242,245,242,.14);
+  --ember:#e9a15a;
+  --ice:#9dc3d8;
+  --moss:#9ab07a;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'Space Grotesk',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;
+  --pad:clamp(20px,5vw,84px);
+  --maxw:1280px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+

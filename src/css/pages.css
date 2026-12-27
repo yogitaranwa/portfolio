@@ -1,0 +1,358 @@
+/* ─────────────────────────────────────────────────────────────
+   shell — the inner-page shell: page body, top nav, hero band, wrap, footer, next link
+   ───────────────────────────────────────────────────────────── */
+/* ── inner pages: same tokens, static hero band, no scroll stage ── */
+body.page{background:var(--ink);color:var(--snow);overflow-x:hidden}
+body.page::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;
+  background:radial-gradient(120% 90% at 50% 0%,transparent 40%,rgba(4,7,10,.55) 100%)}
+.pnav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:flex-end;
+  gap:clamp(14px,2.2vw,30px);min-height:56px;padding:0 var(--pad);
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
+  background:rgba(5,8,11,.94);backdrop-filter:blur(14px) saturate(1.08);-webkit-backdrop-filter:blur(14px) saturate(1.08);
+  border-bottom:1px solid rgba(242,245,242,.09)}
+body.page{padding-top:56px}
+.pnav a{color:var(--dim);transition:color .3s}
+.pnav a:hover,.pnav a[aria-current="page"]{color:var(--snow)}
+.pnav .pnav__home{margin-right:auto;color:var(--snow);font-family:var(--serif);font-size:1rem;letter-spacing:.02em;text-transform:none}
+.phero{position:relative;min-height:clamp(420px,64vh,620px);display:grid;align-content:end;overflow:hidden;
+  padding:calc(var(--pad) + 40px) var(--pad) clamp(30px,5vh,54px)}
+.phero__bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.95) brightness(.72);transform:scale(1.02)}
+.phero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,7,10,.74),rgba(4,7,10,.46) 42%,var(--ink))}
+.phero__in{text-shadow:0 1px 18px rgba(4,7,10,.75)}
+.phero__in{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;width:100%}
+.phero .mono{color:rgba(242,245,242,.62);letter-spacing:.16em}
+.phero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8vw,104px);line-height:.92;letter-spacing:-.02em;margin:14px 0 18px}
+.phero h1 em{font-style:italic;color:#c9b6f2}
+.phero p{max-width:56ch;color:rgba(242,245,242,.86);font-size:clamp(15px,1.3vw,19px);margin:0}
+.pwrap{max-width:var(--maxw);margin:0 auto;padding:clamp(36px,7vh,76px) var(--pad) clamp(60px,10vh,120px);position:relative;z-index:2}
+.pwrap .sub:first-child{margin-top:0}
+.plist{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-top:none}
+.pfoot{border-top:1px solid var(--line);padding:clamp(24px,4vh,40px) var(--pad);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.pfoot a{color:var(--dim)}
+.pnext{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(30px,5vh,52px);font-family:var(--mono);font-size:.64rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--snow);border-bottom:1px solid var(--line);padding-bottom:8px;transition:border-color .3s,color .3s}
+.pnext:hover{color:var(--ember);border-color:var(--ember)}
+.social{--crs-gap:clamp(16px,2.4vw,28px);--crs-n:2.15}
+.social__card{border:1px solid var(--line);background:rgba(6,9,11,.6);padding:clamp(20px,2.6vw,32px);display:grid;gap:14px;align-content:start}
+.social__card .mono{color:var(--faint);font-size:.58rem;letter-spacing:.14em}
+.social__card h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.3vw,30px);margin:0;line-height:1.15}
+.social__card p{color:var(--dim);margin:0;font-size:.95rem;line-height:1.6}
+.social__stat{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;color:var(--ember);text-transform:uppercase}
+.ig{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ig a{display:block;position:relative;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;background:#0b0f12}
+.ig img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease),filter .6s}
+.ig a:hover img{transform:scale(1.05);filter:brightness(1.1)}
+.ig__tag{position:absolute;left:8px;bottom:8px;font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:#f2f5f2;
+  background:rgba(4,7,10,.6);padding:3px 6px;border-radius:2px}
+.note{color:var(--faint);font-size:.78rem;line-height:1.7;max-width:70ch;margin:18px 0 0}
+.ig.ig--boards a{aspect-ratio:4/3}
+.ig.ig--boards img{object-position:top center}
+.phero .mono{color:rgba(242,245,242,.78)!important}
+@media (max-width:900px){
+  .social{--crs-n:1.55}
+  .ig{grid-template-columns:repeat(3,1fr)}
+  .pnav{gap:12px;font-size:.55rem;padding:0 18px;min-height:50px}
+  .pnav .pnav__home{font-size:.9rem}
+}
+@media (max-width:520px){body.page{padding-top:50px}}
+@media (max-width:520px){ .ig{grid-template-columns:repeat(2,1fr)} .social{--crs-n:1.1} .posts{--crs-n:1.1} }
+@media (prefers-reduced-motion:reduce){ .phero__bg{transform:none} .ig img{transition:none} }
+
+.phero .epigraph{margin-top:20px;max-width:36ch}
+
+.epigraph--caption{font-size:clamp(15px,1.5vw,19px);margin-top:18px;max-width:44ch;color:rgba(242,245,242,.62)}
+
+
+/* ─────────────────────────────────────────────────────────────
+   cards — contact rows, Instagram cards, project buttons, handle pill
+   ───────────────────────────────────────────────────────────── */
+/* ── contact rows: pressable, in the site's own language ── */
+.summit__contact li{transition:background .3s var(--ease)}
+.summit__contact li:has(.plink:hover){background:rgba(242,245,242,.05)}
+.plink{position:relative;display:inline-block;color:var(--snow);text-decoration:none;
+  border-bottom:1px solid var(--line);padding-bottom:2px;
+  transition:color .28s var(--ease),border-color .28s var(--ease),transform .28s var(--ease)}
+.plink::after{content:"↗";display:inline-block;margin-left:.4em;font-size:.7em;color:var(--ember);
+  opacity:0;transform:translate(-3px,3px);transition:opacity .28s var(--ease),transform .28s var(--ease)}
+.plink--mail::after{content:"→"}
+.plink:hover,.plink:focus-visible,.plink.is-hover{color:#fff;border-bottom-color:var(--ember);transform:translateX(3px)}
+.plink:hover::after,.plink:focus-visible::after,.plink.is-hover::after{opacity:1;transform:translate(0,0)}
+.plink:focus-visible{outline:2px solid var(--ember);outline-offset:5px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){.plink,.plink::after{transition:none}.plink:hover,.plink.is-hover{transform:none}}
+.summit__contact li:has(.plink.is-hover){background:rgba(242,245,242,.05)}
+
+/* ── chosen Instagram posts ── */
+.posts{--crs-gap:clamp(14px,1.6vw,22px);--crs-n:2.6}
+.post{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--snow);
+  border:1px solid var(--line);background:rgba(6,9,11,.55);padding:10px;
+  transition:border-color .3s var(--ease),transform .3s var(--ease),background .3s var(--ease)}
+.post:hover,.post:focus-visible{border-color:var(--ember);transform:translateY(-3px);background:rgba(6,9,11,.82);outline:none}
+.post:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+.post__thumb{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.post__meta{color:var(--faint);font-size:.6rem}
+.post__line{font-family:var(--serif);font-size:clamp(17px,1.5vw,21px);line-height:1.2;margin:0}
+.post__go{margin-top:auto;color:var(--ember);font-size:.58rem;letter-spacing:.14em}
+@media (max-width:900px){.posts{--crs-n:2.15}}
+@media (max-width:520px){.posts{--crs-n:1.12}}
+@media (prefers-reduced-motion:reduce){.post{transition:none}.post:hover,.post:focus-visible{transform:none}}
+
+/* ── project card buttons: repo and live, in the site's pill language ── */
+.wact{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;position:relative;z-index:2}
+.wact a{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:7px 15px;
+  border:1px solid rgba(242,245,242,.26);border-radius:100px;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--snow);text-decoration:none;
+  transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.wact a::after{content:"↗";font-size:.9em;line-height:1;color:var(--ember);transition:color .35s var(--ease)}
+.wact a:hover,.wact a:focus-visible{background:var(--snow);border-color:var(--snow);color:#06090b}
+.wact a:hover::after,.wact a:focus-visible::after{color:#06090b}
+.wact a:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+@media (max-width:760px){.wact{margin-top:16px}.wact a{min-height:44px;padding:10px 16px;font-size:.66rem}}
+@media (prefers-reduced-motion:reduce){.wact a,.wact a::after{transition:none}}
+
+/* handle pill under the post cards: same button as the project cards */
+.wact--handle{margin-top:22px}
+
+
+/* ─────────────────────────────────────────────────────────────
+   carousel — the two rails, their buttons, dots and edge fade
+   ───────────────────────────────────────────────────────────── */
+/* ── carousels: LinkedIn posts and Instagram cards ── */
+.crs{position:relative;margin-top:clamp(18px,3vh,30px)}
+.crs__track{display:flex;gap:var(--crs-gap,18px);overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;-ms-overflow-style:none;padding:2px 0 4px}
+.crs__track::-webkit-scrollbar{display:none;width:0;height:0}
+.crs__track>*{flex:0 0 auto;scroll-snap-align:start;
+  flex-basis:calc((100% - (var(--crs-n) - 1) * var(--crs-gap)) / var(--crs-n))}
+.crs__track:focus-visible{outline:2px solid var(--ember);outline-offset:6px;border-radius:3px}
+/* a clipped card fades out at the edge instead of ending mid-letter */
+.crs.has-right .crs__track{-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 46px),transparent 100%);
+  mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 46px),transparent 100%)}
+.crs.has-left .crs__track{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 46px,#000 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 46px,#000 100%)}
+.crs.has-left.has-right .crs__track{
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 46px,#000 calc(100% - 46px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 46px,#000 calc(100% - 46px),transparent 100%)}
+.crs__ui{display:none;align-items:center;gap:14px;margin-top:16px}
+.crs.is-on .crs__ui{display:flex}
+.crs__btn{appearance:none;-webkit-appearance:none;background:rgba(6,9,11,.6);border:1px solid rgba(242,245,242,.26);
+  color:var(--snow);width:34px;height:34px;border-radius:100px;display:grid;place-items:center;cursor:pointer;
+  font-size:.82rem;line-height:1;padding:0;
+  transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),opacity .3s var(--ease)}
+.crs__btn:hover:not(:disabled){background:var(--snow);border-color:var(--snow);color:#06090b}
+.crs__btn:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+.crs__btn:disabled{opacity:.28;cursor:default}
+.crs__dots{display:flex;align-items:center;gap:7px}
+.crs__dot{appearance:none;-webkit-appearance:none;border:0;padding:0;width:6px;height:6px;border-radius:100px;
+  background:rgba(242,245,242,.26);cursor:pointer;transition:background .3s var(--ease),width .3s var(--ease)}
+.crs__dot[aria-current="true"]{background:var(--ember);width:18px}
+.crs__dot:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
+.crs__count{font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;color:var(--faint);margin-left:auto}
+@media (max-width:760px){.crs__btn{width:44px;height:44px}}
+@media (prefers-reduced-motion:reduce){.crs__btn,.crs__dot{transition:none}}
+
+.cmark{display:block;width:34px;height:34px;margin:22px 0 4px;image-rendering:pixelated;opacity:.92}
+
+
+/* ─────────────────────────────────────────────────────────────
+   phone-nav — the small-screen nav on its own row
+   ───────────────────────────────────────────────────────────── */
+/* ── phone nav: brand on its own row, the four links centred under it ──
+   No clipped items, no sideways scrolling: everything the desktop nav shows is
+   visible at 360 px. Sticky rather than fixed so the bar's height is its own. */
+@media (max-width:640px){
+  .pnav{
+    position:sticky;top:0;
+    flex-wrap:wrap;justify-content:center;align-items:center;
+    column-gap:clamp(12px,3.4vw,20px);row-gap:1px;
+    padding:9px 12px 10px;min-height:0;
+    overflow:visible;
+    -webkit-mask-image:none;mask-image:none;
+  }
+  .pnav .pnav__home{
+    width:100%;margin:0;padding:0;position:static;
+    display:block;text-align:center;font-size:.95rem;line-height:1.5;
+    background:none;min-height:0;
+  }
+  .pnav a:not(.pnav__home){flex:0 0 auto;font-size:.56rem;letter-spacing:.11em;line-height:2}
+  body.page{padding-top:0}
+}
+
+
+
+/* a pill must leave the row by fading, not by being cut through a word: this is
+   the last stylesheet, so the rule lives here rather than in ui.css */
+@media (max-width:640px){
+  .floatnav,.pnav{
+    padding-right:34px;
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 58px),transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 58px),transparent 100%);
+  }
+}
+
+/* on a phone the altitude readout sat behind the nav and showed through it;
+   it moves down to sit under the row instead. The band also sat on bare snow
+   at 75% opacity and measured 1.24:1, so it carries its own scrim. */
+@media (max-width:760px){
+  .rail__read{top:calc(62px + env(safe-area-inset-top));z-index:41}
+  .rail__band{top:calc(86px + env(safe-area-inset-top));z-index:41;
+    opacity:1;color:var(--snow);background:rgba(5,8,11,.74);
+    padding:4px 10px;border-radius:100px;text-shadow:0 1px 2px rgba(0,0,0,.9)}
+  .rail__read{text-shadow:0 1px 3px rgba(0,0,0,.85)}
+}
+
+/* a sliced pill at the right edge reads as a bug, not as "there is more this
+   way": an opaque fade in the nav's own colour covers it, so the row ends on a
+   clean edge and the pill that would have been cut simply is not visible */
+@media (max-width:640px){
+  .floatnav,.pnav{position:fixed}
+  .floatnav::after,.pnav::after{
+    content:"";position:absolute;top:0;right:0;bottom:0;width:76px;z-index:4;
+    pointer-events:none;
+    background:linear-gradient(90deg,rgba(5,8,11,0) 0%,rgba(5,8,11,1) 42%,rgba(5,8,11,1) 100%);
+  }
+}
+
+/* the home page's nav is built by script and was the one row that still ran
+   sideways: "Say hello" and the senses dock sat off-screen behind the fade.
+   It gets the same treatment as .pnav — brand centred on its own row, the rest
+   wrapped underneath — while staying fixed, because script appends it last in
+   the body and a sticky bar there would stick to the wrong edge. */
+@media (max-width:640px){
+  .floatnav{
+    flex-wrap:wrap;justify-content:center;align-items:center;
+    column-gap:clamp(12px,3.4vw,20px);row-gap:1px;
+    padding:9px 12px 10px;min-height:0;
+    overflow:visible;
+    -webkit-mask-image:none;mask-image:none;
+  }
+  .floatnav::after{display:none}
+  .floatnav .floatnav__home{
+    width:100%;margin:0;display:block;text-align:center;font-size:.95rem;line-height:1.5;
+  }
+  .floatnav a:not(.floatnav__home){flex:0 0 auto;font-size:.56rem;letter-spacing:.11em;line-height:2}
+  .floatnav .senses{margin-left:0}
+}
+
+/* with the nav wrapped to three rows the badge has nowhere to stand without
+   landing on the hero's own "0 M · BASE CAMP" line, which says the same thing,
+   so the phone keeps the rail's progress line and drops the badge text */
+@media (max-width:640px){
+  .rail__read,.rail__band{display:none}
+}
+
+/* ─────────────────────────────────────────────────────────────
+   layout-fixes — the 28 Dec pass: grid reveals, cabinet columns, card links, boards, captures, pills, certification table
+   ───────────────────────────────────────────────────────────── */
+/* ════════════════════════════════════════════════════════════
+   LAYOUT FIXES · 28 Dec 2026
+   Grid cards keep their own height: a reveal that translates
+   would paint one card over the next, so cards fade and scale
+   in place instead of moving down.
+   ════════════════════════════════════════════════════════════ */
+.works>.work[data-reveal],
+.cabs>.cab[data-reveal]{transform:none}
+.works>.work[data-reveal]:not(.in),
+.cabs>.cab[data-reveal]:not(.in){transform:scale(.986);filter:blur(4px)}
+
+/* arcade cabinets: two balanced columns that flow by content height,
+   so no cabinet is stretched to a neighbour and no column is left empty.
+   One column under 900 px. */
+.cabs{display:block;columns:2;column-gap:clamp(16px,2.2vw,28px);max-width:1140px}
+.cabs>.cab{break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;margin:0 0 clamp(16px,2.2vw,28px)}
+.cabs>.cab:last-child{margin-bottom:0}
+@media (max-width:900px){ .cabs{columns:1} }
+
+/* a project card is one link: the title carries a stretched hit area,
+   the action buttons stay above it so they still work */
+.work h3 a{color:inherit;text-decoration:none;transition:color .4s var(--ease)}
+.work h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.work h3 a:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
+.work:hover h3 a{color:var(--ember)}
+.work p,.work .tags{position:relative;z-index:0}
+.work .wact{z-index:2}
+
+/* design boards: the whole image, at its own aspect ratio, never cropped.
+   Shown at most at half their pixel width, so they stay sharp on retina. */
+.ig.ig--boards{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,34px)}
+@media (max-width:900px){ .ig.ig--boards{grid-template-columns:1fr} }
+.ig.ig--boards a{aspect-ratio:auto;border:1px solid var(--line);background:#080b0e;
+  max-width:1000px;width:100%;margin-inline:auto;overflow:visible}
+.ig.ig--boards img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;transform:none;filter:none}
+.ig.ig--boards a:hover img{transform:none;filter:none}
+.ig.ig--boards .ig__tag{position:static;display:inline-block;margin:10px 12px 12px;
+  color:var(--faint);background:none;border:1px solid var(--line);border-radius:100px}
+
+/* the live site, full page captures: native 2x pixels, shown at 1x CSS width */
+.sitegrid{display:grid;gap:clamp(22px,3vw,42px);margin-top:clamp(18px,3vh,34px)}
+.sitegrid figure{margin:0;border:1px solid var(--line);background:#080b0e;overflow:hidden}
+.sitegrid img{display:block;width:100%;height:auto}
+.sitegrid figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
+  padding:12px clamp(12px,1.6vw,18px);border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.sitegrid figcaption a{color:var(--ember)}
+
+/* contact pills: the same treatment on the home CTA and the contact hero */
+.cta{position:relative;padding:clamp(56px,9vh,112px) var(--pad);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(233,161,90,.07),transparent 62%)}
+.cta__in{max-width:var(--maxw);margin-inline:auto;display:grid;gap:14px;justify-items:start}
+.cta__alt{color:var(--ember);letter-spacing:.16em}
+.cta .display{margin:0}
+.cta .lead{max-width:54ch;margin:0;color:var(--dim)}
+.cta__links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.cta__link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;
+  border:1px solid rgba(242,245,242,.26);border-radius:100px;text-decoration:none;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--snow);
+  background:rgba(6,9,11,.5);transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.cta__link:hover,.cta__link:focus-visible{background:var(--snow);color:#06090b;border-color:var(--snow)}
+.phero .cta__link{border-color:rgba(242,245,242,.36);background:rgba(4,7,10,.42);backdrop-filter:blur(6px)}
+@media (max-width:520px){ .cta__links{width:100%} .cta__link{flex:1 1 100%;justify-content:center} }
+
+
+/* home design boards: full width, two columns, every board whole.
+   No mosaic holes and no cover-cropping: each board keeps its own ratio. */
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.gallery .shot{grid-column:auto;grid-row:auto;position:relative;overflow:hidden;cursor:zoom-in;
+  border:1px solid var(--line);border-radius:14px;background:#080b0e}
+.gallery .shot img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;transform:none;filter:none;border-radius:0}
+.gallery .shot figcaption{position:static;width:auto;padding:12px 14px;background:none;
+  border-top:1px solid var(--line);color:var(--faint);font-size:.62rem;letter-spacing:.04em}
+.gallery .shot figcaption .mono{color:var(--ember)}
+.gallery .shot:hover img{transform:none;filter:none}
+/* an odd number of tiles ends with one full-width tile instead of an empty cell */
+.gallery>.shot:last-child:nth-child(odd){grid-column:1/-1}
+.ig--boards>a:last-child:nth-child(odd){grid-column:1/-1}
+@media (max-width:760px){ .gallery{grid-template-columns:1fr} }
+
+
+/* certification table: one line per row, one height, at every width.
+   The meta column is fixed, never wraps, and the grade sits in its own pill.
+   Below 820 px the dates go; below 560 px the repeated issuer goes, so the
+   row that matters keeps its grade and nothing ever wraps to a second line. */
+.kit--cert .kit__row{grid-template-columns:minmax(180px,220px) minmax(0,1fr);
+  align-items:center;min-height:54px;padding-top:9px;padding-bottom:9px}
+.kit--cert .kit__meta{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden}
+.kit--cert .kit__row .kit__issuer{color:var(--faint);white-space:nowrap}
+.kit--cert .kit__row .kit__grade{font-weight:600;color:var(--snow);white-space:nowrap;
+  border:1px solid var(--line);border-radius:100px;padding:2px 9px;
+  font-size:.54rem;letter-spacing:.12em;line-height:1.5}
+.kit--cert .kit__row>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kit--cert .kit__row i{color:var(--faint);font-style:italic}
+@media (max-width:820px){ .kit--cert .kit__row i{display:none} }
+@media (max-width:560px){
+  .kit--cert .kit__row{grid-template-columns:auto minmax(0,1fr);gap:10px}
+  .kit--cert .kit__row .kit__issuer{display:none}
+}
+
+/* certification rows that have a certificate open it; rows without one stay plain */
+.kit--cert .kit__row a{color:var(--snow);text-decoration:none;
+  border-bottom:1px solid rgba(233,161,90,.45);transition:color .3s var(--ease),border-color .3s var(--ease)}
+.kit--cert .kit__row a:hover,.kit--cert .kit__row a:focus-visible{color:var(--ember);border-color:var(--ember)}
+
+/* one cabinet: pages.css turns .cabs into a two-column flow, and the single
+   cabinet has to ignore that or it sits at half width */
+.cabs--one{columns:1!important;display:block;width:100%}
+.cabs--one>.ridge{width:100%;break-inside:auto}
