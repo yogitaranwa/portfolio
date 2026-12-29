@@ -1,5 +1,5 @@
-/* pipeline.js — The Pipeline: the stages of her own Renderello run, shuffled.
-   The order and the names are the ones in her 29-30 November run, as recorded in
+/* pipeline.js — The Pipeline: the stages of my own Renderello run, shuffled.
+   The order and the names are the ones in my 29-30 November run, as recorded in
    the file names of that folder (Source, SDXL input, BiRefNet cutout, PCTNet
    harmonisation, ShadowGenerationModel, SDXL ring blend, composite). Put them
    back in the order that actually ran; a wrong order names the failure it causes. */
@@ -114,7 +114,7 @@ export async function mount(root, api) {
         el('span', { class: 'mono', text: 'SEVEN STAGES' }),
         el('span', { class: 'mono', text: checked ? `${placed} IN PLACE` : 'NOT RUN' }),
       ]),
-      el('p', { class: 'gm__note' }, 'These are the stages of her Renderello run, shuffled. Move them into the order that actually ran, then run it.'),
+      el('p', { class: 'gm__note' }, 'These are the stages of my Renderello run, shuffled. Move them into the order that actually ran, then run it.'),
       list,
     ];
     if (actions) parts.push(actions);

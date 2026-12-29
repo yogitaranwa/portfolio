@@ -8,7 +8,7 @@
    something is still moving. A mouse spawns on the way past; a finger spawns only
    while it is down on the scene, and stops the moment the page starts scrolling,
    so a vertical drag is always a scroll. Nothing here calls preventDefault and
-   every listener is passive: scrolling, pinch zoom and the pond's own drag keep
+   every listener is passive: scrolling, pinch zoom and the easel's own drag keep
    working exactly as they did.
 
    Off under prefers-reduced-motion, off on the entry screen, off while the
@@ -62,7 +62,7 @@
     if (e.detail && typeof e.detail.alt === 'number') alt = e.detail.alt;
   });
   var bandEl = document.querySelector('[data-page-band]');
-  var BAND_ALT = { base: 0, forest: 1400, meadow: 2900, rock: 4700, glacier: 6100, summit: 7000 };
+  var BAND_ALT = { base: 2066, forest: 2900, meadow: 3700, rock: 4700, glacier: 5900, summit: 7000 };
   if (bandEl) alt = BAND_ALT[bandEl.getAttribute('data-page-band')] || 0;
 
   function kind() {
@@ -73,7 +73,7 @@
       if (typeof a === 'number' && a > 0) alt = a;
     }
     if (alt >= 5900) return KIND_BOOT;
-    if (alt >= 4300) return KIND_RING;
+    if (alt >= 4700) return KIND_RING;
     return KIND_DUST;
   }
 
@@ -84,7 +84,7 @@
 
   function blocked(target) {
     return !!(target && target.closest &&
-      target.closest('a, button, input, textarea, select, .cab, .ridge, .pond__frame, .easel__frame, .lightbox, .pnav, .floatnav, .senses, .crs__track'));
+      target.closest('a, button, input, textarea, select, .cab, .ridge, .easel__frame, .lightbox, .pnav, .floatnav, .senses, .crs__track'));
   }
 
   function spawn(x, y, force) {
@@ -135,7 +135,7 @@
 
   addEventListener('pointerdown', function (e) {
     if (e.pointerType !== 'touch') { if (!blocked(e.target)) spawn(e.clientX, e.clientY, true); return; }
-    if (blocked(e.target)) return;             /* the pond, the easel and the game keep their drag */
+    if (blocked(e.target)) return;             /* the easel and the game keep their drag */
     touching = true;
     scrolling = false;
     finger = 1.35;

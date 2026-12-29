@@ -7,7 +7,8 @@
 
 <meta name="description" content="Nineteen projects: AI agents, ML systems, full-stack builds and product design, with stacks and links." />
 <link rel="canonical" href="https://yogitakumari.vercel.app/projects" />
-<meta name="theme-color" content="#06090b" />
+<meta name="theme-color" content="#0b0a12" />
+<script src="/src/js/theme.js"></script>
 <link rel="preload" href="/assets/fonts/InstrumentSerif-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/src/css/styles.css" />
 <link rel="stylesheet" href="/src/css/pages.css" />
@@ -117,6 +118,7 @@
   <a href="/showcase">Showcase</a>
   <a href="/arcade">Arcade</a>
   <a href="/contact">Say hello</a>
+  <button class="pnav__theme" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light mode"><span class="pnav__theme-dot" aria-hidden="true"></span><span class="pnav__theme-txt">Light</span></button>
 </nav>
 
 <!-- the shared stage: the same mountain, at the band this page belongs to.
@@ -296,20 +298,13 @@
         <span class="work__idx mono">20</span>
         <h3><a href="https://github.com/yogitaranwa/portfolio" target="_blank" rel="noopener">This site</a></h3>
         <p class="work__kind mono">2026</p>
-        <p>One page, five terrain bands, a live altimeter, and a climb you have to play to reach the top.</p>
+        <p>One page, five terrain bands, a live altimeter, and fifteen cabinets in the arcade at the rest day.</p>
         <ul class="tags"><li>HTML</li><li>Canvas</li></ul>
         <div class="wact"><a class="wbtn" href="https://github.com/yogitaranwa/portfolio" target="_blank" rel="noopener">GitHub</a><a class="wbtn wbtn--live" href="https://yogitakumari.vercel.app" target="_blank" rel="noopener">Live</a></div>
       </article>
   </div>
-  <a class="pnext" href="/showcase">Design work and posts →</a>
+  <a class="pnext" href="/showcase">Posts, and the art I keep →</a>
 </main>
-
-
-<footer class="pfoot">
-  <span class="visits mono" data-visits hidden></span>
-  <span><img class="fmark" src="/assets/marks/mark-sunflower-face.svg" width="26" height="26" alt="" aria-hidden="true" />Designed and built by Yogita Kumari · 2026</span>
-  <span id="pclock">--:-- IST</span>
-</footer>
 
 <!-- The CV. One source, two uses: it is the sheet that R opens over the scene, and
      it is the whole of pages/cv.html, which tools/cv-pdf.mjs prints to the PDF
@@ -395,6 +390,13 @@
   </footer>
 </article>
 
+
+<footer class="pfoot">
+  <span class="visits mono" data-visits hidden></span>
+  <span><img class="fmark" src="/assets/marks/mark-sunflower-face.svg" width="26" height="26" alt="" aria-hidden="true" />Designed and built with care by Yogita Kumari · 2026</span>
+  <span id="pclock">--:-- IST</span>
+</footer>
+
 <script src="/src/js/dev.js"></script>
 <script src="/src/js/cursor-layer.js"></script>
 <script src="/src/js/motion.js"></script>
@@ -403,6 +405,7 @@
 <script src="/src/js/weather.js"></script>
 <script src="/src/js/terrain.js"></script>
 <script src="/src/js/pages.js"></script>
+<script src="/src/js/leafin.js"></script>
 <script src="/src/js/recruiter.js"></script>
 <script src="/src/js/counter.js"></script>
 </body>

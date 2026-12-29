@@ -7,7 +7,8 @@
 
 <meta name="description" content="Yogita Kumari — roles, education and awards. Data science, applied AI, full-stack and product design, from Seagate and MagicHour AI to IIT Roorkee and IIIT Bangalore." />
 <link rel="canonical" href="https://yogitakumari.vercel.app/experience" />
-<meta name="theme-color" content="#06090b" />
+<meta name="theme-color" content="#0b0a12" />
+<script src="/src/js/theme.js"></script>
 <link rel="preload" href="/assets/fonts/InstrumentSerif-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/src/css/styles.css" />
 <link rel="stylesheet" href="/src/css/pages.css" />
@@ -117,6 +118,7 @@
   <a href="/showcase">Showcase</a>
   <a href="/arcade">Arcade</a>
   <a href="/contact">Say hello</a>
+  <button class="pnav__theme" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light mode"><span class="pnav__theme-dot" aria-hidden="true"></span><span class="pnav__theme-txt">Light</span></button>
 </nav>
 
 <!-- the shared stage: the same mountain, at the band this page belongs to.
@@ -265,13 +267,6 @@
   <a class="pnext" href="/projects" style="margin-left:clamp(16px,3vw,34px)">All nineteen projects →</a>
 </main>
 
-
-<footer class="pfoot">
-  <span class="visits mono" data-visits hidden></span>
-  <span><img class="fmark" src="/assets/marks/mark-sunflower-face.svg" width="26" height="26" alt="" aria-hidden="true" />Designed and built by Yogita Kumari · 2026</span>
-  <span id="pclock">--:-- IST</span>
-</footer>
-
 <!-- The CV. One source, two uses: it is the sheet that R opens over the scene, and
      it is the whole of pages/cv.html, which tools/cv-pdf.mjs prints to the PDF
      that the recruiter-mode button downloads. Facts only, all of them already on
@@ -356,6 +351,13 @@
   </footer>
 </article>
 
+
+<footer class="pfoot">
+  <span class="visits mono" data-visits hidden></span>
+  <span><img class="fmark" src="/assets/marks/mark-sunflower-face.svg" width="26" height="26" alt="" aria-hidden="true" />Designed and built with care by Yogita Kumari · 2026</span>
+  <span id="pclock">--:-- IST</span>
+</footer>
+
 <script src="/src/js/dev.js"></script>
 <script src="/src/js/cursor-layer.js"></script>
 <script src="/src/js/motion.js"></script>
@@ -364,6 +366,7 @@
 <script src="/src/js/weather.js"></script>
 <script src="/src/js/terrain.js"></script>
 <script src="/src/js/pages.js"></script>
+<script src="/src/js/leafin.js"></script>
 <script src="/src/js/recruiter.js"></script>
 <script src="/src/js/counter.js"></script>
 </body>

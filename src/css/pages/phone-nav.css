@@ -84,3 +84,11 @@
 @media (max-width:640px){
   .rail__read,.rail__band{display:none}
 }
+
+/* the wrapped nav is 160 px tall on a phone, taller than the section padding,
+   so a section that lands at the top of the screen would put its heading
+   behind the bar. Sections clear it, and anchors land under it. */
+@media (max-width:640px){
+  section{padding-top:calc(clamp(90px,16vh,190px) + 44px)}
+  section[id],.camp,#higher{scroll-margin-top:176px}
+}

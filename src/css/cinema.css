@@ -1,0 +1,176 @@
+/* ─────────────────────────────────────────────────────────────
+   cinema — the painted mountain: a sticky stage scrubbed by scroll
+   ───────────────────────────────────────────────────────────── */
+/* ════════════════════════════════════════════════════════════
+   THE MOUNTAIN · six painted beats, scrubbed by scroll (cinema.js)
+   One tall section, one sticky child that never leaves the screen.
+   The frames are a single ordered sequence of painted stills, so the
+   scroll position indexes it directly: no timeline, no player, and
+   scrolling back up runs the film backwards.
+   ════════════════════════════════════════════════════════════ */
+
+.cine{
+  position:relative;
+  z-index:2;
+  height:360vh;
+  padding:0;
+  background:#080b0e;
+  --cine-ink:#1d2833;
+  --cine-paper:#f2ece0;
+}
+.cine__stage{
+  position:sticky;top:0;
+  height:100svh;
+  overflow:hidden;
+  background:#080b0e;
+  isolation:isolate;
+}
+.cine__screen{position:absolute;inset:0;z-index:0}
+/* the still behind the canvas: what you see before the first frame decodes,
+   and the whole of it under reduced motion */
+.cine__screen::before{
+  content:"";position:absolute;inset:0;
+  background:#0c1218 url('/assets/cinema/poster-wide.webp') center/cover no-repeat;
+}
+.cine__canvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  background:transparent;
+}
+/* the grade: the print's own cream kept, the edges pulled into the site's dark */
+.cine__grade{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(8,6,14,.62) 0%,rgba(8,6,14,.06) 20%,rgba(8,6,14,0) 56%,rgba(8,6,14,.30) 78%,rgba(8,6,14,.78) 100%),
+    radial-gradient(118% 86% at 50% 44%,transparent 46%,rgba(10,8,16,.44) 100%);
+}
+/* halftone: the dot of the printed plate, not a photo filter */
+.cine__dots{
+  position:absolute;inset:0;z-index:3;pointer-events:none;
+  background-image:radial-gradient(circle at 50% 50%,rgba(29,40,51,.55) .8px,rgba(29,40,51,0) 1.35px);
+  background-size:3px 3px;
+  opacity:.14;mix-blend-mode:multiply;
+}
+/* film grain, same trick the rest of the site uses */
+.cine__grain{
+  position:absolute;inset:-6%;z-index:4;pointer-events:none;
+  opacity:.20;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:cine-grain 1.1s steps(3) infinite;
+}
+@keyframes cine-grain{
+  0%{transform:translate3d(0,0,0)}
+  33%{transform:translate3d(-1.5%,1%,0)}
+  66%{transform:translate3d(1%,-1.5%,0)}
+  100%{transform:translate3d(0,0,0)}
+}
+
+/* the type sits on the plate like a printed caption */
+.cine__frame{
+  position:absolute;inset:0;z-index:5;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:calc(56px + clamp(12px,2.2vh,24px)) var(--pad) clamp(22px,4vh,40px);
+  pointer-events:none;
+}
+.cine__head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  color:rgba(242,236,224,.92);
+  text-shadow:0 1px 14px rgba(8,10,14,.85);
+}
+.cine__head .mono{letter-spacing:.2em;white-space:nowrap}
+.cine__count{font-variant-numeric:tabular-nums}
+
+.cine__body{max-width:min(56ch,74%);margin-bottom:clamp(18px,3vh,30px)}
+.cine__lines{
+  position:relative;
+  margin:0;padding:0;list-style:none;
+  text-wrap:balance;
+  font-family:var(--serif);
+  font-size:clamp(30px,4.6vw,72px);
+  line-height:1.0;
+  letter-spacing:-.02em;
+  color:#f7f1e6;
+  text-shadow:0 2px 40px rgba(8,10,14,.9),0 1px 3px rgba(8,10,14,.55);
+}
+.cine__line{display:block}
+.cine__line em{font-style:italic;color:#e9d7bd}
+
+/* with JS running, one line at a time, in place */
+.cine.is-live .cine__lines{min-height:clamp(120px,20vh,240px)}
+.cine.is-live .cine__line{
+  position:absolute;left:0;right:0;bottom:0;
+  opacity:0;transform:translate3d(0,16px,0);filter:blur(6px);
+  transition:opacity .45s var(--ease),transform .8s cubic-bezier(.16,.84,.28,1),filter .6s var(--ease);
+}
+.cine.is-live .cine__line.is-on{opacity:1;transform:none;filter:blur(0)}
+
+.cine__foot{
+  display:flex;align-items:center;gap:clamp(12px,2vw,22px);
+  padding-left:clamp(58px,5.4vw,78px);
+  color:rgba(242,236,224,.78);
+  text-shadow:0 1px 12px rgba(8,10,14,.9);
+}
+.cine__bar{position:relative;flex:1;height:1px;background:rgba(242,236,224,.26);max-width:340px}
+.cine__bar i{
+  position:absolute;left:0;top:0;height:1px;width:0;
+  background:var(--cine-paper);
+  transition:width .18s linear;
+}
+.cine__skip{
+  pointer-events:auto;
+  margin-left:auto;
+  color:rgba(242,236,224,.9);
+  text-decoration:underline;text-underline-offset:4px;
+  font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  padding:8px 2px;
+}
+.cine__skip:hover,.cine__skip:focus-visible{color:#fff}
+
+
+/* ── phones: the plate is a portrait frame, so nothing is cropped away ── */
+/* the altimeter reads the climb, not this painted world, so it steps aside */
+body.in-cinema .rail{opacity:0}
+.rail{transition:opacity .45s var(--ease)}
+
+@media (max-width:760px){
+  .cine{height:300vh}
+  /* the phone nav wraps to three rows, so the labels move under the plate
+     instead of hiding behind it */
+  .cine__frame{padding-top:clamp(10px,2vh,18px);justify-content:flex-end;gap:clamp(10px,1.8vh,16px)}
+  .cine__head{order:2}
+  .cine__body{order:1;margin-bottom:0}
+  .cine__foot{order:3;padding-left:0}
+  .cine__dots{opacity:.08}
+  .cine__head .mono{font-size:.56rem;letter-spacing:.12em}
+  .cine__sub{display:none}
+  .cine__screen::before{background-image:url('/assets/cinema/poster-tall.webp')}
+  .cine__body{max-width:100%}
+  .cine__lines{font-size:clamp(26px,7.2vw,44px)}
+  .cine.is-live .cine__lines{min-height:clamp(108px,16vh,170px)}
+  .cine__dots{opacity:.10}
+}
+
+/* ── reduced motion: one still, the six lines, no scrub ─────────────── */
+@media (prefers-reduced-motion:reduce){
+  .cine{height:auto;padding:0}
+  .cine__stage{position:relative;height:100svh;min-height:560px;overflow:hidden}
+  .cine__dots,.cine__grain{display:none}
+  .cine__grade{background:
+    linear-gradient(180deg,rgba(8,6,14,.70) 0%,rgba(8,6,14,.16) 26%,rgba(8,6,14,.34) 58%,rgba(8,6,14,.86) 100%)}
+  .cine__frame{position:absolute;inset:0;padding:calc(56px + 18px) var(--pad) clamp(22px,4vh,40px)}
+  .cine__lines{
+    font-size:clamp(19px,2.1vw,30px);line-height:1.24;display:grid;gap:.5em;
+    max-width:34ch;
+  }
+  .cine.is-live .cine__lines,.cine__lines{min-height:0}
+  .cine__line,.cine.is-live .cine__line{
+    position:static;opacity:1;transform:none;filter:none;transition:none;
+  }
+  .cine__line:not(.is-on){opacity:.82}
+  .cine__bar{display:none}
+  .cine__foot .mono{display:none}
+  .cine__grain{animation:none}
+}
+@media (prefers-reduced-motion:reduce) and (max-width:760px){
+  .cine__frame{padding-top:clamp(12px,2vh,20px);justify-content:flex-end;gap:14px}
+  .cine__lines{font-size:clamp(17px,4.4vw,22px);max-width:100%}
+}

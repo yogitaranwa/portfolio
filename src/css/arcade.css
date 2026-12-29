@@ -59,3 +59,10 @@
 .cabs--one{width:100%}
 .cabs--one .ridge{width:100%}
 .cabs--one .ridge__won,.cabs--one .ridge__overlay{padding:clamp(24px,5vw,64px)}
+
+/* on a phone the nav is a fixed two-row bar and the arcade hero is the shortest
+   on the site, so its eyebrow was landing underneath the bar. Give the hero
+   the bar's height before its own padding. */
+@media (max-width:640px){
+  .phero.phero--arcade{padding-top:calc(var(--pad) + 132px)}
+}

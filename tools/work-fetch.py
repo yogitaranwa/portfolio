@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare the Renderello stills used by the her-work cabinets.
+"""Prepare the Renderello stills used by the cabinets built on my own work.
 
 Every file here is real output from Renderello's 29-30 November 2026 runs, taken
 from the Drive folder "Renderello images to upload to Canva (29-30 Nov, source +

@@ -59,11 +59,11 @@
 .cta .lead{max-width:54ch;margin:0;color:var(--dim)}
 .cta__links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .cta__link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;
-  border:1px solid rgba(242,245,242,.26);border-radius:100px;text-decoration:none;
+  border:1px solid rgba(var(--snow-rgb),.26);border-radius:100px;text-decoration:none;
   font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--snow);
   background:rgba(6,9,11,.5);transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
-.cta__link:hover,.cta__link:focus-visible{background:var(--snow);color:#06090b;border-color:var(--snow)}
-.phero .cta__link{border-color:rgba(242,245,242,.36);background:rgba(4,7,10,.42);backdrop-filter:blur(6px)}
+.cta__link:hover,.cta__link:focus-visible{background:var(--snow);color:var(--ink);border-color:var(--snow)}
+.phero .cta__link{border-color:rgba(var(--snow-rgb),.36);background:rgba(4,7,10,.42);backdrop-filter:blur(6px)}
 @media (max-width:520px){ .cta__links{width:100%} .cta__link{flex:1 1 100%;justify-content:center} }
 
 

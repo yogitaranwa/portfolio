@@ -1,4 +1,4 @@
-/* realrender.js — Real or Rendered: her pipeline's photographs against its output.
+/* realrender.js — Real or Rendered: my pipeline's photographs against its output.
    The truth comes from the data file, not from a guess: every still carries
    kind 'photograph' (the product photograph the pipeline was given) or 'render'
    (what Renderello produced). The reveal shows the pair and names the tell. */

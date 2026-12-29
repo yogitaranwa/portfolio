@@ -7,7 +7,8 @@
   var GAMES = {
     crev:  {key: 'altitude.crev.best',  target: 600, unit: 'm'},
     snow:  {key: 'altitude.snow.best',  target: 200, unit: 'pts'},
-    climb: {key: 'altitude.climb.best', target: 900, unit: 'm'}
+    higher: {key: 'arcade.higher.best', target: 20, unit: 'in a row'},
+    twelve: {key: 'arcade.twelve.best', target: 12, unit: 'of 12'}
   };
 
   function read(key){
@@ -39,8 +40,6 @@
       r.el.classList.toggle('is-set', v > 0);
       r.el.classList.toggle('is-cleared', v >= g.target);
     });
-    var cabBest = document.getElementById('climb-best');
-    if (cabBest) cabBest.textContent = (last.climb || 0).toLocaleString('en-US');
   }
 
   paint();

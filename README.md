@@ -22,7 +22,7 @@ home          the climb, the arcade, the flag at Camp V
 /work         every project, newest first
 /experience   roles, education, awards, the kit
 /showcase     design boards, LinkedIn and Instagram cards, the sketchbook
-/arcade       nine cabinets: eight games rebuilt from the originals, plus the climb
+/arcade       fifteen cabinets: nine rebuilt from the originals, five on my own work, one shot of twelve passes
 /contact      how to get in touch
 /cv           the CV on its own page (noindex; the PDF is printed from it)
 404.html      served automatically for anything else
@@ -160,42 +160,54 @@ print sheet.
 | `pages.js` | reveal on scroll and the clock on the inner pages |
 | `recruiter.js` | R, the idle trigger, and the CV sheet |
 | `counter.js` | the visit counter line |
-| `arcade/climb.js` | the one game: the ascent, her holds, the flag |
+| `arcade/higher-home.js` | mounts Higher on the home page and keeps the best on the device |
+| `arcade/games/higher.js` | Higher: two numbers, one tap, a streak that ends on the first miss |
+| `arcade/games/twelve.js` | Twelve Words: one canvas shot, twelve passes, one pick a round |
+| `arcade/data/higher-facts.json` | every number Higher can show, with its source URL and the date read |
 
 ---
 
-## The climb, and the one game
+## The arcade, and Higher
 
-The arcade is a single cabinet, at the 4,700 m rest day: **the ascent**, 700 m of ice
-between the rest day and the summit. Every hold on the face is something she shipped, in
-the order she built it, and the hold you are reaching for is named on the ice. The finish
-plants a flag and shows the run: holds planted, slips, time.
+Fifteen cabinets. One of them, **Higher**, is playable in place on the home page at the
+4,700 m rest day: two numbers on screen, one tap for whichever is bigger, and a streak that
+ends on the first miss. It runs as long as you keep getting them right, and the rounds get
+harder as the streak grows.
+
+Every number it puts on screen is real and checkable. Two lists feed it: package downloads
+read from `https://api.npmjs.org/downloads/point/last-week/<package>`, and repository size
+in KB read from `https://api.github.com/repos/<owner>/<repo>` (mine) plus stars from the
+same endpoint. A round always pairs two entries from the same list, so the comparison is
+between like and like. Every reveal prints the value of both cards and links the source it
+was read from, and `src/js/arcade/data/higher-facts.json` records the date every number was
+read (`asOf`) beside each one. A comparison that could not be verified is not in the file.
 
 | input | action |
 |---|---|
-| `Space` / `Enter` | start, then swing. Press again while the marker is in the green window |
-| tap / click | the same as space |
-| `↑` `↓` on the page | ordinary scrolling; the cabinet only takes the key while it is on screen |
+| `←` `→` | pick the left card or the right card |
+| `Tab`, then `Enter` or `Space` | the two cards are buttons; focus one and press it |
+| tap / click | the same as the two cards |
+| `↑` `↓` on the page | ordinary scrolling; the cabinet only takes the arrows while it is in focus |
 
-A miss costs a grip; three misses and you drop to the last camp you passed. Crumbling
-holds break if you hang on them, icy holds slide, gusts widen the swing, and one whiteout
-per run cuts visibility for two seconds. The best is kept on the device.
+The result is announced in a live region and the best streak is kept on the device under
+`arcade.higher.best`. Nothing is fetched at runtime: the facts are a local JSON file, so the
+game works offline and sends nothing anywhere.
 
 ## The arcade page
 
-`/arcade` is a cabinet hall on the ledge at 4,700 m. Eight cabinets open a game;
-the ninth links back to the climb on the home page. A game's module is imported
+`/arcade` is a cabinet hall on the ledge at 4,700 m. Fifteen cabinets, each opening
+one game in a dialog. A game's module is imported
 only when its cabinet is opened, so the page itself carries no game code and the
 rest of the site is untouched.
 
 ```text
-src/pages/arcade.html            the hall, the nine cabinets, the dialog
+src/pages/arcade.html            the hall, the fifteen cabinets, the dialog
 src/js/arcade/loader.js          opens a cabinet, imports its module, closes it again
 src/js/arcade/shell.js           the helpers every cabinet shares (no network)
 src/js/arcade/games/*.js         one module per game
 src/js/arcade/data/*.json        photo manifest, percentile tables, article graph
 assets/arcade/chrono/*.webp      the fifteen photographs, public domain or CC0
-assets/arcade/work/*.webp        her Renderello sources and outputs, 29-30 November 2026
+assets/arcade/work/*.webp        my Renderello sources and outputs, 29-30 November 2026
 ```
 
 | cabinet | what it is | score kept on the device |
@@ -208,11 +220,13 @@ assets/arcade/work/*.webp        her Renderello sources and outputs, 29-30 Novem
 | The Wiki Game | two articles, links only, fewest clicks | fewest clicks |
 | Factory Balls | paint, mask and belt, where order is the puzzle | fewest moves on the last design |
 | Dark Patterns Detective | five tricks in one invented checkout | best out of five |
-| Route 80 | her design boards, placed on the right stretch of her route | best out of ten |
+| Route 80 | my design boards, placed on the right stretch of my route | best out of ten |
 | Spot the Artifact | real Renderello output, find where the paste broke | best out of 300 |
-| Real or Rendered | her pipeline's photographs against its outputs | best out of six |
-| The Pipeline | her seven Renderello stages, put back in the order that ran | best out of seven |
+| Real or Rendered | my pipeline's photographs against its outputs | best out of six |
+| The Pipeline | my seven Renderello stages, put back in the order that ran | best out of seven |
+| Higher | two numbers, one tap for the bigger, streak ends on the first miss | best streak |
 | Continuity Hunt | two frames of one render, find the change that should not be there | best out of 200 |
+| Twelve Words | one shot of a car on a snow road, twelve render passes, pick the pass that comes next | best passes in a row |
 
 `python3 tools/chrono-fetch.py` rebuilds the photograph set from Wikimedia Commons
 and rewrites its manifest; `python3 tools/wiki-graph.py` rebuilds the article graph;

@@ -1,13 +1,13 @@
 /* ─────────────────────────────────────────────────────────────
    chrome — the palette pass, dawn wash, hero type, floating nav and drifting ribbon
-   ───────────────────────────────────────────────────────────── */
-/* ════════════════════════════════════════════════════════════
+   ───────────────────────────────────────────────────────────── *//* ════════════════════════════════════════════════════════════
    OPTION B · LIVING
    The page is a scene, not a document: dawn light, a ribbon of
    work drifting past, snow that moves away from your hand.
    References: Catherine's pond reel (everything alive, name
    half-submerged) and the Mondragon ribbon-of-tiles reel.
    ════════════════════════════════════════════════════════════ */
+
 :root{
   --ink:#0b0a12;
   --snow:#f7f2ee;
@@ -17,10 +17,12 @@
   --ember:#f2b8a0;
   --ice:#c9b6e6;
   --moss:#a9c2a0;
+  --ink-rgb:11,10,18;
+  --snow-rgb:247,242,238;
 }
-body{background:var(--ink)}
+body{background:var(--ink)}/* dawn wash over every plate */
 
-/* dawn wash over every plate */
+
 .dawn{
   position:fixed;inset:0;z-index:1;pointer-events:none;
   background:
@@ -29,12 +31,12 @@ body{background:var(--ink)}
     linear-gradient(180deg,rgba(20,14,30,.10),rgba(8,6,14,.34));
   mix-blend-mode:screen;
 }
-.dawn--shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,6,14,0),rgba(8,6,14,.42) 70%)}
+.dawn--shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,6,14,0),rgba(8,6,14,.42) 70%)}/* snow that reacts to the pointer */
 
-/* snow that reacts to the pointer */
-.snowfall{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:.85}
 
-/* hero: name half-submerged in the mist */
+.snowfall{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:.85}/* hero: name half-submerged in the mist */
+
+
 .hero__title{
   font-size:clamp(64px,13.5vw,210px);line-height:.86;letter-spacing:-.035em;
   filter:drop-shadow(0 18px 40px rgba(8,6,14,.55));
@@ -47,14 +49,14 @@ body{background:var(--ink)}
 .hero__sub{max-width:46ch}
 .hero .eyebrow{color:var(--ember)}
 .hero{position:relative;overflow:visible;padding-bottom:clamp(112px,15vh,156px)}
-.hero__grid{position:relative;z-index:4}
+.hero__grid{position:relative;z-index:4}/* floating nav labels, low and quiet *//* docked header: its own band, opaque, so no page text ever runs under it */
 
-/* floating nav labels, low and quiet */
-/* docked header: its own band, opaque, so no page text ever runs under it */
+
+
 .floatnav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;
   justify-content:flex-end;gap:clamp(14px,2.2vw,30px);min-height:56px;padding:0 var(--pad);
   background:rgba(5,8,11,.94);backdrop-filter:blur(14px) saturate(1.08);-webkit-backdrop-filter:blur(14px) saturate(1.08);
-  border-bottom:1px solid rgba(242,245,242,.09)}
+  border-bottom:1px solid rgba(var(--snow-rgb),.09)}
 .floatnav a{
   font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
   color:var(--dim);transition:color .35s,transform .35s;display:inline-block;
@@ -64,9 +66,9 @@ body{background:var(--ink)}
   text-transform:none;color:var(--snow)}
 .floatnav .floatnav__home:hover{transform:none}
 @media (max-width:520px){.floatnav{min-height:50px;gap:12px}
-  .floatnav a{font-size:.55rem;letter-spacing:.12em}.floatnav .floatnav__home{font-size:.9rem}}
+  .floatnav a{font-size:.55rem;letter-spacing:.12em}.floatnav .floatnav__home{font-size:.9rem}}/* the ribbon: a strip of plates drifting across the bottom of the hero */
 
-/* the ribbon: a strip of plates drifting across the bottom of the hero */
+
 .ribbon{
   position:absolute;left:-8vw;right:-8vw;bottom:clamp(-84px,-8vh,-56px);z-index:2;
   transform:rotate(-2.4deg);pointer-events:none;
@@ -74,12 +76,13 @@ body{background:var(--ink)}
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
 }
 .ribbon__track{display:flex;gap:14px;width:max-content;animation:drift 64s linear infinite}
-.ribbon figure{margin:0;width:clamp(96px,9.4vw,136px);aspect-ratio:3/4;overflow:hidden;border-radius:14px;box-shadow:0 18px 40px rgba(8,6,14,.45);opacity:.92}
+.ribbon figure{margin:0;width:clamp(96px,9.4vw,136px);aspect-ratio:3/4;overflow:hidden;border-radius:14px;box-shadow:0 18px 40px rgba(8,6,14,.45);opacity:.92;cursor:zoom-in;pointer-events:auto;transition:transform .3s var(--ease),opacity .3s}
+.ribbon figure:hover{transform:translateY(-3px);opacity:1}
 .ribbon img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
 @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.ribbon__track{animation:none}}
+@media (prefers-reduced-motion:reduce){.ribbon__track{animation:none}}/* softer, rounder everything */
 
-/* softer, rounder everything */
+
 .camp__figure img,.gallery img,.vband img{border-radius:14px}
 .camp__figure figcaption{color:var(--faint)}
 .camp__head .mono{color:var(--ember);opacity:.85}
@@ -90,12 +93,11 @@ body{background:var(--ink)}
   .floatnav{display:flex;min-height:50px;gap:10px}
   .floatnav a:not(.floatnav__home){display:none}
   .ribbon{bottom:-64px}
-  .ribbon figure{width:92px;border-radius:10px}
-}
-
-/* the hero's small type sits over open sky at the top of the plate, which
+  .ribbon figure{width:92px;border-radius:10px}}/* the hero's small type sits over open sky at the top of the plate, which
    measured under 4.5:1; a soft wash behind the text column fixes it without
    touching the photograph */
+
+
 .hero__grid{position:relative;isolation:isolate}
 .hero__grid::before{
   content:"";position:absolute;z-index:-1;pointer-events:none;

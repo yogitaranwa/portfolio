@@ -7,18 +7,32 @@
   position:fixed;left:clamp(14px,2.2vw,28px);bottom:clamp(14px,2.4vw,26px);z-index:70;
   display:inline-flex;align-items:center;justify-content:center;
   min-width:48px;min-height:44px;padding:0 14px;border-radius:100px;
-  border:1px solid rgba(242,245,242,.20);background:rgba(6,9,11,.62);
+  border:1px solid rgba(var(--snow-rgb),.20);background:rgba(6,9,11,.62);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
-  color:rgba(242,245,242,.78);
+  color:rgba(var(--snow-rgb),.78);
   transition:background .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease);
 }
 .cvbtn:hover{background:rgba(233,161,90,.18);border-color:rgba(233,161,90,.55);color:var(--snow)}
 .cvbtn:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
 body.is-cv .cvbtn{display:none}
+/* phone: the trigger rides in the nav row, so it never sits on the page's text */
+@media (max-width:640px){
+  .cvbtn--nav{
+    position:static;left:auto;bottom:auto;top:auto;z-index:auto;
+    flex:0 0 auto;min-width:0;min-height:44px;padding:0 clamp(12px,1.4vw,16px);
+    font-size:.56rem;letter-spacing:.11em;scroll-snap-align:center;
+  }
+}
 
 /* The sheet. Hidden until R, then it is the only thing on the page. */
 .cv[hidden]{display:none}
+
+/* on pages/cv.html the sheet is the page itself, not a dialog over one */
+body.page-cv{background:#f6f3ee}
+body.page-cv .cv{display:block;position:static;inset:auto;overflow:visible;min-height:0}
+body.page-cv .pfoot{border-top:1px solid rgba(20,23,26,.18);color:#3c4247}
+body.page-cv .pfoot span{color:#3c4247}
 .cv{
   position:fixed;inset:0;z-index:96;overflow:auto;
   background:#f6f3ee;color:#14171a;
@@ -33,6 +47,9 @@ body.is-cv main,body.is-cv .rail,body.is-cv .floatnav,body.is-cv .pnav,
 body.is-cv .pfoot,body.is-cv .senses,body.is-cv .ribbon,body.is-cv .cursor,
 body.is-cv .weather,body.is-cv .cur-light,body.is-cv .cur-ring,body.is-cv .cur-dot,
 body.is-cv .cur-rabbit,body.is-cv .cur-trail,body.is-cv .lightbox{display:none!important}
+/* the drawn cursor is off over the CV sheet, so the system one has to come back:
+   without this the page hides both and the reader has no pointer at all */
+body.is-cv,body.is-cv *{cursor:auto!important}
 body.is-cv{background:#f6f3ee}
 
 .cv__close{

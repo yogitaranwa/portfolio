@@ -1,0 +1,112 @@
+#stage > .vband__3d { pointer-events:none; width:100%; height:100%; z-index:8 }
+#stage[data-terrain3d-on] { transform:none !important }
+html.world:not(.world-section) #climb { transform:var(--still-position,none) !important }
+html.world .entry { transition-duration:.4s }
+html.world body.has-cur, html.world body.has-cur * { cursor:auto!important }
+html.world body.has-cur :is(a,button,[role=button],.shot,.ribbon figure) {cursor:pointer!important}
+html.world :is(.cur-light,.cur-trail,.cur-dot,.cur-ring,.cur-rabbit,.trail,.weather,#cursor),
+html.world #stage :is(.ambient,.grade,.vignette,.grain) {display:none!important}
+html.world #climb :is(.hero,.camp,.summit) * {text-shadow:none!important}
+html.world #climb>.hero {min-height:100svh;padding-block:13vh 22vh;align-items:center}
+html.world #climb .hero__title {filter:none;line-height:.94}
+html.world #climb .line span {mask-image:none}
+html.world .hero__grid::before {display:none}
+html.world {--paper:10,17,26;--word:#f9f6f0;--tone:#f5c695;--accent:#dfd3ff}
+html.world.light {--paper:246,244,237;--word:#111d28;--tone:#783717;--accent:#294b63}
+html.world #climb :is(.hero,.camp,.summit) {color:var(--word);--snow:var(--word);--dim:var(--word);--faint:var(--word);--ice:var(--accent);--ember:var(--tone)}
+html.world #climb :is(.hero,.camp,.summit)::before {background:linear-gradient(90deg,rgba(var(--paper),.96),rgba(var(--paper),.88) 37%,transparent 68%)}
+html.world #climb .camp:not(.camp--five)::before {background:linear-gradient(0deg,rgb(var(--paper)) 5%,rgba(var(--paper),.94) calc(100% - 86svh),transparent calc(100% - 65svh)),linear-gradient(90deg,rgba(var(--paper),.96),rgba(var(--paper),.85) 38%,transparent 66%)}
+html.world #climb :is(.hero__sub,.scroll-cue,.hero__links a,.lead,.epigraph,.fact,.route__where,.flagline__meta,.pnext,.camp__text p) {color:var(--word)}
+html.world #climb .hero__foot {display:grid;gap:26px}
+html.world #climb .eyebrow {color:var(--tone)}
+html.world #climb .camp__head .mono {background:rgba(var(--paper),.93);color:var(--tone)}
+html.world #climb>.camp {min-height:100svh;padding-top:max(94px,12svh)}
+html.world #climb .camp__text {max-width:34vw}
+html.world #climb .camp__body {grid-template-columns:1fr .55fr}
+html.world #climb .route,html.world #climb .works {margin-top:36svh}
+html.world #climb .camp--four .book {margin-top:28svh}
+html.world #climb .vband--tall {margin-bottom:350svh}
+html.world #climb .camp--five {padding-bottom:24svh}
+html.world #climb .flagline {display:block}
+html.world #climb .flagline__pole {display:none}
+html.world #climb .flagline__copy {max-width:min(32vw,48ch)}
+html.world #climb .flagline__copy .display {font-size:clamp(54px,7vw,110px)}
+html.world #climb .summit {background:rgba(var(--paper),.96)}
+html.world .rail {mix-blend-mode:normal}
+html.world .rail :is(.rail__band,.rail__read,.rail__top) {color:var(--word);background:rgba(var(--paper),.88);padding:3px 7px;border-radius:4px;text-shadow:none}
+@media(max-width:768px) {
+  html.world {--view:70svh}
+  html.world #stage>.vband__3d {top:var(--world-nav); height:calc(var(--view) - var(--world-nav)*.5)}
+  html.world #stage {background:rgb(var(--paper))}
+  html.world #stage[data-terrain3d-on] .plate {visibility:hidden}
+  html.world #climb :is(.hero,.camp,.camp--five) {padding-top:calc(var(--view) + var(--world-nav)*.5 + 18px);padding-bottom:74px}
+  html.world #climb>.hero {padding-bottom:140px}
+  html.world #climb .camp:not(.camp--five)::before,html.world #climb :is(.hero,.camp--five)::before {background:linear-gradient(transparent calc(var(--view) + var(--world-nav)*.5 - 22px),rgb(var(--paper)) calc(var(--view) + var(--world-nav)*.5))}
+  html.world #climb .camp__text,html.world #climb .flagline__copy {max-width:100%}
+  html.world #climb .camp__body {grid-template-columns:1fr}
+  html.world #climb .route,html.world #climb .works,html.world #climb .camp--four .book {margin-top:36px}
+  html.world #climb .camp__head {margin-bottom:28px;gap:5px}
+  html.world #climb .camp__head .mono {padding-inline:6px;font-size:.65rem}
+  html.world #climb .hero__grid {gap:16px}
+  html.world #climb .hero__foot {margin-top:4px;gap:18px}
+}
+@media(max-width:480px){html.world {--view:60svh}}
+@media(max-height:599px) and (min-width:769px){
+  html.world #climb>.hero {padding-block:76px 40px}
+  html.world #climb>.hero .ribbon {display:none}
+  html.world #climb>.hero .hero__title {font-size:13svh}
+  html.world #climb .hero__grid,html.world #climb .hero__foot {gap:6px;margin:0}
+}
+@media(prefers-reduced-motion:reduce){#stage>.vband__3d,html.world .entry {transition:none}}
+
+html.world #climb .camp__head {border-color:transparent}
+html.world #rail {top:52%;gap:8px}
+html.world:not([data-film-live]) #rail :is(.rail__read,.rail__band,.rail__top),
+html.world #rail .rail__ticks i:nth-child(n+7) {display:none}
+html.world:not([data-film-live]) #rail::before,
+html.world:not([data-film-live]) #rail::after {
+  color:var(--word);background:rgba(var(--paper),.89);font:500 .65rem/1.6 var(--mono);
+  letter-spacing:.1em;padding:3px 8px;border-radius:3px;
+}
+html.world:not([data-film-live]) #rail::before {content:attr(data-metres)}
+html.world:not([data-film-live]) #rail::after {content:attr(data-zone)}
+html.world #rail .rail__ticks i {width:7px}
+html.world #rail .rail__ticks i.reached {width:13px}
+html.world #rail .rail__fill {height:var(--progress)!important}
+@media(min-width:761px) {
+  html.world #rail {right:1.2vw}
+  html.world #rail .rail__track {height:min(29vh,262px);margin-right:7px}
+  html.world:not(.film-cover) body.in-cinema #rail {opacity:1}
+  html.world #climb>.camp--one .camp__body>.camp__text {order:-2;grid-column:1;grid-row:1}
+  html.world #climb>.camp--one .camp__body {padding-right:5vw}
+  html.world #climb>.camp--one .camp__body>figure {grid-column:2;grid-row:1}
+  html.world #climb :is(.hero__sub,.lead--narrow) {max-width:min(35vw,46ch)}
+}
+@media(min-width:641px) and (max-width:1200px) {
+  html.world .cvbtn {left:4px;bottom:10px;min-width:34px;min-height:34px;padding:5px;font-size:.61rem}
+  html.world #climb>.camp,html.world #climb>.hero {padding-left:max(48px,5vw)}
+}
+@media(max-width:760px) {
+  html.world #rail {top:0}
+  html.world #rail::before,html.world #rail::after {display:none}
+  html.world #rail .rail__fill {width:var(--progress)!important;height:2px!important}
+}
+@media(min-width:769px) and (max-width:1024px){
+  html.world #climb .camp__text {max-width:39vw}
+  html.world #climb .camp__body {grid-template-columns:1fr .65fr}
+  html.world #climb .hero__links {gap:12px;font-size:.65rem}
+  html.world #climb .hero__title {font-size:13vw}
+}
+
+@media(max-height:599px) and (min-width:769px) {
+  html.world #climb>.camp {padding-top:75px}
+  html.world #climb .camp__head {margin-bottom:12px;padding-bottom:0}
+  html.world #climb .flagline__copy {max-width:43vw}
+  html.world #climb .flagline__copy .display {font-size:10svh;margin-bottom:7px}
+  html.world #climb .flagline__copy .lead {font-size:14px;line-height:1.35;margin-bottom:8px}
+  html.world #climb .flagline__meta {margin-bottom:8px;font-size:.63rem}
+  html.world #climb .hero__sub {line-height:1.3;margin-block:4px}
+  html.world #climb>.hero {padding-block:66px 12px}
+  html.world #climb>.hero .hero__grid {gap:6px}
+  html.world #rail {top:60%}
+}

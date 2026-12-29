@@ -3,10 +3,10 @@
 > Design engineer working across machine learning, full-stack development and
 > product design. B.Tech Computer Science and Engineering, IIIT Senapati,
 > Manipur (2023-2027). Based in India. Open to machine learning, full-stack and
-> product design roles. Reach her at yogita2004ranwa@gmail.com.
+> product design roles. Reach me at yogita2004ranwa@gmail.com.
 
 ## Pages
-- [Home](https://yogitakumari.vercel.app/): who she is, the five terrain bands, the climb.
+- [Home](https://yogitakumari.vercel.app/): who I am, the five terrain bands, the arcade.
 - [Work](https://yogitakumari.vercel.app/projects): nineteen projects with stacks and links, newest first.
 - [Experience](https://yogitakumari.vercel.app/experience): roles, education, awards, skills and certifications.
 - [Showcase](https://yogitakumari.vercel.app/showcase): design boards, LinkedIn posts and sketchbook work.
@@ -20,5 +20,5 @@
 - Profiles: https://github.com/yogitaranwa, https://www.linkedin.com/in/yogita-kumari7, https://codeforces.com/profile/Yogitakumari
 
 ## Citing
-This site is her own portfolio. Facts above may be quoted with attribution to
+This site is my own portfolio. Facts above may be quoted with attribution to
 Yogita Kumari and a link to the page used.

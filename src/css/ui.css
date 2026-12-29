@@ -1,9 +1,9 @@
 /* ─────────────────────────────────────────────────────────────
    ui — rabbit pointer, readability floors, nav pills, legacy anchors, visit counter
-   ───────────────────────────────────────────────────────────── */
-/* ── the pointer is a rabbit ─────────────────────────────── */
+   ───────────────────────────────────────────────────────────── *//* ── the pointer is a rabbit ─────────────────────────────── */
+
 .cur-rabbit{position:fixed;left:0;top:0;width:26px;height:30px;margin:-22px 0 0 -9px;
-  z-index:88;pointer-events:none;opacity:0;transition:opacity .3s;will-change:transform}
+  z-index:1001;pointer-events:none;opacity:0;transition:opacity .3s;will-change:transform}
 body.has-cur .cur-rabbit{opacity:1}
 .cur-rabbit__b{display:block;width:26px;height:30px;transform-origin:50% 92%;
   filter:drop-shadow(0 2px 6px rgba(0,0,0,.45));transition:transform .18s var(--ease)}
@@ -17,16 +17,16 @@ html[data-cur="soft"] .cur-rabbit__b{transform:scale(1.05)}
   100%{transform:translateY(0) scale(1,1)}
 }
 body.has-cur .cur-ring,body.has-cur .cur-dot{opacity:0}
-@media (prefers-reduced-motion:reduce){.cur-rabbit__b,.cur-rabbit.is-hop .cur-rabbit__b{animation:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.cur-rabbit__b,.cur-rabbit.is-hop .cur-rabbit__b{animation:none;transition:none}}/* with a rabbit on the page the system arrow would be a second pointer */
 
-/* with a rabbit on the page the system arrow would be a second pointer */
-body.has-cur,body.has-cur *{cursor:none!important}
 
-/* ── readability pass: measured type floors, contrast lift ─────────────
+body.has-cur,body.has-cur *{cursor:none!important}/* ── readability pass: measured type floors, contrast lift ─────────────
    Owner: "too small bro; easy to miss" — labels and small italic lines
    must read without squinting. Sizes are rem floors; contrast is measured
    against the rendered backdrop, not the token. */
-:root{ --dim:rgba(242,245,242,.76); --faint:rgba(242,245,242,.58); }
+
+
+:root{ --dim:rgba(var(--snow-rgb),.76); --faint:rgba(var(--snow-rgb),.58); }
 .mono{font-size:.76rem}
 .hero__links{font-size:.74rem;color:var(--dim)}
 .tags li{font-size:.68rem;color:var(--dim)}
@@ -37,47 +37,46 @@ body.has-cur,body.has-cur *{cursor:none!important}
 .cab__bar .mono,.cab__foot .mono{font-size:.7rem}
 .arcade__strip .mono{font-size:.7rem}
 .sub{font-size:.72rem}
-.kit__row .mono,.awards li .mono{font-size:.7rem;color:var(--dim)}
-/* OFF THE CLOCK strip: was .6rem / --faint over a photo */
-.fine{font-size:.8rem;letter-spacing:.09em;line-height:1.85;color:rgba(242,245,242,.86);
+.kit__row .mono,.awards li .mono{font-size:.7rem;color:var(--dim)}/* OFF THE CLOCK strip: was .6rem / --faint over a photo */
+
+.fine{font-size:.8rem;letter-spacing:.09em;line-height:1.85;color:rgba(var(--snow-rgb),.86);
   text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 14px rgba(0,0,0,.55)}
-.epigraph{color:rgba(242,245,242,.9)}
+.epigraph{color:rgba(var(--snow-rgb),.9)}
 .epigraph__credit{font-size:.68rem;color:var(--dim)}
-.senses__tab{font-size:.62rem;min-height:32px;color:rgba(242,245,242,.72)}
-.senses__btn{font-size:.64rem;min-height:34px;color:rgba(242,245,242,.72)}
+.senses__tab{font-size:.62rem;min-height:32px;color:rgba(var(--snow-rgb),.72)}
+.senses__btn{font-size:.64rem;min-height:34px;color:rgba(var(--snow-rgb),.72)}
 .senses__self .mono{font-size:.6rem}
-.pond__in>.mono,.easel__in>.mono{font-size:.7rem}
-.axe__copy .mono{font-size:.66rem;color:rgba(242,245,242,.72)}
+.easel__in>.mono
+{font-size:.7rem}
+.axe__copy .mono{font-size:.66rem;color:rgba(var(--snow-rgb),.72)}
 .easel__btn{font-size:.7rem;min-height:40px}
 .easel__btn kbd{font-size:.62rem}
 .wall__row.is-cleared .wall__name::after{font-size:.6rem}
-@media (max-width:520px){ .fine{font-size:.84rem;line-height:1.75} }
+@media (max-width:520px){ .fine{font-size:.84rem;line-height:1.75}}/* text over photography: scrims so labels never sit on a bright pixel */
 
-/* text over photography: scrims so labels never sit on a bright pixel */
+
 .camp__head .mono{background:rgba(4,7,9,.62);padding:5px 12px;border-radius:100px;display:inline-block;
   text-shadow:0 1px 2px rgba(0,0,0,.8)}
 .tags li{background:rgba(6,9,11,.78)}
 .shot figcaption{background:linear-gradient(180deg,rgba(6,9,11,0),rgba(6,9,11,.82));padding-top:14px}
 .shot figcaption .mono,.shot figcaption{text-shadow:0 1px 2px rgba(0,0,0,.85)}
 .hero__links a{color:var(--snow);text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.6)}
-.senses__tab{font-size:.7rem;min-height:34px}
+.senses__tab{font-size:.7rem;min-height:34px}/* the scroll cue is a link: it gets a real target height, not a 20px sliver */
 
-/* the scroll cue is a link: it gets a real target height, not a 20px sliver */
-.scroll-cue{min-height:24px}
 
-/* hit targets: nothing under 36px tall on touch */
+.scroll-cue{min-height:24px}/* hit targets: nothing under 36px tall on touch */
+
+
 @media (max-width:760px){
-  .hero__links a,.pnext,.plink,.skip,.hero__scroll,.mono a{display:inline-flex;align-items:center;min-height:36px}
-}
+  .hero__links a,.pnext,.plink,.skip,.hero__scroll,.mono a{display:inline-flex;align-items:center;min-height:36px}}
 @media (max-width:760px){
   .ridge__skip{display:inline-flex;align-items:center;min-height:36px}
   .hero__scroll,.hero .mono:has(> span){min-height:0}
-  .hero__scroll{min-height:36px;display:inline-flex;align-items:center}
-}
-
-/* ── nav: translucent pill buttons with a real click target ───────────
+  .hero__scroll{min-height:36px;display:inline-flex;align-items:center}}/* ── nav: translucent pill buttons with a real click target ───────────
    Owner: "good buttons which are translucent and are of good size to
    click on nav bar like modular websites have". */
+
+
 html{overflow-x:clip}
 
 .floatnav{gap:clamp(6px,.9vw,10px)}
@@ -85,15 +84,15 @@ html{overflow-x:clip}
 .pnav a:not(.pnav__home){
   display:inline-flex;align-items:center;justify-content:center;
   min-height:44px;padding:0 clamp(12px,1.4vw,18px);border-radius:100px;
-  border:1px solid rgba(242,245,242,.14);
-  background:rgba(242,245,242,.055);
+  border:1px solid rgba(var(--snow-rgb),.14);
+  background:rgba(var(--snow-rgb),.055);
   -webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
-  color:rgba(242,245,242,.80);
+  color:rgba(var(--snow-rgb),.80);
   transition:background .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease),transform .3s var(--ease);
 }
 .floatnav a:not(.floatnav__home):hover,
 .pnav a:not(.pnav__home):hover{
-  background:rgba(242,245,242,.14);border-color:rgba(242,245,242,.30);
+  background:rgba(var(--snow-rgb),.14);border-color:rgba(var(--snow-rgb),.30);
   color:var(--snow);transform:translateY(-1px);
 }
 .floatnav a:focus-visible,
@@ -104,32 +103,31 @@ html{overflow-x:clip}
 }
 .floatnav .floatnav__home,.pnav .pnav__home{display:inline-flex;align-items:center;min-height:44px}
 
-@media (max-width:640px){
-  /* phone: the page title already names her, so the nav becomes one scrollable
+@media (max-width:640px){/* phone: the page title already carries the name, so the nav becomes one scrollable
      row of pills instead of shrinking the targets below 44px */
+  
   .floatnav,.pnav{gap:8px;padding:0 14px;min-height:56px;
     overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}
   .floatnav::-webkit-scrollbar,.pnav::-webkit-scrollbar{display:none}
   .floatnav .floatnav__home,.pnav .pnav__home{display:none}
-  .floatnav a:not(.floatnav__home),.pnav a:not(.pnav__home){flex:0 0 auto}
-}
-/* SENSES sits in the same row, so it wears the same pill */
+  .floatnav a:not(.floatnav__home),.pnav a:not(.pnav__home){flex:0 0 auto}}/* SENSES sits in the same row, so it wears the same pill */
+
 .senses__tab{min-height:44px;padding:0 clamp(12px,1.4vw,16px);border-radius:100px;
-  border:1px solid rgba(242,245,242,.14);background:rgba(242,245,242,.055);
+  border:1px solid rgba(var(--snow-rgb),.14);background:rgba(var(--snow-rgb),.055);
   -webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1)}
-@media (max-width:640px){.senses{margin-left:0}.senses__tab{flex:0 0 auto}}
+@media (max-width:640px){.senses{margin-left:0}.senses__tab{flex:0 0 auto}}/* legacy section ids kept alive as invisible anchors, so old links never rot */
 
-/* legacy section ids kept alive as invisible anchors, so old links never rot */
+
 .anchor-alias{display:block;height:0;overflow:hidden;scroll-margin-top:68px}
-@media (max-width:520px){.anchor-alias{scroll-margin-top:60px}}
+@media (max-width:520px){.anchor-alias{scroll-margin-top:60px}}/* every id is a possible deep-link target, so every id clears the docked header */
 
-/* every id is a possible deep-link target, so every id clears the docked header */
+
 [id]{scroll-margin-top:68px}
-@media (max-width:520px){[id]{scroll-margin-top:60px}}
-
-/* phone nav: brand stays, pills scroll in what is left, with a fade that says
+@media (max-width:520px){[id]{scroll-margin-top:60px}}/* phone nav: brand stays, pills scroll in what is left, with a fade that says
    "there is more this way" rather than looking clipped, and a snap so it never
    stops mid-pill. */
+
+
 @media (max-width:640px){
   .floatnav,.pnav{
     gap:8px;padding-left:14px;padding-right:18px;min-height:56px;
@@ -143,96 +141,95 @@ html{overflow-x:clip}
     display:inline-flex;flex:0 0 auto;font-size:.82rem;min-height:44px;padding-right:10px}
   .floatnav a:not(.floatnav__home),.pnav a:not(.pnav__home){
     flex:0 0 auto;scroll-snap-align:center;scroll-margin-inline:8px;
-    touch-action:manipulation}
-}
+    touch-action:manipulation}}
 
-@media (max-width:640px){
-  /* the brand stays visible while the pills scroll under it */
+@media (max-width:640px){/* the brand stays visible while the pills scroll under it */
+  
   .floatnav .floatnav__home,.pnav .pnav__home{
     position:sticky;left:0;z-index:3;
     background:linear-gradient(90deg,rgba(5,8,11,.99) 0%,rgba(5,8,11,.99) 78%,rgba(5,8,11,0) 100%);
     padding-right:16px;margin-right:2px;
-  }
-}
+  }}
 
-@media (max-width:640px){
-  /* flex-end on a scroll container pushes the first items out of reach; start at the left */
-  .floatnav,.pnav{justify-content:flex-start}
-}
+@media (max-width:640px){/* flex-end on a scroll container pushes the first items out of reach; start at the left */
+  
+  .floatnav,.pnav{justify-content:flex-start}}/* visit counter: quiet, mono, never a boast */
 
-/* visit counter: quiet, mono, never a boast */
+
 .visits{color:var(--faint);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
-.visits[hidden]{display:none}
+.visits[hidden]{display:none}/* ── accessibility additions ─────────────────────────────────────────── *//* a skip link that appears on the first Tab, past the whole scene */
 
-/* ── accessibility additions ─────────────────────────────────────────── */
-/* a skip link that appears on the first Tab, past the whole scene */
+
+
 .skip{
   position:fixed;left:12px;top:-60px;z-index:120;
-  padding:12px 18px;border-radius:100px;background:var(--snow);color:#06090b;
+  padding:12px 18px;border-radius:100px;background:var(--snow);color:var(--ink);
   font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
   transition:top .18s var(--ease);
 }
-.skip:focus{top:12px;outline:2px solid var(--ember);outline-offset:2px}
-/* nothing may be operable without a visible ring */
+.skip:focus{top:12px;outline:2px solid var(--ember);outline-offset:2px}/* nothing may be operable without a visible ring */
+
 a:focus-visible,button:focus-visible,[tabindex]:focus-visible,canvas:focus-visible,kbd:focus-visible{
   outline:2px solid var(--ember);outline-offset:3px;border-radius:4px;
-}
-/* text for readers, not for eyes */
+}/* text for readers, not for eyes */
+
 .sr-only{
   position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
   clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
 }
-/* the pond's keyboard door sits under the hint, not over the water */
-.pond__alt{margin-top:14px;font-size:.7rem}
-.pond__alt kbd{font-family:var(--mono);font-size:.62rem;border:1px solid var(--line);padding:1px 5px;border-radius:4px;margin-left:6px}
-@media (prefers-reduced-motion:reduce){.skip{transition:none}}
+@media (prefers-reduced-motion:reduce){.skip{transition:none}}/* one cabinet: this has to come after toys.css, which sets two columns */
 
-/* one cabinet: this has to come after toys.css, which sets two columns */
-.cabs--one{grid-template-columns:1fr;width:100%;max-width:1140px}
 
-/* the phone nav scrolls sideways; the fade has to be wide enough that a pill
+.cabs--one{grid-template-columns:1fr;width:100%;max-width:1140px}/* the phone nav scrolls sideways; the fade has to be wide enough that a pill
    leaves the row rather than being cut through the middle of a word */
+
+
 @media (max-width:640px){
   .floatnav,.pnav{
     padding-right:34px;
     -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 58px),transparent 100%);
     mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 58px),transparent 100%);
-  }
-}
+  }}/* ── the image viewer: one overlay for every gallery ───────────── */
 
-/* ── the image viewer: one overlay for every gallery ───────────── */
+
 html.lb-open{overflow:hidden}
 .lb{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;
   background:rgba(3,5,7,.97);color:var(--snow);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
 .lb:not([open]){display:none}
 .lb::backdrop{background:rgba(3,5,7,.9)}
 .lb__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:12px clamp(12px,2.2vw,24px);border-bottom:1px solid rgba(242,245,242,.12)}
+  padding:12px clamp(12px,2.2vw,24px);border-bottom:1px solid rgba(var(--snow-rgb),.12)}
 .lb__cap{margin:0;font-size:.56rem;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lb__tools{display:flex;gap:6px;flex:0 0 auto}
 .lb__btn{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
-  background:rgba(242,245,242,.05);border:1px solid var(--line);border-radius:999px;min-width:38px;min-height:36px;
+  background:rgba(var(--snow-rgb),.05);border:1px solid var(--line);border-radius:999px;min-width:38px;min-height:36px;
   padding:0 12px;cursor:pointer;transition:color .25s,border-color .25s,background .25s}
-.lb__btn:hover{color:var(--snow);border-color:rgba(242,245,242,.5);background:rgba(242,245,242,.10)}
-.lb__btn--close{color:var(--snow);border-color:rgba(242,245,242,.35)}
+.lb__btn:hover{color:var(--snow);border-color:rgba(var(--snow-rgb),.5);background:rgba(var(--snow-rgb),.10)}
+.lb__btn--close{color:var(--snow);border-color:rgba(var(--snow-rgb),.35)}
 .lb__stage{position:relative;overflow:hidden;display:grid;place-items:center;touch-action:none;cursor:grab;padding:12px}
 .lb__stage.is-dragging{cursor:grabbing}
-.lb__img{max-width:94vw;max-height:calc(100vh - 150px);width:auto;height:auto;display:block;
+.lb__img{max-width:96vw;max-height:calc(100vh - 96px);width:auto;height:auto;display:block;
   transform-origin:center center;transition:transform .14s var(--ease);user-select:none;-webkit-user-drag:none;
-  border:1px solid rgba(242,245,242,.14);background:#06090b}
+  border:1px solid rgba(var(--snow-rgb),.14);background:var(--ink)}
 .lb--still .lb__img{transition:none}
 .lb__hint{margin:0;padding:10px clamp(12px,2.2vw,24px) 14px;text-align:center;font-size:.5rem;letter-spacing:.14em;color:var(--faint)}
 @media (max-width:600px){
   .lb__cap{font-size:.48rem;max-width:46vw}
   .lb__btn{min-height:40px;padding:0 10px;font-size:.55rem}
   .lb__hint{font-size:.44rem}
-  .lb__img{max-height:calc(100vh - 190px)}
-}
-@media (prefers-reduced-motion:reduce){.lb__img{transition:none}}
-
-/* the viewer sits in the top layer, where the drawn cursor cannot follow, so it
+  .lb__img{max-height:calc(100vh - 132px)}
+  /* the bar carries six controls now, so on a phone the caption takes its own
+     row and the tools keep the second one instead of running off the edge */
+  .lb__bar{flex-wrap:wrap;row-gap:6px}
+  .lb__cap{flex:1 1 100%;max-width:100%}
+  .lb__tools{flex:1 1 100%;justify-content:space-between}
+  .lb__btn{min-height:36px;padding:0 8px}
+  .lb__lensrange input{width:56px}}
+@media (prefers-reduced-motion:reduce){.lb__img{transition:none}}/* the viewer sits in the top layer, where the drawn cursor cannot follow, so it
    hands the pointer back: a real zoom cursor, a real grab while panning */
+
+
 html.lb-open body.has-cur,html.lb-open body.has-cur *{cursor:auto!important}
 html.lb-open body.has-cur .lb__stage,html.lb-open body.has-cur .lb__img{cursor:zoom-in!important}
 html.lb-open body.has-cur .lb__stage.is-dragging,html.lb-open body.has-cur .lb__stage.is-dragging .lb__img{cursor:grabbing!important}
@@ -242,3 +239,19 @@ html.lb-open body.has-cur .lb__btn{cursor:pointer!important}
 .lb__stage.is-dragging,.lb__stage.is-dragging .lb__img{cursor:grabbing!important}
 .lb__btn{cursor:pointer!important}
 .lb__cap{cursor:default}
+/* ── the magnifier in the viewer ───────────────────────────────────────
+   A round loupe that follows the pointer over the picture and shows the same
+   file larger, so a full-length board can be read without zooming the page. */
+.lb__btn--lens[aria-pressed="true"]{color:var(--snow);border-color:rgba(var(--snow-rgb),.6);background:rgba(var(--snow-rgb),.14)}
+.lb__lensrange{display:none;align-items:center}
+.lb.has-lens .lb__lensrange{display:inline-flex}
+.lb__lensrange input{width:84px;accent-color:var(--ember);cursor:pointer}
+.lb__lens{position:fixed;width:220px;height:220px;border-radius:50%;pointer-events:none;z-index:5;display:none;
+  border:1px solid rgba(var(--snow-rgb),.55);background-repeat:no-repeat;
+  box-shadow:0 22px 48px -20px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.4),inset 0 0 0 1px rgba(0,0,0,.25)}
+.lb__lens.is-on{display:block}
+.lb.has-lens .lb__stage,.lb.has-lens .lb__img{cursor:crosshair!important}
+@media (max-width:640px){
+  .lb__lens{width:150px;height:150px}
+  .lb__lensrange input{width:64px}
+}

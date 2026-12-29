@@ -7,7 +7,7 @@ section{position:relative;padding:clamp(90px,16vh,190px) var(--pad)}
 .hero{min-height:100svh;display:flex;align-items:flex-end;padding-bottom:clamp(40px,8vh,90px)}
 /* a notch under a full screen, so the next camp peeks in and the first
    screen stops being a whole page of its own */
-#climb>.hero{min-height:calc(100svh - clamp(72px,12vh,120px));padding-top:clamp(84px,10vh,116px);padding-bottom:clamp(120px,15vh,168px)}
+#climb>.hero{min-height:calc(100svh - clamp(150px,22vh,240px));padding-top:clamp(84px,10vh,116px);padding-bottom:clamp(120px,15vh,168px)}
 /* the name is the tallest thing on the page; cap it against the viewport height too,
    so a laptop screen does not spend its whole first page on two words */
 #climb>.hero .hero__title{font-size:clamp(64px,min(13.5vw,17.5vh),210px)}
@@ -39,7 +39,7 @@ section{position:relative;padding:clamp(90px,16vh,190px) var(--pad)}
 .hero__title .line--alt{font-style:italic;color:var(--ice);padding-left:.05em}
 body.is-ready .hero__title .line span{transform:translateY(0)}
 body.is-ready .hero__title .line--alt span{transition-delay:.1s}
-.hero__sub{max-width:46ch;color:rgba(242,245,242,.82);font-size:clamp(15px,1.25vw,19px)}
+.hero__sub{max-width:46ch;color:rgba(var(--snow-rgb),.82);font-size:clamp(15px,1.25vw,19px)}
 .hero__foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:clamp(12px,3vh,34px)}
 .scroll-cue{display:flex;align-items:center;gap:14px;color:var(--dim)}
 .scroll-cue__line{display:block;width:56px;height:1px;background:currentColor;position:relative;overflow:hidden}
@@ -60,7 +60,7 @@ body.is-ready .hero__title .line--alt span{transition-delay:.1s}
 .camp__head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:clamp(40px,7vh,90px)}
 .camp__chip{color:var(--snow);border:1px solid var(--line);padding:6px 12px;border-radius:100px}
 .camp__alt{color:var(--faint)}
-.camp__body{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,80px);align-items:start}
+.camp__body{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(28px,5vw,80px);align-items:start}
 .display{
   font-family:var(--serif);font-weight:400;line-height:.94;letter-spacing:-.025em;
   font-size:clamp(42px,6.4vw,96px);margin:0 0 clamp(20px,3vh,34px);
@@ -69,7 +69,7 @@ body.is-ready .hero__title .line--alt span{transition-delay:.1s}
 .display--wide{font-size:clamp(44px,7.6vw,120px)}
 .display--small{font-size:clamp(30px,3.4vw,52px)}
 .display--huge{font-size:clamp(56px,11vw,170px);line-height:.86}
-.lead{font-size:clamp(16px,1.35vw,20px);color:rgba(242,245,242,.86);max-width:52ch;margin:0 0 18px}
+.lead{font-size:clamp(16px,1.35vw,20px);color:rgba(var(--snow-rgb),.86);max-width:52ch;margin:0 0 18px}
 .lead--narrow{max-width:46ch;margin-bottom:clamp(30px,5vh,56px)}
 .camp__text p{max-width:52ch;color:var(--dim);margin:0 0 16px}
 .facts{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,44px);margin:clamp(26px,4vh,40px) 0;padding-top:24px;border-top:1px solid var(--line)}
@@ -78,12 +78,12 @@ body.is-ready .hero__title .line--alt span{transition-delay:.1s}
 .fact b{font-weight:500;font-size:.95rem}
 .btn{
   display:inline-flex;align-items:center;gap:12px;margin-top:8px;
-  padding:14px 24px;border:1px solid rgba(242,245,242,.32);border-radius:100px;
+  padding:14px 24px;border:1px solid rgba(var(--snow-rgb),.32);border-radius:100px;
   font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-family:var(--mono);
   transition:background .4s var(--ease),color .4s var(--ease),border-color .4s;
 }
-.btn:hover{background:var(--snow);color:#06090b;border-color:var(--snow)}
-.btn--solid{background:var(--snow);color:#06090b;border-color:var(--snow)}
+.btn:hover{background:var(--snow);color:var(--ink);border-color:var(--snow)}
+.btn--solid{background:var(--snow);color:var(--ink);border-color:var(--snow)}
 .btn--solid:hover{background:var(--ember);border-color:var(--ember);color:#120a04}
 .camp__figure{margin:0;position:relative}
 .camp__figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 38%;border-radius:2px;filter:saturate(.96) contrast(1.02);background:#0b1220}
@@ -114,8 +114,16 @@ body.is-ready .hero__title .line--alt span{transition-delay:.1s}
 
 /* video bands */
 .vband{height:78vh;min-height:520px;padding:0;position:relative;overflow:hidden;display:grid;place-items:center}
-.vband--tall{height:92vh}
-.vband__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95) brightness(.78)}
+/* the summit band is a flight track, not a card: it is tall enough to hold a
+   continuous move, the render stays pinned to the viewport while you scroll
+   through it, and the copy holds the first screen before the waypoints take
+   over. Everything else about the band is unchanged. */
+.vband.vband--tall{height:480vh;min-height:3400px;display:block;padding:0;overflow:clip}
+.vband--tall .vband__3d{position:sticky;top:0;height:100vh}
+.vband--tall .vband__video{position:sticky;top:0;height:100vh}
+.vband--tall::after{height:100vh;position:sticky;top:0;display:block}
+.vband--tall .vband__copy{position:absolute;top:0;left:0;right:0;height:100vh;display:grid;place-items:center;align-content:center}
+html.light html.light .vband__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95) brightness(.78)}
 .vband::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,7,10,.85),rgba(4,7,10,.15) 40%,rgba(4,7,10,.85))}
 .vband__copy{position:relative;z-index:2;text-align:center;display:grid;gap:14px;padding:0 var(--pad)}
 .vband__copy .mono{color:var(--faint)}
@@ -132,29 +140,11 @@ body.is-ready .hero__title .line--alt span{transition-delay:.1s}
 .shot figcaption .mono{color:var(--ember)}
 
 /* ridge game */
-.ridge{position:relative;border:1px solid var(--line);background:rgba(4,8,12,.62);backdrop-filter:blur(10px);overflow:hidden}
-.ridge__hud{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(14px,2vw,24px);border-bottom:1px solid var(--line);flex-wrap:wrap}
-.ridge__alt{display:flex;align-items:baseline;gap:8px}
-.ridge__alt b{font-family:var(--mono);font-size:1.5rem;letter-spacing:-.03em;font-weight:500}
-.ridge__alt i{font-style:normal;font-size:.7rem;opacity:.5;font-family:var(--mono)}
-.ridge__alt .mono{color:var(--faint)}
-.ridge__lives b{letter-spacing:.2em;color:var(--ember);font-size:.9rem}
-.ridge__best{color:var(--faint)}
-#ridge-canvas{display:block;width:100%;height:auto;touch-action:manipulation}
-.ridge__overlay,.ridge__won{
-  position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;
-  text-align:center;padding:clamp(20px,4vw,48px);
-  background:radial-gradient(70% 70% at 50% 50%,rgba(4,8,12,.82),rgba(4,8,12,.96));
-  transition:opacity .6s var(--ease),visibility .6s;
-}
-.ridge__overlay .mono,.ridge__won .mono{color:var(--faint)}
-.ridge__overlay h3,.ridge__won p{margin:0}
-.ridge__how{max-width:44ch;color:var(--dim);margin:0}
-.ridge__how kbd{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);padding:2px 6px;border-radius:4px}
-.ridge__skip{color:var(--faint);text-decoration:underline;text-underline-offset:4px;margin-top:6px}
-.ridge.is-playing .ridge__overlay,.ridge__won{opacity:0;visibility:hidden;pointer-events:none}
-.ridge.is-won .ridge__overlay{opacity:0;visibility:hidden;pointer-events:none}
-.ridge.is-won .ridge__won{opacity:1;visibility:visible;pointer-events:auto}
+/* the arcade panel: Higher, framed like the rest of the site */
+.higher{position:relative;border:1px solid var(--line);background:rgba(4,8,12,.62);
+  backdrop-filter:blur(10px);padding:clamp(14px,2.4vw,26px)}
+.higher__skip{display:inline-block;margin-top:14px;color:var(--faint);
+  text-decoration:underline;text-underline-offset:4px;font-size:.6rem;letter-spacing:.14em}
 
 /* summit */
 .summit{min-height:100svh;display:grid;place-items:center;padding-block:clamp(100px,18vh,200px)}
@@ -187,7 +177,7 @@ body.is-ready .hero__title .line--alt span{transition-delay:.1s}
 .flagline__pole{position:relative;width:120px;height:clamp(200px,30vh,300px);justify-self:center}
 .flagline__pole::before{
   content:"";position:absolute;left:50%;bottom:0;width:2px;height:100%;
-  transform:translateX(-50%);background:linear-gradient(180deg,rgba(242,245,242,.92),rgba(242,245,242,.28));
+  transform:translateX(-50%);background:linear-gradient(180deg,rgba(var(--snow-rgb),.92),rgba(var(--snow-rgb),.28));
 }
 .flagline__flag{
   position:absolute;left:calc(50% + 1px);top:0;width:76px;height:46px;
@@ -197,7 +187,7 @@ body.is-ready .hero__title .line--alt span{transition-delay:.1s}
 }
 .flagline__base{
   position:absolute;left:50%;bottom:-8px;width:64px;height:10px;transform:translateX(-50%);
-  border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(242,245,242,.32),transparent 72%);
+  border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(var(--snow-rgb),.32),transparent 72%);
 }
 @keyframes flag-lift{
   from{transform:skewY(0deg) scaleX(1)}
@@ -211,3 +201,14 @@ body.is-ready .hero__title .line--alt span{transition-delay:.1s}
 @media (prefers-reduced-motion:reduce){
   .flagline__flag{animation:none}
 }
+
+/* the hero's second sheet: the photograph's own ridge, drawn. The cursor
+   carries a soft hole over the plate and the drawing shows through it. The
+   layer is inert and unrendered until a fine pointer says otherwise, so a
+   touch screen keeps the still photograph and downloads nothing extra. */
+.plate__reveal{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+  pointer-events:none;opacity:0;z-index:4;
+  -webkit-mask-image:radial-gradient(circle 240px at var(--rx,-999px) var(--ry,-999px),#000 0%,rgba(0,0,0,.9) 46%,transparent 74%);
+  mask-image:radial-gradient(circle 240px at var(--rx,-999px) var(--ry,-999px),#000 0%,rgba(0,0,0,.9) 46%,transparent 74%);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+html.has-reveal .plate__reveal{opacity:1}

@@ -1,8 +1,7 @@
 /* Local-only switches.
 
    Two things here are development tools, not features: the ?debug=1 inspection
-   handles (window.__crev, __climb, __pond, __easel, __terrain, __higher, __rope,
-   __whiteout) and ?demo=1, which runs a cabinet by itself. Both read false unless
+   handles (window.__crev, __climb, __easel, __terrain, __higher) and ?demo=1, which runs a cabinet by itself. Both read false unless
    the page is served from localhost or 127.0.0.1, so on the deployed site no URL
    reaches them.
 

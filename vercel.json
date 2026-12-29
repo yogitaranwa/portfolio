@@ -27,6 +27,10 @@
       "destination": "/pages/arcade"
     },
     {
+      "source": "/cv",
+      "destination": "/pages/cv"
+    },
+    {
       "source": "/favicon.ico",
       "destination": "/icons/favicon.ico"
     },
@@ -77,7 +81,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+          "value": "camera=(self), microphone=(self), geolocation=(), payment=(), usb=()"
         },
         {
           "key": "Cross-Origin-Opener-Policy",

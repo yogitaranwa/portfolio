@@ -26,7 +26,7 @@
   border:1px solid var(--line);border-radius:100px;font-size:.82rem;letter-spacing:.06em;
   transition:background .4s var(--ease),color .4s var(--ease),border-color .4s;
 }
-.entry__go:hover{background:var(--snow);color:#06090b;border-color:var(--snow)}
+.entry__go:hover{background:var(--snow);color:var(--ink);border-color:var(--snow)}
 .entry__go span{transition:transform .4s var(--ease)}
 .entry__go:hover span{transform:translateY(3px)}
 

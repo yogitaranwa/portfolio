@@ -18,18 +18,65 @@
         '<button class="lb__btn" type="button" data-lb="out" aria-label="Zoom out">−</button>' +
         '<button class="lb__btn" type="button" data-lb="in" aria-label="Zoom in">+</button>' +
         '<button class="lb__btn lb__btn--reset" type="button" data-lb="reset" aria-label="Reset zoom">Fit</button>' +
+        '<button class="lb__btn lb__btn--lens" type="button" data-lb="lens" aria-pressed="false" aria-label="Magnifier">Loupe</button>' +
+        '<label class="lb__lensrange"><span class="sr-only">Magnifier strength</span>' +
+          '<input type="range" min="1.5" max="5" step="0.5" value="2.2" aria-label="Magnifier strength" /></label>' +
         '<button class="lb__btn lb__btn--close" type="button" data-lb="close" aria-label="Close the viewer">Close ✕</button>' +
       '</div>' +
     '</div>' +
-    '<div class="lb__stage"><img class="lb__img" alt="" /></div>' +
+    '<div class="lb__stage"><img class="lb__img" alt="" /><i class="lb__lens" aria-hidden="true"></i></div>' +
     '<p class="lb__hint mono">WHEEL OR PINCH TO ZOOM · DRAG TO PAN · DOUBLE CLICK TO RESET · ESC TO CLOSE</p>';
 
   var img = dlg.querySelector('.lb__img');
   var cap = dlg.querySelector('#lb-cap');
   var stage = dlg.querySelector('.lb__stage');
+  var lens = dlg.querySelector('.lb__lens');
+  var lensBtn = dlg.querySelector('[data-lb="lens"]');
+  var lensRange = dlg.querySelector('.lb__lensrange input');
+  var lensOn = false, lensZoom = 2.2;
 
   var scale = 1, tx = 0, ty = 0, pointers = new Map(), pinchStart = null, opener = null;
   var pressAt = null, panned = false, pressEl = null;
+
+  /* the magnifier: a round loupe that follows the pointer over the picture and
+     shows the same file at lensZoom, so a full-length board can be read without
+     zooming the whole page. Off by default; the bar keeps its state and its
+     strength, and it works with a thumb on a phone. */
+  function paintLens(cx, cy) {
+    if (!lensOn) { lens.classList.remove('is-on'); return; }
+    var r = img.getBoundingClientRect();
+    if (!r.width || cx < r.left || cx > r.right || cy < r.top || cy > r.bottom) {
+      lens.classList.remove('is-on');
+      return;
+    }
+    var size = lens.offsetWidth || 220;
+    var half = size / 2;
+    if (r.width <= size || r.height <= size) {
+      /* a picture smaller than the lens: park the loupe on its middle */
+      cx = r.left + r.width / 2;
+      cy = r.top + r.height / 2;
+    } else {
+      cx = Math.min(Math.max(cx, r.left + half), r.right - half);
+      cy = Math.min(Math.max(cy, r.top + half), r.bottom - half);
+    }
+    var u = (cx - r.left) / r.width;
+    var v = (cy - r.top) / r.height;
+    var bw = r.width * lensZoom, bh = r.height * lensZoom;
+    lens.style.backgroundImage = 'url("' + (img.currentSrc || img.src) + '")';
+    lens.style.backgroundSize = bw + 'px ' + bh + 'px';
+    lens.style.backgroundPosition = (-(u * bw - size / 2)) + 'px ' + (-(v * bh - size / 2)) + 'px';
+    lens.style.left = (cx - size / 2) + 'px';
+    lens.style.top = (cy - size / 2) + 'px';
+    lens.classList.add('is-on');
+  }
+
+  function setLens(on) {
+    lensOn = !!on;
+    dlg.classList.toggle('has-lens', lensOn);
+    lensBtn.setAttribute('aria-pressed', lensOn ? 'true' : 'false');
+    lensBtn.textContent = lensOn ? 'Loupe on' : 'Loupe';
+    if (!lensOn) lens.classList.remove('is-on');
+  }
 
   function apply() {
     img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
@@ -62,10 +109,21 @@
     img.alt = alt || '';
     cap.textContent = label || alt || '';
     reset();
+    /* a phone fits a five-page board to a 205px strip: open at twice the fit
+       so the page text is actually readable, and let Fit be the way back */
+    if (window.innerWidth <= 640 && img.naturalWidth && img.naturalWidth > 1400) {
+      scale = 2;
+      tx = 0;
+      ty = 0;
+      apply();
+    }
+    setLens(false);
     if (typeof dlg.showModal === 'function') dlg.showModal();
     else dlg.setAttribute('open', '');
     document.documentElement.classList.add('lb-open');
     if (window.CursorLayer) window.CursorLayer.mount(dlg);
+    /* the board is a sheet of paper: it arrives like a turned page */
+    if (window.LeafIn) window.LeafIn.play(stage);
     var close = dlg.querySelector('[data-lb="close"]');
     if (close) close.focus({ preventScroll: true });
   }
@@ -93,12 +151,21 @@
       if (kind === 'in') zoomAt(1.35, innerWidth / 2, innerHeight / 2);
       if (kind === 'out') zoomAt(1 / 1.35, innerWidth / 2, innerHeight / 2);
       if (kind === 'reset') reset();
+      if (kind === 'lens') setLens(!lensOn);
       return;
     }
     /* closing is handled on pointerup, from the element the press started on:
        pointer capture retargets clicks to the stage, so a click on the image
        would otherwise read as a click on the backdrop and close the viewer */
   });
+
+  if (lensRange) {
+    lensRange.addEventListener('input', function () {
+      lensZoom = parseFloat(lensRange.value) || 2.2;
+      if (lensOn) paintLens(lastX, lastY);
+    });
+  }
+  var lastX = -1, lastY = -1;
 
   stage.addEventListener('wheel', function (event) {
     event.preventDefault();
@@ -112,6 +179,13 @@
   });
 
   stage.addEventListener('pointerdown', function (event) {
+    lastX = event.clientX; lastY = event.clientY;
+    if (lensOn) {
+      /* with the loupe on the press inspects, it does not pan or close */
+      event.preventDefault();
+      paintLens(event.clientX, event.clientY);
+      return;
+    }
     if (pointers.size === 0) {
       pressAt = { x: event.clientX, y: event.clientY };
       panned = false;
@@ -132,6 +206,8 @@
   });
 
   stage.addEventListener('pointermove', function (event) {
+    lastX = event.clientX; lastY = event.clientY;
+    if (lensOn) { paintLens(event.clientX, event.clientY); return; }
     if (!pointers.has(event.pointerId)) return;
     if (pressAt && Math.hypot(event.clientX - pressAt.x, event.clientY - pressAt.y) > 6) panned = true;
     var prev = pointers.get(event.pointerId);
@@ -163,6 +239,7 @@
       pressEl = null;
     }
   }
+  stage.addEventListener('pointerleave', function () { lens.classList.remove('is-on'); });
   stage.addEventListener('pointerup', release);
   stage.addEventListener('pointercancel', release);
 
@@ -202,7 +279,109 @@
     }
   }
 
-  /* her design boards: the anchors on the showcase page and the figures on the home page */
+  /* the boards themselves: the showcase posts and the home ribbon. A board is a
+     picture, so it opens as one, full page and zoomable, instead of sending the
+     visitor to another tab for a 900px file or to Instagram to see it bigger. */
+  var MASTER = {
+    forest: '2800', meadow: '2800', rock: '3200', glacier: '2800',
+    summit: '2800', hero: '3200', 'base-mid': '3200'
+  };
+
+  Array.prototype.forEach.call(document.querySelectorAll('a.post'), function (a) {
+    var inner = a.querySelector('img');
+    if (!inner) return;
+    var line = a.querySelector('.post__line');
+    var label = (line && line.textContent.trim()) || inner.getAttribute('alt') || '';
+    a.removeAttribute('target');
+    a.removeAttribute('rel');
+    a.setAttribute('aria-haspopup', 'dialog');
+  });
+
+  /* the ribbon is built by living.js after this file runs, so the ribbon boards are
+     handled by delegation and picked up whenever they appear */
+  function masterFor(fig) {
+    var inner = fig.querySelector('img');
+    if (!inner) return null;
+    var src = inner.currentSrc || inner.src;
+    var m = src.match(/\/assets\/img\/([a-z-]+?)-wide-800\./);
+    return (m && MASTER[m[1]]) ? '/assets/img/' + m[1] + '-wide-' + MASTER[m[1]] + '.avif' : src;
+  }
+
+  function markRibbon() {
+    Array.prototype.forEach.call(document.querySelectorAll('.ribbon figure'), function (fig) {
+      if (fig.getAttribute('data-lb-ready')) return;
+      fig.setAttribute('data-lb-ready', '1');
+      fig.setAttribute('role', 'button');
+      fig.setAttribute('tabindex', '0');
+      fig.setAttribute('aria-haspopup', 'dialog');
+      var inner = fig.querySelector('img');
+      fig.setAttribute('aria-label', 'Open this plate full page');
+      if (inner) inner.setAttribute('alt', inner.getAttribute('alt') || 'A painted plate from the climb');
+    });
+  }
+  markRibbon();
+  if ('MutationObserver' in window) {
+    new MutationObserver(markRibbon).observe(document.body, { childList: true, subtree: true });
+  }
+
+  document.addEventListener('click', function (event) {
+    var t = event.target;
+    if (!t || !t.closest) return;
+    var fig = t.closest('.ribbon figure');
+    if (fig) {
+      event.preventDefault();
+      var src = masterFor(fig);
+      if (src) open(src, 'A painted plate from the climb', '', fig);
+      return;
+    }
+    var post = t.closest('a.post');
+    if (post) {
+      event.preventDefault();
+      var inner = post.querySelector('img');
+      if (!inner) return;
+      var line = post.querySelector('.post__line');
+      var label = (line && line.textContent.trim()) || inner.getAttribute('alt') || '';
+      open(inner.currentSrc || inner.src, inner.getAttribute('alt') || label, label, post);
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    var fig = event.target && event.target.closest && event.target.closest('.ribbon figure');
+    if (!fig) return;
+    event.preventDefault();
+    var src = masterFor(fig);
+    if (src) open(src, 'A painted plate from the climb', '', fig);
+  });
+
+  /* the sketchbook's plates: the site board is painted as a background image on
+     the book's half-page, so it opens in this same viewer, full size, rather
+     than staying a 900px thumbnail */
+  document.addEventListener('click', function (event) {
+    var t = event.target;
+    if (!t || !t.closest) return;
+    var box = t.closest('.half__box');
+    /* the page-turn zones cover the spread at z-index 8, above the board, so a
+       click on the board arrives as a click on a zone: look under the point for
+       the board itself and open that, leaving the zones to turn pages elsewhere */
+    if (!box && t.closest('.book__zone')) {
+      var under = document.elementsFromPoint(event.clientX, event.clientY) || [];
+      for (var i = 0; i < under.length; i++) {
+        var hit = under[i].closest && under[i].closest('.half__box');
+        if (hit) { box = hit; break; }
+      }
+    }
+    if (!box) return;
+    var bg = getComputedStyle(box).backgroundImage || '';
+    var m = /url\(["']?([^"')]+)["']?\)/.exec(bg);
+    if (!m) return;
+    event.preventDefault();
+    event.stopPropagation();
+    var src = m[1].replace(/-1000\.webp$/, '.webp');
+    open(src, 'A board of this site itself, every page captured', 'This site, drawn before it was built.', box);
+  }, true);
+
+  /* my design boards: the anchors on the showcase page and the figures on the home page */
   Array.prototype.forEach.call(document.querySelectorAll('a[href$=".webp"]'), function (a) {
     var fig = a.closest('figure');
     var capNode = a.querySelector('.ig__tag') || (fig && fig.querySelector('figcaption span'));

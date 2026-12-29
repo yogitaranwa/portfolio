@@ -23,11 +23,33 @@
     wiki: { title: 'The Wiki Game', kicker: '06 · LINKS ONLY' },
     factory: { title: 'Factory Balls', kicker: '07 · ORDER MATTERS' },
     patterns: { title: 'Dark Patterns Detective', kicker: '08 · FIVE TRICKS IN ONE CHECKOUT' },
-    route80: { title: 'Route 80', kicker: '10 · HER WORK · A ROUTE THROUGH THE BOARDS' },
-    artifact: { title: 'Spot the Artifact', kicker: '11 · HER WORK · REAL RENDER OUTPUT' },
-    realrender: { title: 'Real or Rendered', kicker: '12 · HER WORK · PHOTOGRAPH OR OUTPUT' },
-    pipeline: { title: 'The Pipeline', kicker: '13 · HER WORK · THE ORDER THAT RAN' },
-    continuity: { title: 'Continuity Hunt', kicker: '14 · HER WORK · TWO FRAMES' }
+    higher: { title: 'Higher', kicker: '09 · ENDLESS · ONE TAP A ROUND' },
+    route80: { title: 'Route 80', kicker: '10 · MY WORK · A ROUTE THROUGH THE BOARDS' },
+    artifact: { title: 'Spot the Artifact', kicker: '11 · MY WORK · REAL RENDER OUTPUT' },
+    realrender: { title: 'Real or Rendered', kicker: '12 · MY WORK · PHOTOGRAPH OR OUTPUT' },
+    pipeline: { title: 'The Pipeline', kicker: '13 · MY WORK · THE ORDER THAT RAN' },
+    continuity: { title: 'Continuity Hunt', kicker: '14 · MY WORK · TWO FRAMES' },
+    twelve: { title: 'Twelve Passes', kicker: '15 · ONE SHOT · TWELVE PASSES' }
+  };
+
+  /* One line, plain words, at the top of every cabinet: what you are trying to
+     do and what your first move is. Written per game, not per layout. */
+  var GOALS = {
+    chronophoto: 'Five photographs, one year each. Drag the slider to the year you think it was taken, then lock it in.',
+    benchmark: 'Two tests: press as soon as the screen turns green, then repeat the pattern of tiles in the same order.',
+    troll: 'Eight profiles. For each one, decide whether it is a real person or a troll, then read the tells.',
+    polygons: 'Drag the shapes around and move the tolerance sliders. Nothing to win: the segregation figure is the point.',
+    trust: 'Play fixed strategies: cooperate or cheat each round, then change the rules and see what the same players do.',
+    wiki: 'Start at the first article and reach the target using links only, in as few clicks as you can.',
+    factory: 'Paint, mask and belt the ball until it matches the design. The order you use the tools in is the puzzle.',
+    patterns: 'One invented checkout hides five dark patterns. Find each trick and name it.',
+    higher: 'Two numbers. Tap the bigger one. A right answer keeps the run alive; a wrong one ends it.',
+    route80: 'Place each of my design boards on the right stretch of the route.',
+    artifact: 'A real Renderello output. Click the place where the paste broke.',
+    realrender: 'Six images. For each, say whether it is a photograph or a pipeline output.',
+    pipeline: 'Put my seven Renderello stages back in the order that actually ran.',
+    continuity: 'Two frames from one render. Click what changed that had no business changing.',
+    twelve: 'One shot, twelve passes. Apply each pass with your hands in the order a renderer applies them; one out of order breaks the frame, so undo it and try again.'
   };
 
   var UNITS = { pts: 'pts', '/8': '/ 8', '%': '%', clicks: 'clicks', moves: 'moves', '/5': '/ 5' };
@@ -81,6 +103,8 @@
     }
     current = null;
     body.textContent = '';
+    var stale = dialog.querySelector('.ag__goal');
+    if (stale) stale.remove();
     document.documentElement.classList.remove('ag-open');
     if (window.CursorLayer) window.CursorLayer.restore();
   }
@@ -142,8 +166,17 @@
 
     import('/src/js/arcade/games/' + id + '.js')
       .then(function (mod) {
-        body.textContent = '';
+        var loading = body.querySelector('.gm__loading');
+        if (loading) loading.remove();
         var cleanup = mod.mount(body, api);
+        /* the goal lives in the dialog, not in the game body: every cabinet clears
+           its body on re-render, and the goal has to survive that */
+        if (GOALS[id] && !dialog.querySelector('.ag__goal')) {
+          var goal = document.createElement('p');
+          goal.className = 'ag__goal';
+          goal.textContent = GOALS[id];
+          dialog.insertBefore(goal, body);
+        }
         current = { id: id, cleanup: cleanup };
         var heading = body.querySelector('h3');
         if (heading) {

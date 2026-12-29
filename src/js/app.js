@@ -67,22 +67,29 @@
   const ambient = $('#ambient');
   const actx = ambient.getContext('2d');
 
+  /* the nine beats of the climb, in order: the rail marks where you are in
+     the climb, not a height nobody measured */
+  const BEATS = ['VALLEY', 'BASE CAMP', 'FOREST', 'ALPINE MEADOW', 'ROCK', 'ROCK & DUSK', 'GLACIER', 'SUMMIT RIDGE', 'SUMMIT'];
+
+  /* the climb is measured in real metres: Nanda Devi's valley floor to its
+     summit. The bands below are the mountain's own altitudinal zones. */
+  const FLOOR = 2066, TOP = 7790, SPAN = TOP - FLOOR;
   const BANDS = [
-    { start: 0,    end: 420,  name: 'BASE CAMP' },
-    { start: 420,  end: 1900, name: 'FOREST' },
-    { start: 1900, end: 3400, name: 'ALPINE MEADOW' },
-    { start: 3400, end: 4900, name: 'ROCK & DUSK' },
-    { start: 4900, end: 6300, name: 'GLACIER' },
-    { start: 6300, end: 7000, name: 'SUMMIT RIDGE' },
+    { start: 2066, end: 2900, name: 'RISHIGANGA VALLEY' },
+    { start: 2900, end: 3700, name: 'FOREST' },
+    { start: 3700, end: 4700, name: 'ALPINE MEADOW' },
+    { start: 4700, end: 5900, name: 'ROCK & DUSK' },
+    { start: 5900, end: 7000, name: 'GLACIER' },
+    { start: 7000, end: 7790, name: 'SUMMIT RIDGE' },
   ];
   const FADE = 300;
 
-  // camp ticks on the rail
-  [[0, 'BASE'], [1400, 'I'], [2900, 'II'], [4700, 'III'], [6100, 'IV'], [7000, 'V']].forEach(([m, label]) => {
+  // one tick per beat
+  BEATS.forEach((label, n) => {
     const i = document.createElement('i');
-    i.style.top = `${(m / 7000) * 100}%`;
-    i.dataset.m = m;
-    i.title = `${label} · ${m} m`;
+    i.style.top = `${(n / BEATS.length) * 100}%`;
+    i.dataset.m = FLOOR + (n / BEATS.length) * SPAN;
+    i.title = label;
     railTicks.appendChild(i);
   });
   const ticks = $$('i', railTicks);
@@ -94,6 +101,10 @@
 
   let alt = 0, altTarget = 0, maxScroll = 1;
   let anchors = [];
+  /* the readout turns over when a camp's header reaches the top of the page,
+     not when it is halfway up it: the old 45% lead left the rail a band behind
+     the camp pill the reader was looking at */
+  const navH = () => (document.querySelector('.floatnav')?.offsetHeight || 0);
   const measure = () => {
     maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     const els = [...document.querySelectorAll('[data-alt]')];
@@ -105,8 +116,8 @@
        above it: with -1e6 the readout interpolated from far off-screen and
        showed 630 m while the page was at 0 */
     anchors = anchors.filter(a => a.y > 0);
-    anchors.unshift({ y: 0, alt: 0 });
-    anchors.push({ y: document.documentElement.scrollHeight + 1e6, alt: 7000 });
+    anchors.unshift({ y: 0, alt: FLOOR });
+    anchors.push({ y: document.documentElement.scrollHeight + 1e6, alt: TOP });
   };
   measure(); addEventListener('resize', measure);
   addEventListener('load', measure);
@@ -135,7 +146,7 @@
         }
       }
       STILL_ALT = m;
-      const yPx = yFix !== null ? yFix : (m / 7000) * maxScroll + off;
+      const yPx = yFix !== null ? yFix : ((m - FLOOR) / SPAN) * maxScroll + off;
       const main = document.getElementById('climb');
       main.style.transform = `translate3d(0,${-yPx}px,0)`;
       alt = altTarget = m;
@@ -148,6 +159,21 @@
     setTimeout(applyStill, 900);
   }
 
+  /* the band name printed beside each camp's height, e.g. "TREELINE" from
+     "2,900 M · TREELINE". One source for both the pill and the rail. */
+  function bandWord(metres) {
+    let word = null;
+    for (const el of document.querySelectorAll('[data-alt]')) {
+      if (el.id === 'arcade') continue;
+      if (metres >= (parseFloat(el.dataset.alt) || 0) - 1) {
+        const txt = ((el.querySelector('.camp__alt') || {}).textContent || '').trim();
+        const part = txt.includes('·') ? txt.split('·')[1].trim() : txt;
+        if (part) word = part;
+      }
+    }
+    return word;
+  }
+
   function altAt(y) {
     for (let i = 1; i < anchors.length; i++) {
       if (y <= anchors[i].y) {
@@ -156,7 +182,7 @@
         return a.alt + (b.alt - a.alt) * t;
       }
     }
-    return 7000;
+    return TOP;
   }
 
   function scrollAlt() {
@@ -192,13 +218,23 @@
     });
 
     // rail + readouts
-    const p = alt / 7000;
+    const p = (alt - FLOOR) / SPAN;
     railFill.style.height = `${p * 100}%`;
     if (narrow) railFill.style.width = `${p * 100}%`;
-    altNum.textContent = Math.round(alt).toLocaleString('en-US');
-    cursorAlt.textContent = `${Math.round(alt).toLocaleString('en-US')} m`;
-    const band = BANDS.reduce((acc, b) => (alt >= b.start ? b : acc), BANDS[0]);
-    if (altBand.textContent !== band.name) altBand.textContent = band.name;
+    /* the film owns the readout while it is on screen: it names the beat of
+       the climb you are actually looking at */
+    const campRef = window.AltState.camp();
+    const beatAlt = campRef ? campRef.metres : alt;
+    const bi = Math.min(BEATS.length - 1, Math.floor(((beatAlt - FLOOR) / SPAN) * BEATS.length));
+    /* the rail names the camp you are in, in the same words as the camp pill,
+       so the two can never disagree */
+    const camp = window.AltState.camp();
+    const zone = (camp && camp.zone) || bandWord(alt) || BEATS[bi];
+    if (!document.documentElement.hasAttribute('data-film-live')) {
+      altNum.textContent = String(bi + 1);
+      cursorAlt.textContent = zone;
+      if (altBand.textContent !== zone) altBand.textContent = zone;
+    }
     ticks.forEach(t => t.classList.toggle('on', alt >= +t.dataset.m - 30));
   }
 
@@ -314,11 +350,45 @@
   /* ── main loop ─────────────────────────────────────────── */
   /* the altitude, readable by anything that draws: the band event fires once per
      change, which is not enough for a layer that starts listening later */
-  window.AltState = { alt: function(){ return alt; }, band: function(){ return bandKey; } };
+  /* the camp whose header is at the top of the page: the one whose pill the
+     reader is looking at. The rail reads from here, so rail and pill name the
+     same band at every scroll position. */
+  function topCamp() {
+    /* the lowest camp whose header is still in the top half of the page: that
+       is the camp whose pill the reader is looking at */
+    let cur = null, best = -1e9;
+    const half = innerHeight * 0.5;
+    for (const el of document.querySelectorAll('[data-alt]')) {
+      if (el.id === 'arcade') continue;
+      const t = el.getBoundingClientRect().top;
+      if (t <= half && t > best) { best = t; cur = el; }
+    }
+    return cur;
+  }
+  window.AltState = {
+    alt: function(){ return alt; },
+    band: function(){ return bandKey; },
+    camp: function(){
+      const el = topCamp();
+      if (!el) return null;
+      const t = el.querySelector('.camp__alt');
+      const txt = ((t && t.textContent) || '').trim();
+      /* some camps print a height and a band ("2,900 M · TREELINE"), the last
+         two print the band alone ("GLACIER") */
+      const part = txt.includes('·') ? txt.split('·')[1].trim() : txt;
+      return { metres: parseFloat(el.dataset.alt) || FLOOR, zone: part || null };
+    }
+  };
 
   let lastPainted = -1e9, lastBand = -1;
   function frame() {
-    altTarget = scrollAlt();
+    /* one altitude for the plates, the rail and the 3D camera: the camp at the
+       top of the page, a little inside its band so the art layers and the
+       terrain are on the same band as the label */
+    const campNow = window.AltState.camp();
+    /* the top camp is the summit: it keeps its own height, because the summit
+       light is the dawn it was built around */
+    altTarget = campNow ? campNow.metres + (campNow.metres < 7000 ? 140 : 0) : scrollAlt();
     alt = (STILL || reduce) ? altTarget : lerp(alt, altTarget, .14);
     if (Math.abs(alt - altTarget) < .3) alt = altTarget;
     /* one write pass per actual change: parked at a camp the loop now costs
@@ -333,10 +403,11 @@
       /* the number changes every frame, so the reader is told the band and the
          camp you have arrived at, not the metres ticking past */
       if (live) {
-        var bandName = BANDS[idx].name;
+        var beat = Math.min(BEATS.length - 1, Math.floor(((alt - FLOOR) / SPAN) * BEATS.length));
+        var bandName = BEATS[beat];
         if (bandName !== live.dataset.last) {
           live.dataset.last = bandName;
-          live.textContent = bandName.toLowerCase() + ', ' + Math.round(alt).toLocaleString('en-US') + ' metres';
+          live.textContent = bandName.toLowerCase() + ', beat ' + (beat + 1) + ' of 9';
         }
       }
     }

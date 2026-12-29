@@ -3,7 +3,7 @@
    ───────────────────────────────────────────────────────────── */
 /* ── contact rows: pressable, in the site's own language ── */
 .summit__contact li{transition:background .3s var(--ease)}
-.summit__contact li:has(.plink:hover){background:rgba(242,245,242,.05)}
+.summit__contact li:has(.plink:hover){background:rgba(var(--snow-rgb),.05)}
 .plink{position:relative;display:inline-block;color:var(--snow);text-decoration:none;
   border-bottom:1px solid var(--line);padding-bottom:2px;
   transition:color .28s var(--ease),border-color .28s var(--ease),transform .28s var(--ease)}
@@ -14,7 +14,7 @@
 .plink:hover::after,.plink:focus-visible::after,.plink.is-hover::after{opacity:1;transform:translate(0,0)}
 .plink:focus-visible{outline:2px solid var(--ember);outline-offset:5px;border-radius:2px}
 @media (prefers-reduced-motion:reduce){.plink,.plink::after{transition:none}.plink:hover,.plink.is-hover{transform:none}}
-.summit__contact li:has(.plink.is-hover){background:rgba(242,245,242,.05)}
+.summit__contact li:has(.plink.is-hover){background:rgba(var(--snow-rgb),.05)}
 
 /* ── chosen Instagram posts ── */
 .posts{--crs-gap:clamp(14px,1.6vw,22px);--crs-n:2.6}
@@ -34,13 +34,13 @@
 /* ── project card buttons: repo and live, in the site's pill language ── */
 .wact{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;position:relative;z-index:2}
 .wact a{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:7px 15px;
-  border:1px solid rgba(242,245,242,.26);border-radius:100px;
+  border:1px solid rgba(var(--snow-rgb),.26);border-radius:100px;
   font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
   color:var(--snow);text-decoration:none;
   transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
 .wact a::after{content:"↗";font-size:.9em;line-height:1;color:var(--ember);transition:color .35s var(--ease)}
-.wact a:hover,.wact a:focus-visible{background:var(--snow);border-color:var(--snow);color:#06090b}
-.wact a:hover::after,.wact a:focus-visible::after{color:#06090b}
+.wact a:hover,.wact a:focus-visible{background:var(--snow);border-color:var(--snow);color:var(--ink)}
+.wact a:hover::after,.wact a:focus-visible::after{color:var(--ink)}
 .wact a:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
 @media (max-width:760px){.wact{margin-top:16px}.wact a{min-height:44px;padding:10px 16px;font-size:.66rem}}
 @media (prefers-reduced-motion:reduce){.wact a,.wact a::after{transition:none}}

@@ -21,7 +21,7 @@
 
 /* ── epigraphs: the site's own voice, quiet ── */
 .epigraph{position:relative;z-index:1;font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.1vw,28px);
-  line-height:1.24;color:rgba(242,245,242,.74);max-width:30ch;margin:clamp(16px,2.6vh,26px) 0 0}
+  line-height:1.24;color:rgba(var(--snow-rgb),.74);max-width:30ch;margin:clamp(16px,2.6vh,26px) 0 0}
 .epigraph__credit{display:block;font-family:var(--mono);font-style:normal;font-size:.55rem;letter-spacing:.16em;
   text-transform:uppercase;color:var(--faint);margin-top:10px}
 .epigraph__credit:empty{display:none}

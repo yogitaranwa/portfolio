@@ -59,6 +59,9 @@
     '<path d="M13 10.6c4.4 0 7.2 2.9 7.2 6.5 0 3.4-2.5 5.6-5.5 5.6h-2.6c-3 0-5.5-2.2-5.5-5.6 0-3.6 2.8-6.5 6.4-6.5z"/>' +
     '<path d="M7.7 17.4c-1.4.4-2 1.6-1.6 2.6"/>' +
     '</g><circle cx="15.8" cy="16.2" r="1.05" fill="#f4f7f4"/></svg></span>';
+  /* the rabbit is the only pointer a person actually sees, so an overlay that
+     mounts the cursor layers must carry it too, or the page loses its pointer */
+  if (window.CursorLayer) window.CursorLayer.register(rabbit);
   var trail = document.createElement('canvas'); trail.className = 'cur-trail'; trail.setAttribute('aria-hidden', 'true');
   if (window.CursorLayer) window.CursorLayer.register(trail);
   document.body.appendChild(trail); document.body.appendChild(light);

@@ -33,11 +33,11 @@ const CSS = [
   ['src/css/styles.css', [
     'tokens.css', 'base.css', 'layout.css', 'home.css', 'responsive.css',
     'chrome.css', 'arcade.css', 'arcade-games.css', 'motion.css', 'inner.css', 'senses.css',
-    'toys.css', 'ui.css', 'scene.css', 'cv.css',
+    'toys.css', 'ui.css', 'scene.css', 'cinema.css', 'book.css', 'cv.css', 'theme-light.css',
   ]],
   ['src/css/pages.css', [
     'pages/shell.css', 'pages/cards.css', 'pages/carousel.css',
-    'pages/phone-nav.css', 'pages/layout-fixes.css',
+    'pages/phone-nav.css', 'pages/layout-fixes.css', 'theme-light.css',
   ]],
 ];
 
@@ -83,7 +83,7 @@ const websiteNode = () => ({
   '@id': `${SITE}/#website`,
   url: `${SITE}/`,
   name: 'Yogita Kumari',
-  description: 'Portfolio of Yogita Kumari: projects, experience, design boards and three arcade games.',
+  description: 'Portfolio of Yogita Kumari: projects, experience, design boards and fifteen arcade cabinets.',
   publisher: { '@id': `${SITE}/#person` },
   inLanguage: 'en',
 });

@@ -9,7 +9,7 @@ body.page::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3
   gap:clamp(14px,2.2vw,30px);min-height:56px;padding:0 var(--pad);
   font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
   background:rgba(5,8,11,.94);backdrop-filter:blur(14px) saturate(1.08);-webkit-backdrop-filter:blur(14px) saturate(1.08);
-  border-bottom:1px solid rgba(242,245,242,.09)}
+  border-bottom:1px solid rgba(var(--snow-rgb),.09)}
 body.page{padding-top:56px}
 .pnav a{color:var(--dim);transition:color .3s}
 .pnav a:hover,.pnav a[aria-current="page"]{color:var(--snow)}
@@ -20,10 +20,10 @@ body.page{padding-top:56px}
 .phero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,7,10,.74),rgba(4,7,10,.46) 42%,var(--ink))}
 .phero__in{text-shadow:0 1px 18px rgba(4,7,10,.75)}
 .phero__in{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;width:100%}
-.phero .mono{color:rgba(242,245,242,.62);letter-spacing:.16em}
+.phero .mono{color:rgba(var(--snow-rgb),.62);letter-spacing:.16em}
 .phero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8vw,104px);line-height:.92;letter-spacing:-.02em;margin:14px 0 18px}
 .phero h1 em{font-style:italic;color:#c9b6f2}
-.phero p{max-width:56ch;color:rgba(242,245,242,.86);font-size:clamp(15px,1.3vw,19px);margin:0}
+.phero p{max-width:56ch;color:rgba(var(--snow-rgb),.86);font-size:clamp(15px,1.3vw,19px);margin:0}
 .pwrap{max-width:var(--maxw);margin:0 auto;padding:clamp(36px,7vh,76px) var(--pad) clamp(60px,10vh,120px);position:relative;z-index:2}
 .pwrap .sub:first-child{margin-top:0}
 .plist{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-top:none}
@@ -43,12 +43,12 @@ body.page{padding-top:56px}
 .ig a{display:block;position:relative;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;background:#0b0f12}
 .ig img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease),filter .6s}
 .ig a:hover img{transform:scale(1.05);filter:brightness(1.1)}
-.ig__tag{position:absolute;left:8px;bottom:8px;font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:#f2f5f2;
+.ig__tag{position:absolute;left:8px;bottom:8px;font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;color:var(--snow);
   background:rgba(4,7,10,.6);padding:3px 6px;border-radius:2px}
 .note{color:var(--faint);font-size:.78rem;line-height:1.7;max-width:70ch;margin:18px 0 0}
 .ig.ig--boards a{aspect-ratio:4/3}
 .ig.ig--boards img{object-position:top center}
-.phero .mono{color:rgba(242,245,242,.78)!important}
+.phero .mono{color:rgba(var(--snow-rgb),.78)!important}
 @media (max-width:900px){
   .social{--crs-n:1.55}
   .ig{grid-template-columns:repeat(3,1fr)}
@@ -61,7 +61,7 @@ body.page{padding-top:56px}
 
 .phero .epigraph{margin-top:20px;max-width:36ch}
 
-.epigraph--caption{font-size:clamp(15px,1.5vw,19px);margin-top:18px;max-width:44ch;color:rgba(242,245,242,.62)}
+.epigraph--caption{font-size:clamp(15px,1.5vw,19px);margin-top:18px;max-width:44ch;color:rgba(var(--snow-rgb),.62)}
 
 
 /* ─────────────────────────────────────────────────────────────
@@ -69,7 +69,7 @@ body.page{padding-top:56px}
    ───────────────────────────────────────────────────────────── */
 /* ── contact rows: pressable, in the site's own language ── */
 .summit__contact li{transition:background .3s var(--ease)}
-.summit__contact li:has(.plink:hover){background:rgba(242,245,242,.05)}
+.summit__contact li:has(.plink:hover){background:rgba(var(--snow-rgb),.05)}
 .plink{position:relative;display:inline-block;color:var(--snow);text-decoration:none;
   border-bottom:1px solid var(--line);padding-bottom:2px;
   transition:color .28s var(--ease),border-color .28s var(--ease),transform .28s var(--ease)}
@@ -80,7 +80,7 @@ body.page{padding-top:56px}
 .plink:hover::after,.plink:focus-visible::after,.plink.is-hover::after{opacity:1;transform:translate(0,0)}
 .plink:focus-visible{outline:2px solid var(--ember);outline-offset:5px;border-radius:2px}
 @media (prefers-reduced-motion:reduce){.plink,.plink::after{transition:none}.plink:hover,.plink.is-hover{transform:none}}
-.summit__contact li:has(.plink.is-hover){background:rgba(242,245,242,.05)}
+.summit__contact li:has(.plink.is-hover){background:rgba(var(--snow-rgb),.05)}
 
 /* ── chosen Instagram posts ── */
 .posts{--crs-gap:clamp(14px,1.6vw,22px);--crs-n:2.6}
@@ -100,13 +100,13 @@ body.page{padding-top:56px}
 /* ── project card buttons: repo and live, in the site's pill language ── */
 .wact{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;position:relative;z-index:2}
 .wact a{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:7px 15px;
-  border:1px solid rgba(242,245,242,.26);border-radius:100px;
+  border:1px solid rgba(var(--snow-rgb),.26);border-radius:100px;
   font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
   color:var(--snow);text-decoration:none;
   transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
 .wact a::after{content:"↗";font-size:.9em;line-height:1;color:var(--ember);transition:color .35s var(--ease)}
-.wact a:hover,.wact a:focus-visible{background:var(--snow);border-color:var(--snow);color:#06090b}
-.wact a:hover::after,.wact a:focus-visible::after{color:#06090b}
+.wact a:hover,.wact a:focus-visible{background:var(--snow);border-color:var(--snow);color:var(--ink)}
+.wact a:hover::after,.wact a:focus-visible::after{color:var(--ink)}
 .wact a:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
 @media (max-width:760px){.wact{margin-top:16px}.wact a{min-height:44px;padding:10px 16px;font-size:.66rem}}
 @media (prefers-reduced-motion:reduce){.wact a,.wact a::after{transition:none}}
@@ -137,16 +137,16 @@ body.page{padding-top:56px}
   mask-image:linear-gradient(to right,transparent 0,#000 46px,#000 calc(100% - 46px),transparent 100%)}
 .crs__ui{display:none;align-items:center;gap:14px;margin-top:16px}
 .crs.is-on .crs__ui{display:flex}
-.crs__btn{appearance:none;-webkit-appearance:none;background:rgba(6,9,11,.6);border:1px solid rgba(242,245,242,.26);
+.crs__btn{appearance:none;-webkit-appearance:none;background:rgba(6,9,11,.6);border:1px solid rgba(var(--snow-rgb),.26);
   color:var(--snow);width:34px;height:34px;border-radius:100px;display:grid;place-items:center;cursor:pointer;
   font-size:.82rem;line-height:1;padding:0;
   transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),opacity .3s var(--ease)}
-.crs__btn:hover:not(:disabled){background:var(--snow);border-color:var(--snow);color:#06090b}
+.crs__btn:hover:not(:disabled){background:var(--snow);border-color:var(--snow);color:var(--ink)}
 .crs__btn:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
 .crs__btn:disabled{opacity:.28;cursor:default}
 .crs__dots{display:flex;align-items:center;gap:7px}
 .crs__dot{appearance:none;-webkit-appearance:none;border:0;padding:0;width:6px;height:6px;border-radius:100px;
-  background:rgba(242,245,242,.26);cursor:pointer;transition:background .3s var(--ease),width .3s var(--ease)}
+  background:rgba(var(--snow-rgb),.26);cursor:pointer;transition:background .3s var(--ease),width .3s var(--ease)}
 .crs__dot[aria-current="true"]{background:var(--ember);width:18px}
 .crs__dot:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
 .crs__count{font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;color:var(--faint);margin-left:auto}
@@ -243,6 +243,14 @@ body.page{padding-top:56px}
   .rail__read,.rail__band{display:none}
 }
 
+/* the wrapped nav is 160 px tall on a phone, taller than the section padding,
+   so a section that lands at the top of the screen would put its heading
+   behind the bar. Sections clear it, and anchors land under it. */
+@media (max-width:640px){
+  section{padding-top:calc(clamp(90px,16vh,190px) + 44px)}
+  section[id],.camp,#higher{scroll-margin-top:176px}
+}
+
 /* ─────────────────────────────────────────────────────────────
    layout-fixes — the 28 Dec pass: grid reveals, cabinet columns, card links, boards, captures, pills, certification table
    ───────────────────────────────────────────────────────────── */
@@ -304,11 +312,11 @@ body.page{padding-top:56px}
 .cta .lead{max-width:54ch;margin:0;color:var(--dim)}
 .cta__links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .cta__link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;
-  border:1px solid rgba(242,245,242,.26);border-radius:100px;text-decoration:none;
+  border:1px solid rgba(var(--snow-rgb),.26);border-radius:100px;text-decoration:none;
   font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--snow);
   background:rgba(6,9,11,.5);transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
-.cta__link:hover,.cta__link:focus-visible{background:var(--snow);color:#06090b;border-color:var(--snow)}
-.phero .cta__link{border-color:rgba(242,245,242,.36);background:rgba(4,7,10,.42);backdrop-filter:blur(6px)}
+.cta__link:hover,.cta__link:focus-visible{background:var(--snow);color:var(--ink);border-color:var(--snow)}
+.phero .cta__link{border-color:rgba(var(--snow-rgb),.36);background:rgba(4,7,10,.42);backdrop-filter:blur(6px)}
 @media (max-width:520px){ .cta__links{width:100%} .cta__link{flex:1 1 100%;justify-content:center} }
 
 
@@ -356,3 +364,305 @@ body.page{padding-top:56px}
    cabinet has to ignore that or it sits at half width */
 .cabs--one{columns:1!important;display:block;width:100%}
 .cabs--one>.ridge{width:100%;break-inside:auto}
+
+/* ─────────────────────────────────────────────────────────────
+   light — the same climb in daylight.
+   The tokens flip; the paintings, plates and photographs do not.
+   ───────────────────────────────────────────────────────────── */
+html{color-scheme:dark}
+html.light{
+  color-scheme:light;
+  --ink:#f5f2ec;
+  --snow:#14171a;
+  --dim:rgba(20,23,26,.72);
+  --faint:rgba(20,23,26,.50);
+  --line:rgba(20,23,26,.16);
+  --ember:#a3541c;
+  --ice:#3f6f8c;
+  --moss:#4d6b33;
+  --ink-rgb:245,242,236;
+  --snow-rgb:20,23,26;
+}
+html.light body{background:var(--ink);color:var(--snow)}
+
+/* the dawn wash and the shade were built for a night scene */
+html.light .dawn{mix-blend-mode:soft-light;opacity:.8}
+/* art, not chrome: the home stage keeps its own painting in light */
+html.light .snowfall{opacity:.32}
+
+/* dark glass becomes milk glass */
+html.light .work,
+html.light .summit__contact li,
+html.light .kit__row,
+html.light .awards li,
+html.light .social__card,
+html.light .post,
+html.light .post:hover,
+html.light .post:focus-visible,
+html.light .tags li{background:rgba(255,255,255,.76)}
+html.light .crs__btn{background:rgba(255,255,255,.72);border-color:rgba(20,23,26,.22)}
+html.light .shot figcaption{background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.9))}
+
+/* the sketchbook: paper on a light page needs a shadow, not a glow */
+html.light .book__paper{background:#fffdf7;box-shadow:0 34px 60px -34px rgba(20,23,26,.45),0 0 0 1px rgba(20,23,26,.10)}
+html.light .book__gutter{background:linear-gradient(90deg,transparent,rgba(20,23,26,.13),transparent)}
+
+/* section labels that sit on the ice */
+.sub--lift{color:var(--snow);text-shadow:0 1px 18px rgba(11,10,18,.55)}
+html.light .sub--lift{text-shadow:0 1px 18px rgba(255,255,255,.8)}
+
+/* the toggle, in the nav */
+.pnav__theme{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;
+  padding:8px 14px;font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--dim);transition:color .3s var(--ease),border-color .3s var(--ease)}
+.pnav__theme:hover{color:var(--snow);border-color:var(--snow)}
+.pnav__theme:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+.pnav__theme-dot{width:8px;height:8px;border-radius:50%;background:var(--ember);flex:none}
+html.light .pnav__theme-dot{background:var(--ice)}
+
+/* ── the climb is a night painting until the day frames exist ────────────
+   In light mode the art gets a daylight wash, so the ink laid over it stays
+   readable. When the generated day frames land, the wash goes and the
+   paintings carry the daylight themselves. */
+/* art, not chrome: the home stage keeps its own painting in light */
+/* art, not chrome */
+html.light .stage--inner .grade{background:linear-gradient(180deg,rgba(245,242,236,.88) 0%,rgba(245,242,236,.62) 32%,rgba(245,242,236,.70) 62%,rgba(245,242,236,.94) 100%)}
+html.light .stage--inner .vignette{background:radial-gradient(120% 90% at 50% 42%,transparent 34%,rgba(245,242,236,.85) 100%)}
+/* art, not chrome */
+/* art, not chrome: the home stage keeps its own painting in light */
+html.light .dawn--shade{display:none}
+html.light .grain{opacity:.035}
+
+/* the nav bar and the page hero were painted in near-black, not in a token */
+html.light .pnav,html.light .floatnav{background:rgba(245,242,236,.94);border-bottom-color:rgba(20,23,26,.10)}
+html.light .pnav::after,html.light .floatnav::after{background:linear-gradient(90deg,rgba(245,242,236,0) 0%,rgba(245,242,236,1) 42%,rgba(245,242,236,1) 100%)}
+html.light .phero::after{background:linear-gradient(180deg,rgba(245,242,236,.74),rgba(245,242,236,.42) 42%,var(--ink))}
+html.light .phero__bg{filter:saturate(.95) brightness(1.06)}
+html.light .cvbtn{background:rgba(255,255,255,.72);border-color:rgba(20,23,26,.22);color:var(--snow)}
+
+/* surfaces sit on the paintings, so in light they have to be opaque enough not
+   to turn grey, and the painting behind them needs a stronger wash */
+html.light .stage--inner .grade{background:linear-gradient(180deg,rgba(245,242,236,.94) 0%,rgba(245,242,236,.90) 32%,rgba(245,242,236,.90) 62%,rgba(245,242,236,.97) 100%)}
+html.light .stage--inner .vignette{background:radial-gradient(120% 90% at 50% 42%,transparent 40%,rgba(245,242,236,.92) 100%)}
+html.light .work,
+html.light .summit__contact li,
+html.light .kit__row,
+html.light .awards li,
+html.light .social__card,
+html.light .post,
+html.light .post:hover,
+html.light .post:focus-visible,
+html.light .tags li{background:rgba(253,251,246,.96)}
+html.light .cab2{background:linear-gradient(180deg,#fffdf8,#f8f4ec);
+  box-shadow:0 26px 50px -34px rgba(20,23,26,.42),inset 0 1px 0 #fff}
+html.light .cab2:hover,html.light .cab2:focus-within{border-color:rgba(163,84,28,.45)}
+html.light .phero h1 em{color:#6a4b9c}
+html.light .shot figcaption{background:linear-gradient(180deg,rgba(253,251,246,0),rgba(253,251,246,.94))}
+
+/* inner pages: in daylight the painting is a watermark, not a backdrop */
+html.light .stage--inner .plate{opacity:.16}
+html.light .stage--inner .grade{background:linear-gradient(180deg,rgba(245,242,236,.80) 0%,rgba(245,242,236,.62) 34%,rgba(245,242,236,.72) 64%,rgba(245,242,236,.92) 100%)}
+html.light .stage--inner .vignette{background:radial-gradient(120% 90% at 50% 42%,transparent 45%,rgba(245,242,236,.85) 100%)}
+html.light .phero__bg{opacity:.55}
+html.light .phero::after{background:linear-gradient(180deg,rgba(245,242,236,.86),rgba(245,242,236,.62) 42%,var(--ink))}
+
+/* daylight: the inner pages are paper, not a photograph of a mountain */
+html.light .stage--inner{display:none}
+html.light .phero__bg{display:none}
+html.light .phero{background:linear-gradient(180deg,#efece4,#f5f2ec)}
+html.light .phero::after{display:none}
+
+/* a hairline colour used as a surface turns every card grey; in light the
+   cards are paper, fully opaque, and the hairline only shows in the 1px gaps */
+html.light .work,
+html.light .summit__contact li,
+html.light .kit__row,
+html.light .awards li,
+html.light .social__card,
+html.light .post,
+html.light .tags li{background:#fdfbf6}
+html.light .post:hover,html.light .post:focus-visible{background:#fffdf9}
+html.light .works,html.light .plist{background:rgba(20,23,26,.14)}
+
+/* the shell painted a near-black radial vignette over every inner page */
+html.light body.page::after{background:radial-gradient(120% 90% at 50% 0%,transparent 58%,rgba(96,84,66,.10) 100%)}
+
+/* ── the home stage is a painting, not a surface ──
+   Copy that sits over the night sky keeps the night palette, so the hero and
+   the climb read exactly as they do in dark. Only the paper and the chrome
+   under it take the daylight palette. */
+html.light body:not(.page){
+  --ink:#0b0a12;--snow:#f7f2ee;
+  --dim:rgba(247,242,238,.62);--faint:rgba(247,242,238,.40);--line:rgba(247,242,238,.16);
+  --ember:#e9a15a;--ice:#9dc3d8;--moss:#9ab07a;
+  --ink-rgb:11,10,18;--snow-rgb:247,242,238;
+  background:#0b0a12;
+}
+html.light .booksec,html.light .foot{
+  --ink:#f5f2ec;--snow:#14171a;
+  --dim:rgba(20,23,26,.72);--faint:rgba(20,23,26,.50);--line:rgba(20,23,26,.16);
+  --ember:#a3541c;--ice:#3f6f8c;--moss:#4d6b33;
+  --ink-rgb:245,242,236;--snow-rgb:20,23,26;
+}
+html.light .foot{background:#f5f2ec;color:#14171a}
+
+/* the fixed chrome sits on the cream bar, not on the painting: give it the daylight palette */
+html.light .floatnav,html.light .pnav,html.light .senses,html.light .cvbtn{
+  --ink:#f5f2ec;--snow:#14171a;
+  --dim:rgba(20,23,26,.72);--faint:rgba(20,23,26,.50);--line:rgba(20,23,26,.16);
+  --ember:#a3541c;--ice:#3f6f8c;--moss:#4d6b33;
+  --ink-rgb:245,242,236;--snow-rgb:20,23,26;
+}
+
+/* the sticky brand on a phone carried its own near-black scrim, and the senses dock's panel */
+@media (max-width:640px){
+  html.light .floatnav .floatnav__home,html.light .pnav .pnav__home{
+    background:linear-gradient(90deg,rgba(245,242,236,.99) 0%,rgba(245,242,236,.99) 78%,rgba(245,242,236,0) 100%);
+  }
+}
+html.light .senses__row{background:rgba(248,245,239,.98);border-color:rgba(20,23,26,.12)}
+html.light .senses__row .senses__btn{color:rgba(20,23,26,.78)}
+html.light .senses__row .senses__btn[aria-pressed="true"],html.light .senses__row .senses__btn:hover{color:#14171a}
+
+/* ── the painted mountain in daylight ─────────────────────────────────
+   The stage is a plate, not chrome, so it gets a daylight set of its own
+   rather than a flipped overlay: the day frames are the same climb painted
+   in morning light, the poster underneath is the day frame, and the caption
+   flips to ink on a cream wash so it reads on snow. */
+html.light .cine{background:#eef0f2;--cine-ink:#14171a;--cine-paper:#14171a}
+html.light .cine__stage{background:#eef0f2}
+html.light .cine__screen::before{background:#eef0f2 url('/assets/cinema-day/poster-wide.webp') center/cover no-repeat}
+html.light .cine__grade{
+  background:
+    linear-gradient(180deg,rgba(245,242,236,.80) 0%,rgba(245,242,236,.16) 22%,rgba(245,242,236,.06) 52%,rgba(245,242,236,.42) 76%,rgba(245,242,236,.90) 100%),
+    radial-gradient(120% 88% at 50% 44%,transparent 44%,rgba(245,242,236,.52) 100%);
+}
+html.light .cine__dots{opacity:.07}
+html.light .cine__grain{opacity:.10}
+html.light .cine__head{color:rgba(20,23,26,.70);text-shadow:0 1px 10px rgba(255,255,255,.85)}
+html.light .cine__lines{color:#14171a;text-shadow:0 1px 26px rgba(255,255,255,.92),0 1px 2px rgba(255,255,255,.6)}
+html.light .cine__line em{color:#8a5a2b}
+html.light .cine__foot{color:rgba(20,23,26,.66);text-shadow:0 1px 10px rgba(255,255,255,.85)}
+html.light .cine__bar{background:rgba(20,23,26,.24)}
+html.light .cine__bar i{background:#14171a}
+html.light .cine__skip{color:rgba(20,23,26,.78)}
+html.light .cine__skip:hover,html.light .cine__skip:focus-visible{color:#000}
+@media (max-width:760px){
+  html.light .cine__screen::before{background-image:url('/assets/cinema-day/poster-tall.webp')}
+}
+@media (prefers-reduced-motion:reduce){
+  html.light .cine__grade{
+    background:
+      linear-gradient(180deg,rgba(245,242,236,.86) 0%,rgba(245,242,236,.28) 26%,rgba(245,242,236,.40) 58%,rgba(245,242,236,.94) 100%);
+  }
+}
+
+/* ── paper panels, ink stated explicitly ──────────────────────────────
+   Every surface above turns to paper in this theme, so the text on it is
+   stated here instead of being inherited from the token block. If the tokens
+   are ever stale, or a cached stylesheet is mixed with newer markup, these
+   cards still read instead of going cream on cream. */
+html.light .work,html.light .work h3,html.light .work h3 a,html.light .work p,
+html.light .work b,html.light .work li,html.light .work span,
+html.light .post,html.light .post p,html.light .post__line,
+html.light .summit__contact li,html.light .summit__contact li b,html.light .summit__contact li div,
+html.light .kit__row,html.light .kit__row b,html.light .awards li,html.light .awards li b,
+html.light .social__card,html.light .plink,html.light .plink:hover,html.light .plink:focus-visible{color:#14171a}
+html.light .work .mono,html.light .work__kind,html.light .work__idx,
+html.light .summit__contact .mono,html.light .kit__row .mono,html.light .awards li .mono{color:rgba(20,23,26,.66)}
+html.light .tags li{background:#fdfbf6;color:#14171a;border-color:rgba(20,23,26,.18)}
+html.light .work .tags li a,html.light .work .tags li span{color:#14171a}
+html.light .plink::after{color:#a3541c}
+html.light .pfoot,html.light .pfoot a,html.light .pfoot span,html.light .pfoot p{color:rgba(20,23,26,.72)}
+/* the sketchbook sits on the night stage even in daylight, so its own captions
+   and links stay cream: the paper inside it carries the dark ink, not the
+   section around it */
+html.light .booksec__cap,html.light .booksec .plink,html.light .booksec .plink:hover,
+html.light .booksec .plink:focus-visible{color:rgba(245,242,236,.80)}
+html.light .booksec .plink::after{color:#e9a15a}
+html.light .booksec__hint{color:rgba(245,242,236,.60)}
+/* the footer is a paper band in daylight on every page, so its ink has a paper
+   ground even where the page above it stays dark (the CV does) */
+html.light .pfoot{background:#f5f2ec}
+/* the home page keeps the night palette, so the same contact links there stay
+   cream: the ink rules above are for the paper pages */
+html.light body:not(.page) .hero .plink,html.light body:not(.page) .hero .plink:hover,
+html.light body:not(.page) .hero .plink:focus-visible{color:rgba(247,242,238,.82)}
+html.light body:not(.page) .hero .plink::after{color:#e9a15a}
+html.light .summit__contact .plink,html.light .summit__contact .plink:hover,
+html.light .summit__contact .plink:focus-visible{color:#14171a}
+html.light body:not(.page) .hero__links .mono{color:rgba(247,242,238,.55)}
+html.light .work__go,html.light .work a{color:#14171a}
+
+/* ── the cabinet hall in daylight ─────────────────────────────────────
+   The overlay was painted in near-black, so a cabinet opened in light mode
+   stayed a dark room. Here it is paper: the panel, its header, its controls
+   and its score blocks take ink, and the backdrop becomes a light scrim.
+   The games' own canvases and their internal rules are deliberately left
+   alone: only the chrome that the arcade page owns is stated here. */
+html.light .ag{background:linear-gradient(180deg,#fffdf8,#f4f0e8);color:#14171a;
+  border-color:rgba(20,23,26,.20);box-shadow:0 60px 140px -40px rgba(20,23,26,.45)}
+html.light .ag::backdrop{background:rgba(245,242,236,.88)}
+html.light .ag__chrome{background:linear-gradient(180deg,rgba(20,23,26,.05),transparent);
+  border-bottom-color:rgba(20,23,26,.14)}
+html.light .ag__id h2{color:#14171a}
+html.light .ag__id .mono{color:#a3541c}
+html.light .ag__close{color:rgba(20,23,26,.72);border-color:rgba(20,23,26,.24)}
+html.light .ag__close:hover{color:#14171a;border-color:#14171a}
+html.light .ag__body{color:#14171a}
+
+/* the shell every cabinet shares: the bar, its score line, the small print */
+html.light .ag .gm__bar{border-bottom-color:rgba(20,23,26,.16)}
+html.light .ag .gm__bar .mono{color:rgba(20,23,26,.62)}
+html.light .ag .gm__bar .mono:first-child{color:#a3541c}
+html.light .ag .gm__note,html.light .ag .gm__fine,
+html.light .ag .gm__count,html.light .ag .gm__loading{color:rgba(20,23,26,.62)}
+html.light .ag .gm__lead,html.light .ag .gm--error p{color:rgba(20,23,26,.80)}
+html.light .ag .gm__big,html.light .ag .gm__title{color:#14171a}
+
+/* controls: the solid pill stays a dark pill on paper, the ghost pill takes an
+   ink hairline, and a disabled control keeps readable ink instead of fading to
+   cream-on-cream */
+html.light .ag .btn{color:#14171a;border-color:rgba(20,23,26,.32)}
+html.light .ag .btn:hover{background:#14171a;color:#f5f2ec;border-color:#14171a}
+html.light .ag .btn--solid{background:#14171a;color:#f5f2ec;border-color:#14171a}
+html.light .ag .btn--solid:hover{background:#a3541c;border-color:#a3541c;color:#fff8f0}
+html.light .ag button:disabled,html.light .ag .btn:disabled{
+  color:rgba(20,23,26,.46);background:rgba(20,23,26,.05);
+  border-color:rgba(20,23,26,.16);opacity:1}
+
+/* the cabinet cards on the page: the pencil drawing was ice on near-black */
+html.light .cab2__art{color:rgba(20,23,26,.34)}
+html.light .cab2__play{background:#14171a;color:#f5f2ec;border-color:#14171a}
+html.light .cab2__play:hover{background:#a3541c;border-color:#a3541c;color:#fff8f0}
+
+/* the book's own arrows sit on the dark band that the sketchbook keeps in both
+   themes, so they take cream, not the page ink */
+html.light .booksec__btn{color:rgba(245,242,236,.88);border-color:rgba(245,242,236,.34);background:rgba(245,242,236,.06)}
+html.light .booksec__btn:hover:not(:disabled){background:rgba(245,242,236,.16);border-color:rgba(245,242,236,.55)}
+html.light .booksec__btn:disabled{color:rgba(245,242,236,.55);opacity:1}
+
+/* the summit band is a live render in light mode: snow is bright, so the
+   copy has to be ink, not cream, and it needs a paper halo to sit on the
+   rock texture underneath */
+/* the ink copy is only for the live render, where bright snow sits behind it.
+   If the band falls back to its film the copy goes back to cream, because that
+   film is a dark photograph in both themes. */
+html.light [data-terrain3d-on] .vband__copy .display{color:#14171a;text-shadow:0 1px 2px rgba(245,242,236,.85),0 0 30px rgba(245,242,236,.55)}
+html.light [data-terrain3d-off] .vband__copy .display{color:#f7f2ee;text-shadow:0 2px 20px rgba(8,10,14,.75)}
+html.light [data-terrain3d-on] .vband__copy .display em{color:#1b3a4b}
+html.light [data-terrain3d-on] .vband__copy .mono{color:#14171a;text-shadow:0 1px 2px rgba(245,242,236,.9)}
+html.light [data-terrain3d-off] .vband__copy .mono{color:rgba(247,242,238,.72);text-shadow:0 1px 8px rgba(8,10,14,.7)}
+html.light .rail{mix-blend-mode:normal}
+html.light .rail__top{color:rgba(20,23,26,.66);text-shadow:0 1px 2px rgba(245,242,236,.8)}
+html.light .rail__track{background:rgba(20,23,26,.22)}
+html.light .rail__ticks i{background:rgba(20,23,26,.38)}
+html.light .rail__ticks i.on{background:#14171a}
+html.light .rail__fill{background:linear-gradient(180deg,#1b3a4b,#a3541c)}
+/* the rail is fixed and crosses paper, bright snow and dark film alike, so in
+   light mode its labels carry their own paper instead of trusting what is
+   behind them */
+html.light .rail__band,html.light .rail__read,html.light .rail__top{background:rgba(245,242,236,.78);padding:2px 7px;border-radius:6px}
+html.light .rail__band{color:rgba(20,23,26,.72)}
+html.light .rail__read{color:#14171a;text-shadow:none}
+html.light .rail__read i{opacity:.75}

@@ -8,8 +8,10 @@
 
   // floating nav
   var nav=d.createElement('nav');nav.className='floatnav';
-  nav.innerHTML='<a class="floatnav__home" href="/">Yogita Kumari</a><a href="/projects">Work</a><a href="/experience">Experience</a><a href="/showcase">Showcase</a><a href="/contact">Say hello</a>';
+  nav.innerHTML='<a class="floatnav__home" href="/">Yogita Kumari</a><a href="/projects">Work</a><a href="/experience">Experience</a><a href="/showcase">Showcase</a><a href="/contact">Say hello</a>'+'<button class="pnav__theme" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light mode"><span class="pnav__theme-dot" aria-hidden="true"></span><span class="pnav__theme-txt">Light</span></button>';
   d.body.appendChild(nav);
+  /* the toggle is built here, after theme.js has painted: re-sync its label */
+  if (window.__theme && window.__theme.current) { try { window.__theme.set(window.__theme.current()); } catch (e) {} }
 
   /* on a phone the pill row scrolls sideways: land with the active page's pill in view */
   (function () {

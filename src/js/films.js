@@ -56,6 +56,25 @@
   var bands = document.querySelectorAll('.vband__video');
   Array.prototype.forEach.call(bands, function (v) {
     v.loop = false;
+    /* the summit band draws itself now: its clip is the fallback, so it only
+       hydrates when the terrain has stepped aside */
+    if (v.closest('[data-terrain3d],[data-platefilm]') && !v.closest('[data-platefilm-off],[data-terrain3d-off]')) {
+      v.dataset.hydrated = 'skip';
+      v.style.display = 'none';
+      /* when the terrain steps aside it says so, and the clip comes back
+         through this one path, source and play included */
+      function on3dOff() {
+        v.dataset.hydrated = '';
+        v.style.display = '';
+        v.addEventListener('ended', function () { v.classList.add('is-done'); });
+        if (reduce.matches || saveData) return;
+        hydrate(v);
+        v.play().catch(function () {});
+      }
+      document.addEventListener('terrain3d:off', on3dOff);
+      document.addEventListener('platefilm:off', on3dOff);
+      return;
+    }
     v.addEventListener('ended', function () { v.classList.add('is-done'); });
     if (reduce.matches || saveData) { v.dataset.hydrated = 'skip'; return; }
   });

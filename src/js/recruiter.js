@@ -48,7 +48,29 @@
   btn.className = 'cvbtn';
   btn.setAttribute('aria-label', 'Open the CV (R)');
   btn.innerHTML = '<span>CV</span>';
-  document.body.appendChild(btn);
+
+  /* On a phone the trigger cannot float: a fixed pill lands on whatever text is
+     under it, which at 390 meant the Higher heading. It moves into the nav row
+     instead, where it is still one tap away and covers nothing. */
+  var mqPhone = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
+  function placeBtn() {
+    var phone = mqPhone && mqPhone.matches;
+    var nav = document.querySelector('.pnav') || document.querySelector('.floatnav');
+    if (phone && nav) {
+      btn.className = 'cvbtn cvbtn--nav';
+      if (btn.parentNode !== nav) nav.insertBefore(btn, nav.children[1] || null);
+    } else {
+      btn.className = 'cvbtn';
+      if (btn.parentNode !== document.body) document.body.appendChild(btn);
+    }
+  }
+  placeBtn();
+  window.addEventListener('load', placeBtn);
+  window.addEventListener('resize', placeBtn);
+  if (mqPhone) {
+    if (mqPhone.addEventListener) mqPhone.addEventListener('change', placeBtn);
+    else if (mqPhone.addListener) mqPhone.addListener(placeBtn);
+  }
 
   var close = document.createElement('button');
   close.type = 'button';
@@ -64,6 +86,8 @@
     lastFocus = document.activeElement;
     cv.hidden = false;
     body.classList.add('is-cv');
+    /* the CV is one sheet: it turns in like a page, same as the sketchbook */
+    if (window.LeafIn) window.LeafIn.play(cv);
     if (!isCvPage) {
       cv.setAttribute('role', 'dialog');
       cv.setAttribute('aria-modal', 'true');
@@ -121,6 +145,7 @@
     var tag = (e.target && e.target.tagName || '').toLowerCase();
     var typing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable;
     if (typing) return;
+    if (isCvPage) return;
     if (e.key === 'Escape' && open) { e.preventDefault(); hide(); return; }
     if ((e.key === 'r' || e.key === 'R') && !e.metaKey && !e.ctrlKey && !e.altKey) {
       e.preventDefault();
@@ -147,7 +172,7 @@
     if (!open) { body.classList.remove('is-cv', 'is-printing'); cv.hidden = true; }
   });
 
-  if (location.hash === '#cv') show('link');
+  if (location.hash === '#cv' && !isCvPage) show('link');
 
   if (window.AltDev && window.AltDev.debug) {
     window.__recruiter = { show: show, hide: hide, isOpen: function () { return open; } };

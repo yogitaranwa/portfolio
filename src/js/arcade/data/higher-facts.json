@@ -1,0 +1,349 @@
+{
+ "asOf": "2026-12-28",
+ "categories": [
+  {
+   "id": "npm",
+   "label": "NPM \u00b7 DOWNLOADS IN THE LAST WEEK",
+   "unit": "downloads",
+   "source": "the npm registry downloads API"
+  },
+  {
+   "id": "stars",
+   "label": "GITHUB \u00b7 STARS",
+   "unit": "stars",
+   "source": "the repository page on GitHub"
+  },
+  {
+   "id": "repos",
+   "label": "MY REPOS \u00b7 SIZE ON GITHUB",
+   "unit": "KB",
+   "source": "my own repository pages on GitHub"
+  }
+ ],
+ "facts": [
+  {
+   "cat": "npm",
+   "name": "React",
+   "value": 296265182,
+   "url": "https://api.npmjs.org/downloads/point/last-week/react"
+  },
+  {
+   "cat": "npm",
+   "name": "Vue",
+   "value": 26942834,
+   "url": "https://api.npmjs.org/downloads/point/last-week/vue"
+  },
+  {
+   "cat": "npm",
+   "name": "Angular",
+   "value": 7785946,
+   "url": "https://api.npmjs.org/downloads/point/last-week/@angular/core"
+  },
+  {
+   "cat": "npm",
+   "name": "Svelte",
+   "value": 11495434,
+   "url": "https://api.npmjs.org/downloads/point/last-week/svelte"
+  },
+  {
+   "cat": "npm",
+   "name": "Next.js",
+   "value": 98685014,
+   "url": "https://api.npmjs.org/downloads/point/last-week/next"
+  },
+  {
+   "cat": "npm",
+   "name": "Express",
+   "value": 209138736,
+   "url": "https://api.npmjs.org/downloads/point/last-week/express"
+  },
+  {
+   "cat": "npm",
+   "name": "Tailwind CSS",
+   "value": 201209308,
+   "url": "https://api.npmjs.org/downloads/point/last-week/tailwindcss"
+  },
+  {
+   "cat": "npm",
+   "name": "TypeScript",
+   "value": 480911911,
+   "url": "https://api.npmjs.org/downloads/point/last-week/typescript"
+  },
+  {
+   "cat": "npm",
+   "name": "Vite",
+   "value": 317234615,
+   "url": "https://api.npmjs.org/downloads/point/last-week/vite"
+  },
+  {
+   "cat": "npm",
+   "name": "three.js",
+   "value": 51209230,
+   "url": "https://api.npmjs.org/downloads/point/last-week/three"
+  },
+  {
+   "cat": "npm",
+   "name": "D3",
+   "value": 35072370,
+   "url": "https://api.npmjs.org/downloads/point/last-week/d3"
+  },
+  {
+   "cat": "npm",
+   "name": "axios",
+   "value": 136431434,
+   "url": "https://api.npmjs.org/downloads/point/last-week/axios"
+  },
+  {
+   "cat": "npm",
+   "name": "Lodash",
+   "value": 194950049,
+   "url": "https://api.npmjs.org/downloads/point/last-week/lodash"
+  },
+  {
+   "cat": "npm",
+   "name": "Prettier",
+   "value": 189233492,
+   "url": "https://api.npmjs.org/downloads/point/last-week/prettier"
+  },
+  {
+   "cat": "npm",
+   "name": "ESLint",
+   "value": 215837666,
+   "url": "https://api.npmjs.org/downloads/point/last-week/eslint"
+  },
+  {
+   "cat": "npm",
+   "name": "webpack",
+   "value": 68732938,
+   "url": "https://api.npmjs.org/downloads/point/last-week/webpack"
+  },
+  {
+   "cat": "stars",
+   "name": "React",
+   "value": 251675,
+   "url": "https://github.com/facebook/react"
+  },
+  {
+   "cat": "stars",
+   "name": "Vue",
+   "value": 55568,
+   "url": "https://github.com/vuejs/core"
+  },
+  {
+   "cat": "stars",
+   "name": "Angular",
+   "value": 101645,
+   "url": "https://github.com/angular/angular"
+  },
+  {
+   "cat": "stars",
+   "name": "Svelte",
+   "value": 90490,
+   "url": "https://github.com/sveltejs/svelte"
+  },
+  {
+   "cat": "stars",
+   "name": "Next.js",
+   "value": 144137,
+   "url": "https://github.com/vercel/next.js"
+  },
+  {
+   "cat": "stars",
+   "name": "TensorFlow",
+   "value": 200386,
+   "url": "https://github.com/tensorflow/tensorflow"
+  },
+  {
+   "cat": "stars",
+   "name": "PyTorch",
+   "value": 106488,
+   "url": "https://github.com/pytorch/pytorch"
+  },
+  {
+   "cat": "stars",
+   "name": "FastAPI",
+   "value": 105818,
+   "url": "https://github.com/fastapi/fastapi"
+  },
+  {
+   "cat": "stars",
+   "name": "Tailwind CSS",
+   "value": 99297,
+   "url": "https://github.com/tailwindlabs/tailwindcss"
+  },
+  {
+   "cat": "stars",
+   "name": "TypeScript",
+   "value": 112245,
+   "url": "https://github.com/microsoft/TypeScript"
+  },
+  {
+   "cat": "stars",
+   "name": "three.js",
+   "value": 123123,
+   "url": "https://github.com/mrdoob/three.js"
+  },
+  {
+   "cat": "stars",
+   "name": "D3",
+   "value": 114285,
+   "url": "https://github.com/d3/d3"
+  },
+  {
+   "cat": "stars",
+   "name": "axios",
+   "value": 109621,
+   "url": "https://github.com/axios/axios"
+  },
+  {
+   "cat": "stars",
+   "name": "Lodash",
+   "value": 61547,
+   "url": "https://github.com/lodash/lodash"
+  },
+  {
+   "cat": "stars",
+   "name": "Transformers",
+   "value": 170440,
+   "url": "https://github.com/huggingface/transformers"
+  },
+  {
+   "cat": "stars",
+   "name": "Ollama",
+   "value": 191670,
+   "url": "https://github.com/ollama/ollama"
+  },
+  {
+   "cat": "stars",
+   "name": "LangChain",
+   "value": 151275,
+   "url": "https://github.com/langchain-ai/langchain"
+  },
+  {
+   "cat": "stars",
+   "name": "OpenCV",
+   "value": 92217,
+   "url": "https://github.com/opencv/opencv"
+  },
+  {
+   "cat": "stars",
+   "name": "scikit-learn",
+   "value": 68774,
+   "url": "https://github.com/scikit-learn/scikit-learn"
+  },
+  {
+   "cat": "stars",
+   "name": "pandas",
+   "value": 50991,
+   "url": "https://github.com/pandas-dev/pandas"
+  },
+  {
+   "cat": "repos",
+   "name": "portfolio",
+   "value": 42536,
+   "url": "https://github.com/yogitaranwa/portfolio"
+  },
+  {
+   "cat": "repos",
+   "name": "Renderello",
+   "value": 430196,
+   "url": "https://github.com/yogitaranwa/Renderello"
+  },
+  {
+   "cat": "repos",
+   "name": "AgriHive",
+   "value": 99592,
+   "url": "https://github.com/yogitaranwa/AgriHive"
+  },
+  {
+   "cat": "repos",
+   "name": "ArtGrid",
+   "value": 51575,
+   "url": "https://github.com/yogitaranwa/ArtGrid"
+  },
+  {
+   "cat": "repos",
+   "name": "StoryTag-Engine",
+   "value": 38141,
+   "url": "https://github.com/yogitaranwa/StoryTag-Engine"
+  },
+  {
+   "cat": "repos",
+   "name": "MeshPixels",
+   "value": 21329,
+   "url": "https://github.com/yogitaranwa/MeshPixels"
+  },
+  {
+   "cat": "repos",
+   "name": "SocialScoutOps",
+   "value": 26852,
+   "url": "https://github.com/yogitaranwa/SocialScoutOps"
+  },
+  {
+   "cat": "repos",
+   "name": "SemanticWorth",
+   "value": 18639,
+   "url": "https://github.com/yogitaranwa/SemanticWorth"
+  },
+  {
+   "cat": "repos",
+   "name": "MicroDrama",
+   "value": 9605,
+   "url": "https://github.com/yogitaranwa/MicroDrama"
+  },
+  {
+   "cat": "repos",
+   "name": "DynamicAtlas-RAG",
+   "value": 6105,
+   "url": "https://github.com/yogitaranwa/DynamicAtlas-RAG"
+  },
+  {
+   "cat": "repos",
+   "name": "yogitaranwa",
+   "value": 6503,
+   "url": "https://github.com/yogitaranwa/yogitaranwa"
+  },
+  {
+   "cat": "repos",
+   "name": "ParityPower",
+   "value": 2279,
+   "url": "https://github.com/yogitaranwa/ParityPower"
+  },
+  {
+   "cat": "repos",
+   "name": "rj_ocr",
+   "value": 2281,
+   "url": "https://github.com/yogitaranwa/rj_ocr"
+  },
+  {
+   "cat": "repos",
+   "name": "MeteoVortex",
+   "value": 2244,
+   "url": "https://github.com/yogitaranwa/MeteoVortex"
+  },
+  {
+   "cat": "repos",
+   "name": "KubernetesLocutor",
+   "value": 1547,
+   "url": "https://github.com/yogitaranwa/KubernetesLocutor"
+  },
+  {
+   "cat": "repos",
+   "name": "CodeLoom-XII",
+   "value": 939,
+   "url": "https://github.com/yogitaranwa/CodeLoom-XII"
+  },
+  {
+   "cat": "repos",
+   "name": "GANChibi",
+   "value": 39,
+   "url": "https://github.com/yogitaranwa/GANChibi"
+  },
+  {
+   "cat": "repos",
+   "name": "MarketDrift-VII",
+   "value": 25,
+   "url": "https://github.com/yogitaranwa/MarketDrift-VII"
+  }
+ ]
+}

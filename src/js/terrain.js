@@ -51,7 +51,7 @@
 
   addEventListener('pointerdown', function(e){
     var t = e.target;
-    if (t && t.closest && t.closest('a, button, canvas, input, .cab, .ridge, .pond__frame, .easel__frame, .crs__track, .lightbox')) return;
+    if (t && t.closest && t.closest('a, button, canvas, input, .cab, .ridge, .easel__frame, .crs__track, .lightbox')) return;
     if (window.__weather && window.__weather.burst) window.__weather.burst(e.clientX, e.clientY, 14);
     stage.style.transition = 'transform .12s ease-out';
     stage.style.transform = 'translate3d(' + (cx * -14 + 6).toFixed(2) + 'px,' + (cy * -9 - 4).toFixed(2) + 'px,0)';

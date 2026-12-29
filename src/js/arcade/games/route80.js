@@ -1,7 +1,7 @@
-/* route80.js — Route 80: her own boards, placed on the right stretch of her route.
-   The brief asked for travel photographs; the build has none of hers (the terrain
-   plates are Pexels stock, credited as such), so the route runs through her own
-   design work instead. Every board here is hers, from her portfolio repository,
+/* route80.js — Route 80: my own boards, placed on the right stretch of my route.
+   The brief asked for travel photographs; the build has none of mine (the terrain
+   plates are Pexels stock, credited as such), so the route runs through my own
+   design work instead. Every board here is mine, from my portfolio repository,
    and the route is the five kinds of work the showcase actually holds. */
 import { el, clear, shuffle, rng } from '../shell.js';
 
@@ -75,7 +75,7 @@ export async function mount(root, api) {
     route.append(marker);
 
     const board = el('figure', { class: 'r80__board' }, [
-      el('img', { src: round.file, alt: 'One of her design boards, with the title cropped away', decoding: 'async' }),
+      el('img', { src: round.file, alt: 'One of my design boards, with the title cropped away', decoding: 'async' }),
       el('figcaption', { class: 'mono', text: 'WHERE ON THE ROUTE DOES THIS BOARD BELONG?' }),
     ]);
 
@@ -165,7 +165,7 @@ export async function mount(root, api) {
             el('span', { class: 'mono', text: STOPS[r.truth].name.toUpperCase() }),
           ])
         )),
-        el('p', { class: 'gm__fine' }, 'Boards are hers, from the design section of this site; the route is the five kinds of work that section holds.'),
+        el('p', { class: 'gm__fine' }, 'The boards are mine, from the design section of this site; the route is the five kinds of work that section holds.'),
         el('div', { class: 'gm__actions' }, [
           el('button', { class: 'btn btn--solid', type: 'button', text: 'Drive it again', onclick: start }),
         ]),

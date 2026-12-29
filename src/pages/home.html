@@ -2,31 +2,36 @@
 {
   "slug": "home",
   "output": "pages/index.html",
-  "title": "Home",
+  "title": "Yogita Kumari",
   "description": "Yogita Kumari — design engineer. B.Tech CSE, IIIT Manipur. Interfaces, models and the climb between them.",
   "icon": "home",
   "bodyClass": "is-loading",
   "nav": false,
   "footer": false,
-  "ogTitle": "Yogita Kumari — design engineer",
-  "ogDescription": "Portfolio built as one climb: five terrain bands, projects, design boards and three arcade games.",
+  "ogTitle": "Yogita Kumari",
+  "ogDescription": "Portfolio built as one climb: five terrain bands, projects, design boards and fifteen arcade cabinets.",
   "ogImage": "/assets/og/home.jpg",
-  "ogAlt": "Yogita Kumari — design engineer",
+  "ogAlt": "Yogita Kumari",
   "schema": "site",
   "scripts": [
     "app",
     "plates",
     "pointer",
-    "arcade/climb",
+    "arcade/higher-home",
     "scores",
-    "pond",
     "easel",
     "living",
     "films",
     "motion",
     "senses",
+    "ambience",
     "weather",
     "terrain",
+    "cinema",
+    "platefilm",
+    "book",
+    "leafin",
+    "reveal",
     "lightbox",
     "recruiter",
     "counter"
@@ -54,6 +59,13 @@
   ]
 }
 -->
+<script>
+  const worldStyle = document.createElement('link');
+  worldStyle.rel = 'stylesheet';
+  worldStyle.href = '/src/css/pages/world3d.css';
+  document.head.appendChild(worldStyle);
+</script>
+<script type="module" src="/src/js/terrain3d.js"></script>
 <!-- the home page carries its own nav, so it needs its own way past the scene -->
 <a class="skip" href="#main">Skip the scene, go to the content</a>
 
@@ -61,7 +73,7 @@
 <div class="entry" id="entry" role="dialog" aria-label="Enter the climb" aria-modal="true">
   <div class="entry__inner">
     <div class="entry__meta">
-      <span class="mono">18°33′N 73°57′E</span>
+      <span class="mono">30°20′N 79°58′E</span>
       <span class="mono" id="entry-clock">--:--</span>
     </div>
     <div class="entry__title">
@@ -70,7 +82,7 @@
     </div>
     <div class="entry__bar"><i></i></div>
     <div class="entry__foot">
-      <span class="mono">ACCLIMATISING · 0 M</span>
+      <span class="mono">ACCLIMATISING · 2,066 M</span>
       <button class="entry__go" id="entry-go" type="button">Begin the climb <span aria-hidden="true">↧</span></button>
     </div>
   </div>
@@ -82,6 +94,10 @@
     <picture class="picshell"><source type="image/avif" srcset="/assets/img/hero-wide-800.avif 800w, /assets/img/hero-wide-1280.avif 1280w, /assets/img/hero-wide-3200.avif 3200w" sizes="100vw" /><img class="layer layer--far" src="/assets/img/hero-wide-1280.webp" srcset="/assets/img/hero-wide-800.webp 800w, /assets/img/hero-wide-1280.webp 1280w" sizes="100vw" width="3200" height="1800" alt="" fetchpriority="high" decoding="async" /></picture>
     <picture class="picshell"><source type="image/avif" srcset="/assets/img/base-mid-wide-800.avif 800w, /assets/img/base-mid-wide-1280.avif 1280w, /assets/img/base-mid-wide-3200.avif 3200w" sizes="100vw" /><img class="layer layer--mid" src="/assets/img/base-mid-wide-1280.webp" srcset="/assets/img/base-mid-wide-800.webp 800w, /assets/img/base-mid-wide-1280.webp 1280w" sizes="100vw" width="3200" height="1800" alt="" fetchpriority="high" decoding="async" /></picture>
     <video aria-hidden="true" class="plate__video" id="hero-video" data-src="/assets/video/hero-loop.mp4" poster="/assets/video/hero-loop-poster.webp" muted playsinline preload="none" aria-hidden="true"></video>
+    <!-- the same ridge, drawn: the cursor lifts the photograph and shows the
+         pencil under it. Hidden until a fine pointer moves, and never fetched
+         on a touch screen, which keeps the still photograph. -->
+    <img class="plate__reveal" data-reveal-src="/assets/img/hero-wide-sketch.webp" width="1200" height="675" alt="" aria-hidden="true" loading="lazy" decoding="async" />
     <div class="plate__glow"></div>
   </div>
   <div class="plate" data-plate="1" data-band="forest">
@@ -122,12 +138,12 @@
 
 <!-- ───────────────────────── altimeter ───────────────────────── -->
 <aside class="rail" id="rail" aria-hidden="true">
-  <div class="rail__top mono">ALTITUDE</div>
+  <div class="rail__top mono">THE CLIMB</div>
   <div class="rail__track">
     <div class="rail__fill" id="rail-fill"></div>
     <div class="rail__ticks" id="rail-ticks"></div>
   </div>
-  <div class="rail__read"><span id="alt-num">0</span><i>m</i></div>
+  <div class="rail__read"><span id="alt-num">1</span><i>/ 9</i></div>
   <div class="rail__band mono" id="alt-band">BASE CAMP</div>
 </aside>
 
@@ -138,9 +154,9 @@
 <main id="climb"><span class="anchor-alias" id="main" tabindex="-1"></span>
 
   <!-- 0 m -->
-  <section class="hero" data-alt="0" data-camp="base">
+  <section class="hero" data-alt="2066" data-camp="base">
     <div class="hero__grid">
-      <p class="eyebrow mono" data-reveal>0 M · BASE CAMP · IIIT MANIPUR</p>
+      <p class="eyebrow mono" data-reveal>2,066 M · BASE CAMP · IIIT MANIPUR</p>
       <h1 class="hero__title">
         <span class="line"><span>Yogita</span></span>
         <span class="line line--alt"><span>Kumari</span></span>
@@ -149,7 +165,7 @@
       <div class="hero__foot">
         <a class="scroll-cue" href="#camp-1" data-reveal>
           <span class="scroll-cue__line"></span>
-          <span class="mono">SCROLL TO CLIMB · 7,000 M</span>
+          <span class="mono">SCROLL TO CLIMB · 7,790 M</span>
         </a>
         <ul class="hero__links" data-reveal>
           <li><a class="plink" href="https://github.com/yogitaranwa" target="_blank" rel="noopener">GitHub</a></li>
@@ -161,12 +177,47 @@
     </div>
   </section>
 
+  <!-- the mountain, painted: a sticky stage scrubbed by the scroll position -->
+  <section class="cine" id="cine" aria-labelledby="cine-heading" data-frames="107" data-hold="12" data-dissolve="7">
+    <div class="cine__stage" id="cine-stage">
+      <div class="cine__screen">
+        <canvas class="cine__canvas" id="cine-canvas" width="1280" height="720" aria-hidden="true"></canvas>
+        <div class="cine__grade" aria-hidden="true"></div>
+        <div class="cine__dots" aria-hidden="true"></div>
+        <div class="cine__grain" aria-hidden="true"></div>
+      </div>
+      <div class="cine__frame">
+        <header class="cine__head">
+          <span class="mono">2,066 M → 7,790 M<span class="cine__sub"> · THE MOUNTAIN</span></span>
+          <span class="mono cine__count" id="cine-count">01 / 06</span>
+        </header>
+        <div class="cine__body">
+          <h2 class="sr-only" id="cine-heading">Six painted beats of the mountain I climb</h2>
+          <p class="sr-only">A painted Himalayan sequence: I pull an ice curtain aside, step out to a line of prayer flags, take the lead on a rope up a snow face, the mountain lets go and an avalanche comes down, everything goes white, then the whole range opens at my feet.</p>
+          <ol class="cine__lines">
+            <li class="cine__line is-on">I pull the ice aside.</li>
+            <li class="cine__line">Flags first. They were here before me.</li>
+            <li class="cine__line">Rope on. Three of us, <em>one line.</em></li>
+            <li class="cine__line">Then the mountain lets go.</li>
+            <li class="cine__line">White. Only white.</li>
+            <li class="cine__line">And then everything, <em>at my feet.</em></li>
+          </ol>
+        </div>
+        <footer class="cine__foot">
+          <span class="mono">SCROLL</span>
+          <span class="cine__bar" aria-hidden="true"><i id="cine-fill"></i></span>
+          <a class="cine__skip" href="#camp-1">Skip the mountain</a>
+        </footer>
+      </div>
+    </div>
+  </section>
+
   <!-- camp I -->
-  <section class="camp camp--one" id="about" data-alt="1400" data-camp="Camp I">
+  <section class="camp camp--one" id="about" data-alt="2900" data-camp="Camp I">
     <span class="anchor-alias" id="camp-1" aria-hidden="true"></span>
     <header class="camp__head" data-reveal>
       <span class="camp__chip mono">CAMP I</span>
-      <span class="camp__alt mono">1,400 M · TREELINE</span>
+      <span class="camp__alt mono">2,900 M · TREELINE</span>
     </header>
     <div class="camp__body">
       <div class="camp__text">
@@ -183,18 +234,20 @@
         <a class="btn" href="https://drive.google.com/file/d/1RhjE5euXSeFj4PbenEVXWkIfOS6giIzK/view" target="_blank" rel="noopener" data-reveal>Download résumé <span aria-hidden="true">↘</span></a>
       </div>
       <figure class="camp__figure" data-reveal>
-        <picture><source type="image/avif" srcset="/assets/img/portrait-camp1-800.avif 800w, /assets/img/portrait-camp1-1600.avif 1600w" sizes="(max-width:900px) 88vw, 40vw" /><img src="/assets/img/portrait-camp1-800.webp" srcset="/assets/img/portrait-camp1-800.webp 800w" sizes="(max-width:900px) 88vw, 40vw" width="1600" height="2000" alt="Me, at Camp I" loading="lazy" decoding="async" /></picture>
+        <div class="fig__frame">
+          <picture><source type="image/avif" srcset="/assets/img/portrait-camp1-800.avif 800w, /assets/img/portrait-camp1-1600.avif 1600w" sizes="(max-width:900px) 88vw, 44vw" /><img src="/assets/img/portrait-camp1-800.webp" srcset="/assets/img/portrait-camp1-800.webp 800w" sizes="(max-width:900px) 88vw, 44vw" width="1600" height="2000" alt="Me, at Camp I" loading="lazy" decoding="async" /></picture>
+        </div>
         <figcaption class="mono">PORTRAIT · IIIT MANIPUR</figcaption>
       </figure>
     </div>
   </section>
 
   <!-- camp II -->
-  <section class="camp camp--two" id="experience" data-alt="2900" data-camp="Camp II">
+  <section class="camp camp--two" id="experience" data-alt="3700" data-camp="Camp II">
     <span class="anchor-alias" id="camp-2" aria-hidden="true"></span>
     <header class="camp__head" data-reveal>
       <span class="camp__chip mono">CAMP II</span>
-      <span class="camp__alt mono">2,900 M · ALPINE MEADOW</span>
+      <span class="camp__alt mono">3,700 M · ALPINE MEADOW</span>
     </header>
     <h2 class="display display--wide" data-reveal>The route<br /><em>so far.</em></h2>
     <ol class="route">
@@ -264,34 +317,15 @@
       <span class="camp__alt mono">4,700 M · REST DAY</span>
     </header>
     <div class="arcade__intro">
-      <h2 class="display" data-reveal>One climb,<br /><em>her holds.</em></h2>
-      <p class="lead" data-reveal>Seven hundred metres of ice between the rest day and the summit, and every hold on the face is something she shipped. Read the hold, time the swing, plant the flag at the top. Space or a tap; keyboard or thumb; your best stays on this device.</p>
+      <h2 class="display" data-reveal>One tap,<br /><em>one number.</em></h2>
+      <p class="lead" data-reveal>Two numbers side by side, and one question: which is higher. npm downloads, GitHub stars, and the size of my own repositories on GitHub, every one of them read from its source and named under the pair. Right keeps the run alive, wrong ends it, and the next run is one tap away. Keyboard, thumb or mouse; your best stays on this device.</p>
     </div>
     <div class="cabs cabs--one">
-      <div class="ridge" id="ridge" data-reveal>
-            <p class="sr-only" id="game-live" role="status" aria-live="polite" aria-atomic="true"></p>
-      <div class="ridge__hud">
-              <div class="ridge__alt"><span class="mono">ALTITUDE</span><b id="game-alt">6,100</b><i>m</i></div>
-              <div class="ridge__lives"><span class="mono">GRIPS</span><b id="game-lives">●●●</b></div>
-              <div class="ridge__best mono">BEST <span id="game-best">0</span> M</div>
-            </div>
-            <canvas id="ridge-canvas" width="1200" height="620" aria-label="Ice axe climbing game"></canvas>
-            <div class="ridge__overlay" id="ridge-overlay">
-              <p class="mono">THE FINAL PITCH · 900 M OF ICE</p>
-              <h3 class="display display--small">Plant the axe<br /><em>on the ice.</em></h3>
-              <p class="ridge__how">Holds slide down the face. Press <kbd>space</kbd> or tap when one crosses the axe. Three slips and you drop to Camp IV.</p>
-              <p class="ridge__keys mono">SPACE / CLICK TO SWING · ENTER TO START</p>
-              <button class="btn btn--solid" id="ridge-start" type="button">Start climbing</button>
-              <a class="ridge__skip mono" href="#summit">skip the climb →</a>
-            </div>
-            <div class="ridge__won" id="ridge-won">
-              <span class="mono">7,000 M · THE FLAG IS PLANTED</span>
-              <p class="display display--small">You're at<br /><em>the top.</em></p>
-              <p class="ridge__how" id="ridge-summary">—</p>
-              <a class="btn btn--solid" href="mailto:yogita2004ranwa@gmail.com">Let's talk ↗</a>
-              <a class="ridge__skip mono" href="#summit">walk to the summit ↓</a>
-            </div>
-          </div>
+      <div class="higher" id="higher" data-reveal>
+        <p class="sr-only" id="game-live" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div id="higher-mount"></div>
+        <a class="higher__skip mono" href="#summit">skip the arcade →</a>
+      </div>
     </div>
     <div class="wall" id="wall" data-reveal>
       <div class="wall__head">
@@ -299,26 +333,12 @@
         <span class="mono wall__note">KEPT ON THIS DEVICE</span>
       </div>
       <ul class="wall__rows">
-        <li class="wall__row" data-game="climb">
-          <span class="wall__name">The ascent</span>
+        <li class="wall__row" data-game="higher">
+          <span class="wall__name">Higher</span>
           <span class="wall__bar"><i></i></span>
-          <span class="wall__val mono"><b>0</b> m</span>
+          <span class="wall__val mono"><b>0</b> in a row</span>
         </li>
       </ul>
-    </div>
-  </section>
-
-  <!-- the pond -->
-  <section class="pond" id="pond">
-    <div class="pond__in">
-      <span class="mono" data-reveal>4,700 M · A STILL POOL ON THE LEDGE</span>
-      <h2 class="display display--small" data-reveal>Touch the<br /><em>water.</em></h2>
-      <p class="lead lead--narrow" data-reveal>Drag across the surface and it answers. Move gently and the rings spread; pull hard and the ice complains.</p>
-      <div class="pond__frame" data-reveal>
-        <canvas id="pond-canvas" width="1200" height="420" aria-label="A pool you can drag through"></canvas>
-        <span class="pond__hint mono">DRAG THE SURFACE</span>
-        <button class="btn pond__alt" id="pond-ripple" type="button">Send a ripple <kbd>R</kbd></button>
-      </div>
     </div>
   </section>
 
@@ -347,72 +367,105 @@
   <section class="vband" data-reveal-band>
     <video aria-hidden="true" class="vband__video" data-slot="glacier" data-src="/assets/video/transition-glacier.mp4" poster="/assets/video/transition-glacier-poster.webp" muted playsinline preload="none" data-once="1"></video>
     <div class="vband__copy">
-      <span class="mono">4,700 → 6,100 M</span>
+      <span class="mono">4,700 → 5,900 M</span>
       <p class="display display--small">Blue ice.<br /><em>Mind the gap.</em></p>
     </div>
   </section>
 
   <!-- camp IV -->
-  <section class="camp camp--four" id="showcase" data-alt="6100" data-camp="Camp IV">
+  <section class="camp camp--four" id="showcase" data-alt="5900" data-camp="Camp IV">
     <span class="anchor-alias" id="camp-4" aria-hidden="true"></span>
     <header class="camp__head" data-reveal>
       <span class="camp__chip mono">CAMP IV</span>
-      <span class="camp__alt mono">6,100 M · GLACIER</span>
+      <span class="camp__alt mono">GLACIER</span>
     </header>
     <h2 class="display" data-reveal>Drawn, then<br /><em>shipped.</em></h2>
-    <p class="lead lead--narrow" data-reveal>Posters, dashboards and app screens from the design side. Tap any board to open it full size.</p>
-    <div class="gallery" id="gallery">
-      <figure class="shot" data-reveal data-src="/assets/gallery/design-aiphoto-1600.avif" data-cap="AI product photography">
-        <picture><source type="image/avif" srcset="/assets/gallery/design-aiphoto-800.avif 800w, /assets/gallery/design-aiphoto-1600.avif 1600w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" /><img src="/assets/gallery/design-aiphoto-800.webp" srcset="/assets/gallery/design-aiphoto-800.webp 800w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" width="1600" height="1200" alt="AI product photography set" loading="lazy" decoding="async" /></picture>
-        <figcaption><span class="mono">01</span> AI product photography</figcaption>
-      </figure>
-      <figure class="shot" data-reveal data-src="/assets/gallery/design-app-1600.avif" data-cap="App — screen set">
-        <picture><source type="image/avif" srcset="/assets/gallery/design-app-800.avif 800w, /assets/gallery/design-app-1600.avif 1600w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" /><img src="/assets/gallery/design-app-800.webp" srcset="/assets/gallery/design-app-800.webp 800w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" width="1600" height="1431" alt="App screen set" loading="lazy" decoding="async" /></picture>
-        <figcaption><span class="mono">02</span> App screens</figcaption>
-      </figure>
-      <figure class="shot" data-reveal data-src="/assets/gallery/design-websites-1600.avif" data-cap="Websites — visual language">
-        <picture><source type="image/avif" srcset="/assets/gallery/design-websites-800.avif 800w, /assets/gallery/design-websites-1600.avif 1600w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" /><img src="/assets/gallery/design-websites-800.webp" srcset="/assets/gallery/design-websites-800.webp 800w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" width="1600" height="1127" alt="Website design boards" loading="lazy" decoding="async" /></picture>
-        <figcaption><span class="mono">03</span> Website systems</figcaption>
-      </figure>
-      <figure class="shot" data-reveal data-src="/assets/gallery/design-social-1600.avif" data-cap="Social — campaign set">
-        <picture><source type="image/avif" srcset="/assets/gallery/design-social-800.avif 800w, /assets/gallery/design-social-1600.avif 1600w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" /><img src="/assets/gallery/design-social-800.webp" srcset="/assets/gallery/design-social-800.webp 800w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" width="1600" height="994" alt="Social media campaign set" loading="lazy" decoding="async" /></picture>
-        <figcaption><span class="mono">04</span> Social campaign</figcaption>
-      </figure>
-      <figure class="shot" data-reveal data-src="/assets/gallery/design-techfest-1600.avif" data-cap="Techfest — event identity">
-        <picture><source type="image/avif" srcset="/assets/gallery/design-techfest-800.avif 800w, /assets/gallery/design-techfest-1600.avif 1600w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" /><img src="/assets/gallery/design-techfest-800.webp" srcset="/assets/gallery/design-techfest-800.webp 800w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" width="1600" height="1127" alt="Techfest identity board" loading="lazy" decoding="async" /></picture>
-        <figcaption><span class="mono">05</span> Techfest identity</figcaption>
-      </figure>
-      <figure class="shot" data-reveal data-src="/assets/gallery/design-dashboard-1600.avif" data-cap="Dashboard — data views">
-        <picture><source type="image/avif" srcset="/assets/gallery/design-dashboard-800.avif 800w, /assets/gallery/design-dashboard-1600.avif 1600w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" /><img src="/assets/gallery/design-dashboard-800.webp" srcset="/assets/gallery/design-dashboard-800.webp 800w" sizes="(max-width:760px) 46vw, (max-width:1024px) 24vw, 21vw" width="1600" height="927" alt="Dashboard design" loading="lazy" decoding="async" /></picture>
-        <figcaption><span class="mono">06</span> Dashboard</figcaption>
-      </figure>
+    <p class="lead lead--narrow" data-reveal>Posters, dashboards and app screens from the design side, pasted into one book. Turn it with the arrows, a swipe, or the buttons; the glass reads the detail.</p>
+  <!-- the sketchbook: a spread of plates, turned by hand -->
+  <div class="booksec" id="book">
+    <div class="book" id="book-book" tabindex="0" role="group" aria-roledescription="sketchbook" aria-label="My sketchbook of design plates">
+      <div class="book__stage" id="book-stage">
+        <div class="book__paper" aria-hidden="true"></div>
+        <div class="half half--l"><img src="/assets/gallery/design-aiphoto-1600.avif" alt="My AI product photography board" width="1600" height="1200" decoding="async" /></div>
+        <div class="half half--r"><img src="/assets/gallery/design-social-1600.avif" alt="My campaigns board" width="1600" height="994" decoding="async" /></div>
+        <div class="book__gutter" aria-hidden="true"></div>
+        <button class="book__zone book__zone--prev" type="button" aria-label="Turn back a page"><span>Back</span></button>
+        <button class="book__zone book__zone--next" type="button" aria-label="Turn the page"><span>Turn</span></button>
+        <div class="loupe" id="book-loupe" aria-hidden="true"><div class="loupe__lens"></div></div>
+      </div>
+    </div>
+    <div class="booksec__foot">
+      <p class="booksec__cap" id="book-cap">Studio light that does not exist; the product stays exactly as it is.</p>
+      <div class="booksec__nav">
+        <button class="booksec__btn" id="book-prev" type="button" aria-label="Previous page">←</button>
+        <button class="booksec__btn" id="book-next" type="button" aria-label="Next page">→</button>
+      </div>
+      <span class="booksec__hint mono">TURN IT</span>
+    </div>
+    <script type="application/json" id="book-plates">[
+ {
+  "src": "/assets/gallery/design-aiphoto-1600.avif",
+  "w": 1600,
+  "h": 1200,
+  "alt": "My AI product photography board",
+  "cap": "Studio light that does not exist; the product stays exactly as it is."
+ },
+ {
+  "src": "/assets/gallery/design-social-1600.avif",
+  "w": 1600,
+  "h": 994,
+  "alt": "My campaigns board",
+  "cap": "One campaign, from the poster to the cashbook."
+ },
+ {
+  "src": "/assets/gallery/design-websites-1600.avif",
+  "w": 1600,
+  "h": 1127,
+  "alt": "My website systems board",
+  "cap": "One page, held together at every width."
+ },
+ {
+  "src": "/assets/gallery/design-techfest-1600.avif",
+  "w": 1600,
+  "h": 1127,
+  "alt": "My Techfest identity board",
+  "cap": "A fest identity, from the mark out."
+ },
+ {
+  "src": "/assets/gallery/design-dashboard-1600.avif",
+  "w": 1600,
+  "h": 927,
+  "alt": "My dashboard design",
+  "cap": "Numbers arranged so the shape shows."
+ },
+ {
+  "src": "/assets/gallery/design-site.webp",
+  "w": 2000,
+  "h": 1400,
+  "alt": "A board of this site itself, every page captured",
+  "cap": "This site, drawn before it was built."
+ },
+ {
+  "src": "/assets/gallery/design-app-1600.avif",
+  "w": 1600,
+  "h": 1431,
+  "alt": "My app screen set",
+  "cap": "Screens drawn before anything was built."
+ }
+]</script>
     </div>
     <p class="fine mono" data-reveal>OFF THE CLOCK · Actuarial science · creative writing · sketching and painting · reading · music · vlogging</p>
     <p class="epigraph epigraph--caption" data-reveal>taste is what survives the disappointment</p>
-    <a class="pnext" href="/showcase" data-reveal>Design boards, LinkedIn posts and the sketchbook →</a>
-  </section>
-
-  <!-- let's talk -->
-  <section class="cta" id="lets-talk">
-    <div class="cta__in">
-      <span class="mono cta__alt" data-reveal>CAMP III · AN OPEN LINE</span>
-      <h2 class="display" data-reveal>Let’s<br /><em>talk.</em></h2>
-      <p class="lead" data-reveal>Machine learning, full-stack or product design: if there is a role or a build in mind, the fastest way in is email.</p>
-      <div class="cta__links" data-reveal>
-        <a class="cta__link" href="mailto:yogita2004ranwa@gmail.com">yogita2004ranwa@gmail.com</a>
-        <a class="cta__link" href="https://www.linkedin.com/in/yogita-kumari7" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="cta__link" href="https://github.com/yogitaranwa" target="_blank" rel="noopener">GitHub</a>
-      </div>
-      <a class="pnext" href="/contact" data-reveal>The contact page →</a>
-    </div>
+    <a class="pnext" href="/showcase" data-reveal>LinkedIn posts, and the art I keep in public →</a>
   </section>
 
   <!-- summit transition -->
-  <section class="vband vband--tall" data-reveal-band>
+  <section class="vband vband--tall" data-reveal-band data-platefilm>
+    <canvas class="vband__3d" aria-hidden="true"></canvas>
     <video aria-hidden="true" class="vband__video" data-slot="summit" data-src="/assets/video/transition-summit.mp4" poster="/assets/video/transition-summit-poster.webp" muted playsinline preload="none" data-once="1"></video>
     <div class="vband__copy">
-      <span class="mono">6,100 → 7,000 M</span>
-      <p class="display display--small">The last<br /><em>pitch.</em></p>
+      <span class="mono">ONE TAKE</span>
+      <p class="display display--small">The whole<br /><em>climb.</em></p>
     </div>
   </section>
 
@@ -421,7 +474,7 @@
     <span class="anchor-alias" id="camp-5" aria-hidden="true"></span>
     <header class="camp__head" data-reveal>
       <span class="camp__chip mono">CAMP V</span>
-      <span class="camp__alt mono">7,000 M · SUMMIT RIDGE</span>
+      <span class="camp__alt mono">SUMMIT RIDGE</span>
     </header>
     <div class="flagline">
       <div class="flagline__pole" data-reveal aria-hidden="true">
@@ -429,10 +482,10 @@
         <span class="flagline__base"></span>
       </div>
       <div class="flagline__copy">
-        <h2 class="display display--small" data-reveal>The flag<br /><em>is hers.</em></h2>
-        <p class="lead" data-reveal>Nineteen holds, seven hundred metres of ice, one flag. Every hold on the way up is a thing she shipped. Climb it at the rest day and this is where it stands.</p>
-        <p class="mono flagline__meta" data-reveal>SUMMIT · 7,000 M · 18°33′N 73°57′E</p>
-        <a class="pnext" href="#arcade" data-reveal>Play the climb again ↑</a>
+        <h2 class="display display--small" data-reveal>The flag<br /><em>is mine.</em></h2>
+        <p class="lead" data-reveal>Nineteen holds, seven hundred metres of ice, one flag. Every hold on the way up is a thing I shipped. The arcade at the rest day is where it stands.</p>
+        <p class="mono flagline__meta" data-reveal>SUMMIT · 7,790 M · 30°20′N 79°58′E</p>
+        <a class="pnext" href="#higher" data-reveal>Play Higher again ↑</a>
       </div>
     </div>
   </section>
@@ -440,8 +493,8 @@
   <!-- summit -->
   <section class="summit" id="summit">
     <div class="summit__inner">
-      <span class="mono summit__alt">7,000 M · 18°33′N 73°57′E</span>
-      <h2 class="display display--huge" data-reveal>Say<br /><em>hello.</em></h2>
+      <span class="mono summit__alt">7,790 M · 30°20′N 79°58′E</span>
+      <h2 class="display display--huge" data-reveal>Let’s<br /><em>talk.</em></h2>
       <p class="lead" data-reveal>Looking for machine learning, full-stack and product design roles. Fastest way in is email.</p>
       <p class="epigraph" data-reveal>i strive to be the one</p>
       <ul class="summit__contact" data-reveal>
@@ -457,9 +510,14 @@
       <a class="pnext" href="/contact" data-reveal>Contact page →</a>
       <footer class="foot">
       <span class="visits mono" data-visits hidden></span>
-        <p class="mono"><img class="fmark" src="/assets/marks/mark-sunflower-face.svg" width="26" height="26" alt="" aria-hidden="true" />Designed and built by Yogita Kumari · 2026</p>
+        <p class="mono"><img class="fmark" src="/assets/marks/mark-sunflower-face.svg" width="26" height="26" alt="" aria-hidden="true" />Designed and built with care by Yogita Kumari · 2026</p>
       </footer>
     </div>
   </section>
 </main>
+<script>
+  // The local Python preview has no serverless functions.
+  if (location.port === '8000' && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname))
+    document.querySelector('[data-visits]')?.removeAttribute('data-visits');
+</script>
 
